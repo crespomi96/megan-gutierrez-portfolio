@@ -5,7 +5,6 @@ import {
   HeroContent,
   PortfolioProfile,
   SkillCategory,
-  SocialLink,
 } from '../models/portfolio.models';
 
 /**
@@ -391,28 +390,28 @@ export const CONTACT_CONTENT: ContactContent = {
     'Currently accepting select freelance social media management and content creation projects.',
   responseNote:
     'Send a note with your brand, timeline, and goals. Replies typically arrive within two business days.',
+  collaborationHeading: 'How We Can Work Together',
+  collaborationIntro:
+    'Reach out by email for monthly social retainers, seasonal campaigns, or local event coverage.',
+  collaborationAreas: [
+    {
+      id: 'reels-video',
+      title: 'Short-Form Reels & Video',
+      detail:
+        'Vertical 9:16 storytelling tailored for local reach, organic views, and brand personality.',
+    },
+    {
+      id: 'social-management',
+      title: 'Social Media Management',
+      detail:
+        'Consistent content calendars, platform scheduling, analytics, and community engagement.',
+    },
+    {
+      id: 'campaigns-events',
+      title: 'Campaigns, Events & Graphics',
+      detail: 'Promotional visuals, on-site event capture, and neighborhood business partnerships.',
+    },
+  ],
+  serviceAreaLabel: 'Service Area',
+  serviceAreaValue: 'Raleigh-Durham Triangle & Wake Forest, NC (plus remote collaborations)',
 };
-
-export const SOCIAL_LINKS: SocialLink[] = [
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    handle: 'Megan Gutierrez',
-    url: '',
-    statusNote: 'Coming Soon',
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    handle: 'Coming soon',
-    url: '',
-    statusNote: 'Coming Soon',
-  },
-  {
-    id: 'tiktok',
-    label: 'TikTok',
-    handle: 'Coming soon',
-    url: '',
-    statusNote: 'Coming Soon',
-  },
-];

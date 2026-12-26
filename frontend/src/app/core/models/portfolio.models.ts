@@ -124,16 +124,14 @@ export interface SkillCategory {
   skills: string[];
 }
 
-/** External social profile pill shown on the Contact page; empty URL renders as Coming Soon. */
-export interface SocialLink {
+/** Concise service highlight shown on the email-first Contact page. */
+export interface CollaborationArea {
   id: string;
-  label: string;
-  handle: string;
-  url: string;
-  statusNote: string;
+  title: string;
+  detail: string;
 }
 
-/** Freelance inquiry copy and email contact details displayed on the Contact page. */
+/** Freelance inquiry copy and collaboration overview displayed on the Contact page. */
 export interface ContactContent {
   eyebrow: string;
   heading: string;
@@ -142,4 +140,9 @@ export interface ContactContent {
   mailtoHref: string;
   availabilityNote: string;
   responseNote: string;
+  collaborationHeading: string;
+  collaborationIntro: string;
+  collaborationAreas: CollaborationArea[];
+  serviceAreaLabel: string;
+  serviceAreaValue: string;
 }

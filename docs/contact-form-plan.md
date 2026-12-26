@@ -69,7 +69,7 @@ Each question is chosen carefully to feel quick and welcoming for a busy brand o
 ## What Stays Unchanged on Contact
 
 - Megan's **Send an Email** (`mailto:`) button and **Copy Email** button (with the pop-up toast confirmation) stay visible right beside the form.
-- Her **Social Channels** panel continues upgrading automatically from **Coming Soon** pills to safe live buttons as real `https://` links are added in `portfolio.data.ts`.
+- Her **How We Can Work Together** overview stays beside the inquiry options with services, service area, and quick links to client work and skills.
 - Personal **phone numbers remain intentionally excluded** from the form, data files, and confirmation messages for privacy.
 
 ---

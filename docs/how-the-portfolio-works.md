@@ -33,7 +33,7 @@ Instead of scattering Megan's bio, client stories, colors, and skills across doz
 
 ```mermaid
 flowchart TD
-    Binder["Master Portfolio Binder (portfolio.data.ts): PROFILE, HERO_CONTENT, ABOUT_CONTENT, CLIENT_SPOTLIGHTS, SKILL_CATEGORIES, ADDITIONAL_STRENGTHS, CONTACT_CONTENT, SOCIAL_LINKS"]
+    Binder["Master Portfolio Binder (portfolio.data.ts): PROFILE, HERO_CONTENT, ABOUT_CONTENT, CLIENT_SPOTLIGHTS, SKILL_CATEGORIES, ADDITIONAL_STRENGTHS, CONTACT_CONTENT"]
     MediaFolder["Media Folder (frontend/public/media/): 17 harvested images and posters"]
     SyncScript["Check-In Script (sync-media.mjs)"]
     CheckIn["Front-Desk Check-In List (media-manifest.generated.ts): AVAILABLE_MEDIA_PATHS / hasMediaAsset"]
@@ -142,10 +142,10 @@ If someone visits `/work` with no name tag, or follows an older `/work/prima-cof
 
 ### 5. Contact Screen (`/contact`)
 
-- **What arrives here**: `CONTACT_CONTENT` and `SOCIAL_LINKS` (LinkedIn, Instagram, TikTok), all checked through `safe-url.ts`.
+- **What arrives here**: `CONTACT_CONTENT` (checked through `safe-url.ts` for the `mailto:` inquiry link).
 - **How the screen uses it**:
   - Displays **MEGAN GUTIERREZ**, **LET'S CONNECT**, her direct email link, and the reusable `email-cta` pair (**Send an Email** and **Copy Email**).
-  - Empty social links show politely as **Coming Soon** pills. Once a real `https://` profile URL is pasted into `portfolio.data.ts`, the pill upgrades automatically into a live button opening safely in a new tab.
+  - Alongside direct email, the **How We Can Work Together** panel outlines Megan's core services, service area (Raleigh-Durham Triangle & Wake Forest, NC plus remote work), and quick links back to client work and skills. No personal phone numbers or unrequested social links are shown.
   - Personal phone numbers are intentionally kept out of the site for privacy.
   - A future Phase 4 styled inquiry form connected to Google Forms is documented in [`docs/contact-form-plan.md`](contact-form-plan.md).
 

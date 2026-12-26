@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ABOUT_CONTENT, CLIENT_SPOTLIGHTS, CONTACT_CONTENT } from '../../core/data/portfolio.data';
 import { ToastService } from '../../core/services/toast.service';
@@ -11,9 +12,10 @@ describe('ContactPage', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders a valid mailto link and Coming Soon social pills', async () => {
+  it('renders a valid mailto link and collaboration overview without social placeholders', async () => {
     await TestBed.configureTestingModule({
       imports: [ContactPage],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(ContactPage);
@@ -24,12 +26,14 @@ describe('ContactPage', () => {
     expect(mailtoAnchor).not.toBeNull();
     expect(mailtoAnchor?.getAttribute('href')).toContain('mailto:mvannessag2025@gmail.com');
 
-    const comingSoonPills = element.querySelectorAll('.status-pill');
-    expect(comingSoonPills.length).toBe(3);
-    for (const pill of Array.from(comingSoonPills)) {
-      expect(pill.textContent?.trim()).toBe('Coming Soon');
-    }
-    expect(element.querySelectorAll('.social-item.is-live').length).toBe(0);
+    expect(element.querySelector('#collab-heading')?.textContent?.trim()).toBe(
+      'How We Can Work Together',
+    );
+    expect(element.querySelectorAll('.collab-item').length).toBe(3);
+
+    expect(element.querySelectorAll('.social-item').length).toBe(0);
+    expect(element.textContent).not.toContain('Social Channels');
+    expect(element.textContent).not.toContain('Coming Soon');
   });
 
   it('copies the email address and triggers the toast notification', async () => {
@@ -41,6 +45,7 @@ describe('ContactPage', () => {
 
     await TestBed.configureTestingModule({
       imports: [ContactPage],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     const toast = TestBed.inject(ToastService);
@@ -62,6 +67,7 @@ describe('ContactPage', () => {
   it('contains no US phone number patterns in data modules or rendered DOM', async () => {
     await TestBed.configureTestingModule({
       imports: [ContactPage],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(ContactPage);

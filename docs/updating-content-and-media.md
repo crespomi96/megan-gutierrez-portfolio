@@ -7,7 +7,7 @@ This handbook walks you through everyday updates to Megan Gutierrez's portfolio 
 - [At a Glance: Where Everything Lives](#at-a-glance-where-everything-lives)
 - [1. Adding or Updating Photos, Posters, and Optional Videos](#1-adding-or-updating-photos-posters-and-optional-videos)
 - [2. Media Storage and Free-Tier Bandwidth Budget](#2-media-storage-and-free-tier-bandwidth-budget)
-- [3. Turning On Social Media Links and Reel Watch Links](#3-turning-on-social-media-links-and-reel-watch-links)
+- [3. Turning On Reel Watch Links](#3-turning-on-reel-watch-links)
 - [4. Editing Your Bio, Client Stories, Metrics, or Skills](#4-editing-your-bio-client-stories-metrics-or-skills)
 - [5. Checking Your Changes Before Sharing](#5-checking-your-changes-before-sharing)
 - [6. Privacy and Safety Checklist](#6-privacy-and-safety-checklist)
@@ -76,27 +76,11 @@ Good news: **`./scripts/publish-repo.sh --verify-only`** checks these `10 MB` pe
 
 ---
 
-## 3. Turning On Social Media Links and Reel Watch Links
+## 3. Turning On Reel Watch Links
 
-### Profile Buttons on the Contact Screen
+### Email-First Contact Page
 
-Right now, LinkedIn, Instagram, and TikTok are intentionally blank so `/contact` displays clean **Coming Soon** pills instead of dead links.
-
-When a profile is ready:
-
-1. Open `frontend/src/app/core/data/portfolio.data.ts`.
-2. Scroll to `SOCIAL_LINKS`.
-3. Paste the full `https://` address into `url` and update `handle`:
-
-```ts
-{
-  id: 'instagram',
-  label: 'Instagram',
-  handle: '@yourhandle',
-  url: 'https://www.instagram.com/yourhandle/',
-  statusNote: 'Live',
-}
-```
+The `/contact` screen keeps outreach simple and focused on **email** (`Direct Email`, `Send an Email`, `Copy Email`) alongside the **How We Can Work Together** panel. No social channel placeholder cards are displayed.
 
 ### Individual Reel Watch Links on the Work Screen
 
@@ -116,8 +100,7 @@ Because `portfolio.data.ts` is the single master binder for the whole site, one 
 | `CLIENT_SPOTLIGHTS` | Master list of the three brand stories (`prima-cafe`, `goddard-school`, `all-breed-care`), including narratives, metrics, reels, posters, graphics, and deliverables | Home preview deck and Work showcase |
 | `SKILL_CATEGORIES` | The four rounded powder-blue skill cards and their bullet items | Skills screen |
 | `ADDITIONAL_STRENGTHS` | Bottom strengths strip | Skills screen |
-| `CONTACT_CONTENT` | Headline, invitation copy, email address, `mailto:` link, and availability/response notes | Contact screen, Footer, and Mobile Bottom Dock |
-| `SOCIAL_LINKS` | LinkedIn, Instagram, and TikTok profile cards | Contact screen |
+| `CONTACT_CONTENT` | Headline, invitation copy, email address, `mailto:` link, availability/response notes, collaboration overview, and service area | Contact screen, Footer, and Mobile Bottom Dock |
 
 **Helpful reminders while editing:**
 
