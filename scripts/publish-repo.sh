@@ -120,6 +120,10 @@ verify_local() {
       echo "--> npm run sync-media"
       npm run sync-media
     fi
+    if has_npm_script "$frontend_dir" "check:guardrails"; then
+      echo "--> npm run check:guardrails"
+      npm run check:guardrails
+    fi
     if [[ -f ".prettierrc" || -f ".prettierrc.json" || -x "node_modules/.bin/prettier" ]]; then
       echo "--> npx prettier --check ."
       npx prettier --check .
@@ -154,16 +158,25 @@ verify_local() {
     exit 1
   fi
 
+  echo "--> Scanning tracked files for retired personal email"
+  local retired_email_hits
+  retired_email_hits="$(git -C "$REPO_ROOT" grep -IliE 'mvannessag2025[@]gmail[.]com' || true)"
+  if [[ -n "$retired_email_hits" ]]; then
+    echo "Error: Retired personal Gmail address detected in tracked file(s):" >&2
+    echo "$retired_email_hits" >&2
+    exit 1
+  fi
+
   echo "--> Scanning content and docs for US phone number patterns"
   local scan_paths=()
-  for candidate in frontend/src frontend/public docs AGENTS.md .agents README.md; do
+  for candidate in frontend/src frontend/public docs AGENTS.md .agents README.md scripts .github; do
     if [[ -e "${REPO_ROOT}/${candidate}" ]]; then
       scan_paths+=("$candidate")
     fi
   done
   if [[ ${#scan_paths[@]} -gt 0 ]]; then
     local phone_hits
-    phone_hits="$(git -C "$REPO_ROOT" grep -nE '\b[0-9]{3}-[0-9]{3}-[0-9]{4}\b' -- "${scan_paths[@]}" || true)"
+    phone_hits="$(git -C "$REPO_ROOT" grep -nE '\b[0-9]{3}[-. ]?[0-9]{3}[-. ]?[0-9]{4}\b' -- "${scan_paths[@]}" || true)"
     if [[ -n "$phone_hits" ]]; then
       echo "Error: Potential phone number pattern detected:" >&2
       echo "$phone_hits" >&2

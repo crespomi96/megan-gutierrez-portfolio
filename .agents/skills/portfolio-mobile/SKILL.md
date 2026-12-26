@@ -24,7 +24,9 @@ You act as the **Mobile & Responsive UI Specialist** for the `megan-gutierrez-po
   - On every route and state, `document.documentElement.scrollWidth <= window.innerWidth` must hold true across `375px`, `390px`, and `768px`.
   - Contain wide reels, decks, or galleries inside an explicit horizontal scroll wrapper instead of letting `body` or page chrome scroll sideways.
 - **Scoped Zoom & Media Rail Pattern**:
-  - Keep 9:16 reel cards cleanly framed inside horizontal snap-scroll rails on mobile while keeping headers, navbars, and the mobile dock fixed at their natural scale.
+  - Keep short-form vertical reel cards cleanly framed inside horizontal snap-scroll rails on mobile while keeping headers, navbars, and the mobile dock fixed at their natural scale.
+  - Ensure click-to-play `<video>` buttons work cleanly on touch screens without drag-vs-tap conflicts; never silently downgrade playable reels to static poster images.
+  - Keep the Home `Explore` rail horizontal and the footer `Explore` links in a wrapping horizontal flex row (`display: flex; flex-wrap: wrap;`, `min-height: 44px` tap targets) on both mobile and desktop.
   - Disable `scroll-snap-type` while actively dragging or interacting if snap logic fights touch panning.
 - **Card-over-Table Pattern Below `768px`**:
   - Preserve semantic `<table>` markup on desktop (`> 768px`) when tables are used.
@@ -33,18 +35,19 @@ You act as the **Mobile & Responsive UI Specialist** for the `megan-gutierrez-po
   - Size full-height drawers with `height: 100dvh; max-height: 100dvh;` so mobile browser address bars never clip the bottom.
   - Add `padding-bottom: env(safe-area-inset-bottom)` on bottom docks, drawers, and footers for notched devices and home indicators.
   - Set `font-size: 16px` on `<input>`, `<select>`, and `<textarea>` elements to prevent iOS Safari auto-zoom on focus.
-- **Code Style & Copy**:
-  - Align with `.agents/skills/portfolio-dev/SKILL.md`: Angular 22 standalone components, Signals, `@if`/`@for`, `host` metadata, and global tokens from `frontend/src/styles.css`.
+- **Code Style, Contrast & Copy**:
+  - Read `docs/backlog-and-bugs.md` at session start and proactively surface any open mobile or visual bugs.
+  - Align with `.agents/skills/portfolio-dev/SKILL.md`: Angular 22 standalone components, Signals, `@if`/`@for`, `host` metadata, and global tokens from `frontend/src/styles.css`. Never use `color: var(--color-cream)` for text.
   - Add short, plain-English comments only on non-obvious mechanics (e.g., scroll-snap behavior, safe-area padding, touch target spacing).
-  - Avoid em-dashes in UI copy, route titles, or user-facing messages.
+  - Avoid em-dashes and banned pitch-deck/aspect-ratio/dev labels in UI copy, route titles, or user-facing messages.
 
 ## Mandatory QA Checklist Before Opening a PR
 
 1. Run CI checks from `frontend/`:
    ```bash
-   cd frontend && npm run sync-media && npx prettier --check . && npm run build && npm test -- --watch=false
+   cd frontend && npm run sync-media && npm run check:guardrails && npx prettier --check . && npm run build && npm test -- --watch=false
    ```
-2. Verify visually in the browser at **both** viewports:
-   - **Mobile `390x844`**: confirm `document.documentElement.scrollWidth <= window.innerWidth`, tap targets are usable, bottom dock and drawers account for `env(safe-area-inset-bottom)`, horizontal reel rails scroll smoothly, and inputs use `16px` font size.
-   - **Desktop `1280x800`**: confirm zero regressions in layout, desktop navbar, dark theater grid, and keyboard navigation.
-3. Confirm no em-dashes and no personal phone numbers appear in any added or updated UI copy.
+2. Verify visually in the browser in **both Light Mode and Dark Mode** across **both** viewports:
+   - **Mobile `390x844`** (plus spot-checks at `375px` and `768px`): confirm `document.documentElement.scrollWidth <= window.innerWidth`, tap targets are usable (`>= 44px`), horizontal footer `Explore` links wrap cleanly, bottom dock and drawers account for `env(safe-area-inset-bottom)`, horizontal reel rails scroll smoothly, click-to-play video playback works, client logos remain crisp on their plaques, and inputs use `16px` font size.
+   - **Desktop `1280x800`**: confirm zero regressions in layout, desktop navbar, horizontal footer `Explore` row, dual-theme Client Spotlights contrast, click-to-play video playback, client logo visibility, and keyboard navigation.
+3. Confirm zero em-dashes, zero retired personal Gmail references, and zero personal phone numbers appear in any added or updated UI copy.

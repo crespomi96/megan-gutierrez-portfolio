@@ -20,7 +20,7 @@ export const PROFILE: PortfolioProfile = {
   location: 'Raleigh-Durham Triangle, NC',
   school: 'B.S. in Exercise & Sport Science (in progress)',
   graduationNote: "Completing bachelor's degree in Exercise and Sport Science",
-  email: 'mvannessag2025@gmail.com',
+  email: 'hellomeganvannessa@gmail.com',
   brandColors: {
     cream: '#F8F5EE',
     burgundy: '#641F32',
@@ -33,7 +33,7 @@ export const PROFILE: PortfolioProfile = {
     primaPink: '#F70D8A',
     primaSoftPink: '#FFE3F2',
     goddardIndigo: '#0D0073',
-    allBreedCrimson: '#C83232',
+    allBreedCrimson: '#D42341',
     theaterDark: '#141218',
     theaterSurface: '#1E1B24',
   },
@@ -100,8 +100,7 @@ export const CLIENT_SPOTLIGHTS: ClientSpotlight[] = [
         id: 'prima-event-coffee',
         title: 'POV: you ordered Prima Cafe for your event',
         caption: 'Bottled lattes and matcha event spread',
-        description:
-          'Short-form event showcase featuring bottled lattes and matcha ready for guests.',
+        description: 'Event video featuring bottled lattes and matcha ready for guests.',
         mediaPath: '/media/prima-cafe/reel-event-coffee.mp4',
         posterPath: '/media/prima-cafe/poster-event-coffee.jpg',
         socialUrl: '',
@@ -139,15 +138,15 @@ export const CLIENT_SPOTLIGHTS: ClientSpotlight[] = [
       {
         id: 'prima-bottled-lattes',
         title: 'BOTTLED LATTES',
-        subtitle: 'Coffee Subscription Graphic',
-        description: 'Promotional static graphic spotlighting bottled latte subscriptions.',
+        subtitle: 'Coffee Subscription',
+        description: 'Promotional graphic spotlighting bottled latte subscriptions.',
         mediaPath: '/media/prima-cafe/graphic-bottled-lattes.jpg',
         aspectRatio: '4:5',
       },
       {
         id: 'prima-blueberry-scones',
         title: 'Blueberry Scones',
-        subtitle: 'Pastry Promo',
+        subtitle: 'Bakery Promo',
         description: 'Bright bakery promo highlighting fresh blueberry scones for cafe guests.',
         mediaPath: '/media/prima-cafe/graphic-blueberry-scones.png',
         aspectRatio: '4:5',
@@ -169,7 +168,7 @@ export const CLIENT_SPOTLIGHTS: ClientSpotlight[] = [
     accentColor: '#0D0073',
     role: 'Social Media Marketing & Community Engagement',
     summary:
-      'High-reach vertical reels and school storytelling that earned 1.3 Million views and 210.6K likes while connecting local families.',
+      'High-reach reels and school storytelling that earned 1.3 Million views and 210.6K likes while connecting local families.',
     narrative:
       'At The Goddard School, I managed social media marketing, content creation, and community engagement to strengthen brand awareness and connect with local families. I developed promotional campaigns, created engaging social media content, coordinated school events, and built partnerships with local businesses to increase visibility, encourage enrollment, and strengthen community relationships.',
     metrics: [
@@ -181,7 +180,7 @@ export const CLIENT_SPOTLIGHTS: ClientSpotlight[] = [
         id: 'goddard-preschool-fashion',
         title: 'PRESCHOOL FASHION 🔥',
         caption: 'Playful classroom style reel',
-        description: 'High-energy vertical reel spotlighting everyday preschool personality.',
+        description: 'Playful classroom style reel spotlighting everyday preschool personality.',
         mediaPath: '/media/goddard-school/reel-preschool-fashion.mp4',
         posterPath: '/media/goddard-school/poster-preschool-fashion.jpg',
         socialUrl: '',
@@ -249,13 +248,18 @@ export const CLIENT_SPOTLIGHTS: ClientSpotlight[] = [
       'School Event Coordination',
       'Community Partnerships',
     ],
+    logoPath: '/media/goddard-school/logo-goddard-school.png',
+    logoAlt: 'The Goddard School logo',
+    logoSurface: 'dark',
+    websiteUrl: 'https://www.goddardschool.com/',
+    websiteLabel: 'Visit The Goddard School website',
   },
   {
     slug: 'all-breed-care',
     name: 'All Breed Care',
     shortName: 'All Breed',
     category: 'Pet Care & Local Services',
-    accentColor: '#C83232',
+    accentColor: '#D42341',
     role: 'Social Media Marketing & Community Outreach',
     summary:
       'Local-first reels, playful graphics, and consistent content calendars designed to reach Wake Forest and North Raleigh pet owners.',
@@ -292,32 +296,32 @@ export const CLIENT_SPOTLIGHTS: ClientSpotlight[] = [
         id: 'allbreed-9am-notification',
         title: '9:00 AM',
         caption: 'ALL BREED CARE: Your dog walker is on the way!',
-        description: 'Lock-screen notification mockup reel highlighting dependable walk updates.',
+        description: 'Playful walk-update reel highlighting dependable visits for pet parents.',
         mediaPath: '/media/all-breed-care/reel-9am-notification.mp4',
         posterPath: '/media/all-breed-care/poster-9am-notification.jpg',
         socialUrl: '',
         platformLabel: 'Instagram',
         aspectRatio: '9:16',
-        badge: 'Mockup Reel',
+        badge: 'Client Update',
       },
       {
         id: 'allbreed-wake-forest-walker',
         title: 'Looking for a dog walker near Wake Forest? 🐾',
-        caption: 'Hyper-local discovery reel',
-        description: 'Local discovery reel welcoming new dog walking clients around Wake Forest.',
+        caption: 'Neighborhood spotlight reel',
+        description: 'Local reel welcoming new dog walking clients around Wake Forest.',
         mediaPath: '/media/all-breed-care/reel-wake-forest-walker.mp4',
         posterPath: '/media/all-breed-care/poster-wake-forest-walker.jpg',
         socialUrl: '',
         platformLabel: 'Instagram',
         aspectRatio: '9:16',
-        badge: 'Local Discovery',
+        badge: 'Neighborhood Spotlight',
       },
     ],
     graphics: [
       {
         id: 'allbreed-scheduled-snack',
         title: 'Waiting patiently, for my next scheduled snack.',
-        subtitle: 'Feed Graphic',
+        subtitle: 'Social Graphic',
         description:
           'Relatable pet-parent graphic highlighting reliable feeding and care routines.',
         mediaPath: '/media/all-breed-care/graphic-scheduled-snack.jpg',
@@ -339,6 +343,11 @@ export const CLIENT_SPOTLIGHTS: ClientSpotlight[] = [
       'Community Outreach',
       'Marketing Strategy',
     ],
+    logoPath: '/media/all-breed-care/logo-all-breed-care.png',
+    logoAlt: 'All Breed Care logo',
+    logoSurface: 'light',
+    websiteUrl: 'https://www.allbreedcare.com/',
+    websiteLabel: 'Visit All Breed Care website',
   },
 ];
 
@@ -384,8 +393,8 @@ export const CONTACT_CONTENT: ContactContent = {
   heading: "LET'S CONNECT",
   subheading:
     'Open to freelance collaborations with hospitality, education, pet care, and lifestyle brands ready to grow through authentic social media storytelling.',
-  email: 'mvannessag2025@gmail.com',
-  mailtoHref: 'mailto:mvannessag2025@gmail.com?subject=Portfolio%20Inquiry',
+  email: 'hellomeganvannessa@gmail.com',
+  mailtoHref: 'mailto:hellomeganvannessa@gmail.com?subject=Portfolio%20Inquiry',
   availabilityNote:
     'Currently accepting select freelance social media management and content creation projects.',
   responseNote:
@@ -398,7 +407,7 @@ export const CONTACT_CONTENT: ContactContent = {
       id: 'reels-video',
       title: 'Short-Form Reels & Video',
       detail:
-        'Vertical 9:16 storytelling tailored for local reach, organic views, and brand personality.',
+        'Engaging short-form reels tailored for local reach, organic views, and brand personality.',
     },
     {
       id: 'social-management',

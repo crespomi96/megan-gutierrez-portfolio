@@ -5,7 +5,7 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 2.5rem;
   padding: 2.75rem 0 2.25rem;
 }
@@ -45,8 +45,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1.25rem;
 }
 
 .footer-nav a {
@@ -113,7 +115,10 @@
   }
 
   .footer-nav ul {
-    gap: 0.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.15rem;
   }
 
   .footer-nav a,

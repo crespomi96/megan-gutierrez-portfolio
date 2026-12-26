@@ -24,7 +24,7 @@ describe('ContactPage', () => {
 
     const mailtoAnchor = element.querySelector('a.email-cta-primary') as HTMLAnchorElement | null;
     expect(mailtoAnchor).not.toBeNull();
-    expect(mailtoAnchor?.getAttribute('href')).toContain('mailto:mvannessag2025@gmail.com');
+    expect(mailtoAnchor?.getAttribute('href')).toContain('mailto:hellomeganvannessa@gmail.com');
 
     expect(element.querySelector('#collab-heading')?.textContent?.trim()).toBe(
       'How We Can Work Together',
@@ -60,7 +60,7 @@ describe('ContactPage', () => {
     copyBtn.click();
     await fixture.whenStable();
 
-    expect(writeText).toHaveBeenCalledWith('mvannessag2025@gmail.com');
+    expect(writeText).toHaveBeenCalledWith('hellomeganvannessa@gmail.com');
     expect(showSpy).toHaveBeenCalledWith('Email address copied to clipboard.');
   });
 

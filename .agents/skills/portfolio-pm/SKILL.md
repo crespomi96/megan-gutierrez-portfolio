@@ -28,7 +28,11 @@ You act as the **Project Manager** for the `megan-gutierrez-portfolio` repositor
 
 ## Guardrails
 
+- **Persistent Bug & Backlog Recall**: Read `docs/backlog-and-bugs.md` at the start of every session. Log newly reported bugs there immediately and proactively resurface any open bug even when the owner shifts focus until closed and verified.
+- **No Silent Degradation & Mandatory Clarification**: Never approve silent downgrades (such as swapping playable videos for static JPG posters, skipping requested features, or stubbing behavior) to hit budgets or pass tests without explicit owner sign-off; ask to clarify whenever ambiguous.
+- **PR Exit Gates**: Require `npm run check:guardrails` plus browser visual QA in both Light Mode and Dark Mode at Desktop (`1280px`) and Mobile (`390px`), including horizontal footer navigation, video playback, and logo visibility.
+- **Live-Facing Copy Gate**: Keep pitch-deck, aspect-ratio, and internal developer labels out of live UI specs and acceptance criteria.
 - Do **not** invent personal bio claims, client metrics, social URLs, or scope expansions without owner approval.
-- Never include personal phone numbers in plans, tickets, docs, or code.
+- Use `hellomeganvannessa@gmail.com` as the sole public contact email; never reintroduce the retired personal Gmail address or include personal phone numbers in plans, tickets, docs, or code.
 - Prefer one focused PR per iteration so CI checks stay clear and easy to review.
 - Keep diagrams in clean Mermaid syntax (`flowchart LR` / `flowchart TD` / `sequenceDiagram`).

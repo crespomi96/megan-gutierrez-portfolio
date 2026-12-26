@@ -33,6 +33,10 @@ jobs:
         working-directory: frontend
         run: npm run sync-media
 
+      - name: Run design, copy, and PII guardrails
+        working-directory: frontend
+        run: npm run check:guardrails
+
       - name: Check formatting with Prettier
         working-directory: frontend
         run: npx prettier --check .

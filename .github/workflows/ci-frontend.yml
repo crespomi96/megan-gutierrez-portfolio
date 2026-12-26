@@ -41,6 +41,9 @@ jobs:
       - name: Sync media manifest
         run: npm run sync-media
 
+      - name: Run design, copy, and PII guardrails
+        run: npm run check:guardrails
+
       - name: Check formatting with Prettier
         run: npx prettier --check .
 
