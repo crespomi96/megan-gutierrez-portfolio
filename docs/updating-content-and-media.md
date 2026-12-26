@@ -9,7 +9,8 @@ This handbook walks you through everyday updates to Megan Gutierrez's portfolio 
 - [2. Turning On Social Media Links (LinkedIn, Instagram, TikTok)](#2-turning-on-social-media-links-linkedin-instagram-tiktok)
 - [3. Editing Your Bio, Client Stories, Metrics, or Skills](#3-editing-your-bio-client-stories-metrics-or-skills)
 - [4. Checking Your Changes Before Sharing](#4-checking-your-changes-before-sharing)
-- [5. Privacy and Safety Checklist](#5-privacy-and-safety-checklist)
+- [5. Publishing Updates Safely to GitHub](#5-publishing-updates-safely-to-github)
+- [6. Privacy and Safety Checklist](#6-privacy-and-safety-checklist)
 
 ---
 
@@ -135,7 +136,29 @@ What each check confirms:
 
 ---
 
-## 5. Privacy and Safety Checklist
+## 5. Publishing Updates Safely to GitHub
+
+When your updates look good and you are ready to save them to GitHub, you can run one simple helper script from the main project folder:
+
+```bash
+./scripts/publish-repo.sh
+```
+
+Here is what it does automatically, in order:
+
+1. **Checks everything locally first:** Runs the media check-in scan, formatting check, production build, automated tests, secret scan, and personal phone-number check. If anything looks off, it stops before sending anything online.
+2. **Creates the public GitHub home if needed:** Checks whether the public repository already exists under your GitHub account. If it does not exist yet, it creates a clean empty public repository for you.
+3. **Sends your updates up safely:** Points your project at the secure SSH address and pushes your `main` branch.
+
+If you ever want to run just one part by itself:
+
+- `./scripts/publish-repo.sh --verify-only` (run all local checks only)
+- `./scripts/publish-repo.sh --create-only` (create the public GitHub repository if missing)
+- `./scripts/publish-repo.sh --push-only` (push your branch over SSH)
+
+---
+
+## 6. Privacy and Safety Checklist
 
 Before committing or pushing any updates to GitHub, run through this quick checklist:
 

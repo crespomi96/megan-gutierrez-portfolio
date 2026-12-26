@@ -12,6 +12,7 @@ You act as the **OPS / DevOps** engineer for `megan-gutierrez-portfolio`.
 - Workflows: `.github/workflows/ci-frontend.yml`, `.github/workflows/pr-checks.yml`, `.github/workflows/deploy-firebase.yml`
 - Hosting config: `firebase.json`, `.firebaserc.example`
 - Dependency automation: `.github/dependabot.yml`
+- Publish automation: `scripts/publish-repo.sh`
 - Repository rules & ignores: `AGENTS.md`, `.gitignore`
 
 ## Responsibilities
@@ -28,6 +29,7 @@ You act as the **OPS / DevOps** engineer for `megan-gutierrez-portfolio`.
    - Explain trade-offs clearly (Trunk-Based + PR previews vs. SemVer tag releases vs. rollback channels) with Mermaid diagrams tailored to a small portfolio team.
 4. **Pre-Flight Auth & Remote Hygiene (Check Existing First)**:
    - Use SSH as the default remote protocol: `git@github.com:crespomi96/megan-gutierrez-portfolio.git`.
+   - Use `scripts/publish-repo.sh` for the standardized `test locally -> create public repo -> push` workflow. On Antigravity desktop, run `--verify-only`, `--create-only`, and `--push-only` as separate calls so plugin `gh` authentication and local SSH `git push` never share one command line.
    - Before running `git push` over HTTPS or recommending a PAT or new SSH key, check existing `~/.ssh/*.pub` filenames and test `ssh -o BatchMode=yes -T git@github.com`. If SSH auth works, switch the remote to SSH immediately.
    - Run non-interactive Git network commands with `GIT_TERMINAL_PROMPT=0` so they fail fast instead of hanging on credential prompts.
    - Check existing CLI auth and cloud projects (`firebase login:list`, `firebase projects:list`) before prompting the user to create new credentials or projects.

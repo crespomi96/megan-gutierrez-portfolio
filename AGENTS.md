@@ -13,6 +13,7 @@ Before asking the user to generate new keys/tokens or running commands that can 
    - Before running `git push` against an `https://github.com/...` remote when `git config credential.helper` is unset, check `~/.ssh/` (filenames and `*.pub` only, never read or print private keys) and run `ssh -o BatchMode=yes -T git@github.com`.
    - If SSH authentication succeeds for the repo owner, switch `origin` to `git@github.com:crespomi96/megan-gutierrez-portfolio.git` and push directly instead of hanging on HTTPS credentials or asking the user to create a PAT.
    - Prefix non-interactive Git network commands with `GIT_TERMINAL_PROMPT=0` so missing credentials fail immediately instead of hanging.
+   - Standard publish flow (`test locally -> create public repo -> push local repo`): use `./scripts/publish-repo.sh`. On Antigravity desktop, keep `gh` API commands and SSH `git push` commands separate by running `--verify-only`, `--create-only`, and `--push-only` as separate calls so plugin `gh` auth and local SSH keys never collide.
 2. **Existing Resources & CLI Auth First**:
    - Always inspect existing local configs and authenticated CLIs (e.g., `~/.ssh/`, `firebase login:list`, `firebase projects:list`, `.firebaserc`) before proposing or creating new keys, tokens, or cloud projects.
 3. **Secrets Hygiene (Zero Key Literals in Git)**:

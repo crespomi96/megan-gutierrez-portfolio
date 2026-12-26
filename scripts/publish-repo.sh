@@ -1,0 +1,229 @@
+#!/usr/bin/env bash
+# Portable, idempotent publish pipeline for portfolio repositories:
+#   1. Test locally (sync-media, Prettier, production build, Vitest, secret & privacy scans)
+#   2. Create a clean public GitHub repository via `gh` (if it does not exist yet)
+#   3. Configure SSH `origin` and push the local branch
+#
+# Usage:
+#   ./scripts/publish-repo.sh                         # Run verify -> create -> push
+#   ./scripts/publish-repo.sh --verify-only           # Run local checks only
+#   ./scripts/publish-repo.sh --create-only           # Create public GitHub repo if missing
+#   ./scripts/publish-repo.sh --push-only             # Ensure SSH origin and push branch
+#
+# Options:
+#   --owner <owner>           GitHub owner (default: crespomi96)
+#   --repo <name>             Repository name (default: repo root folder name)
+#   --description <text>      GitHub description when creating a new repo
+#   --branch <name>           Branch to push (default: main)
+#   -h, --help                Show this help text
+
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+OWNER="crespomi96"
+REPO="$(basename "$REPO_ROOT")"
+DESCRIPTION="Portfolio web application"
+BRANCH="main"
+MODE="all"
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --verify-only)
+      MODE="verify"
+      shift
+      ;;
+    --create-only)
+      MODE="create"
+      shift
+      ;;
+    --push-only)
+      MODE="push"
+      shift
+      ;;
+    --owner)
+      OWNER="${2:?Missing value for --owner}"
+      shift 2
+      ;;
+    --repo)
+      REPO="${2:?Missing value for --repo}"
+      shift 2
+      ;;
+    --description)
+      DESCRIPTION="${2:?Missing value for --description}"
+      shift 2
+      ;;
+    --branch)
+      BRANCH="${2:?Missing value for --branch}"
+      shift 2
+      ;;
+    -h|--help)
+      sed -n '1,21p' "$0"
+      exit 0
+      ;;
+    *)
+      echo "Error: Unknown argument '$1'" >&2
+      echo "Run './scripts/publish-repo.sh --help' for usage." >&2
+      exit 1
+      ;;
+  esac
+done
+
+SSH_REMOTE="git@github.com:${OWNER}/${REPO}.git"
+
+resolve_gh_bin() {
+  if [[ -n "${GH_BIN:-}" && -x "${GH_BIN}" ]]; then
+    echo "${GH_BIN}"
+    return 0
+  fi
+  if [[ -x "/home/mvann/.gemini/config/plugins/github/skills/github/scripts/gh" ]]; then
+    echo "/home/mvann/.gemini/config/plugins/github/skills/github/scripts/gh"
+    return 0
+  fi
+  if command -v gh >/dev/null 2>&1; then
+    command -v gh
+    return 0
+  fi
+  echo ""
+  return 1
+}
+
+detect_frontend_dir() {
+  if [[ -f "${REPO_ROOT}/frontend/package.json" ]]; then
+    echo "${REPO_ROOT}/frontend"
+  elif [[ -f "${REPO_ROOT}/package.json" ]]; then
+    echo "${REPO_ROOT}"
+  else
+    echo ""
+  fi
+}
+
+has_npm_script() {
+  local dir="$1"
+  local script_name="$2"
+  node -e "const p=require(process.argv[1]); process.exit(p.scripts && p.scripts[process.argv[2]] ? 0 : 1)" \
+    "${dir}/package.json" "${script_name}"
+}
+
+verify_local() {
+  echo "==> [1/3] Running local verification gate in ${REPO_ROOT}"
+  local frontend_dir
+  frontend_dir="$(detect_frontend_dir)"
+
+  if [[ -z "$frontend_dir" ]]; then
+    echo "Error: Could not find package.json in repo root or frontend/." >&2
+    exit 1
+  fi
+
+  (
+    cd "$frontend_dir"
+    if has_npm_script "$frontend_dir" "sync-media"; then
+      echo "--> npm run sync-media"
+      npm run sync-media
+    fi
+    if [[ -f ".prettierrc" || -f ".prettierrc.json" || -x "node_modules/.bin/prettier" ]]; then
+      echo "--> npx prettier --check ."
+      npx prettier --check .
+    fi
+    if has_npm_script "$frontend_dir" "build"; then
+      echo "--> npm run build"
+      npm run build
+    fi
+    if has_npm_script "$frontend_dir" "test"; then
+      echo "--> npm test -- --watch=false"
+      npm test -- --watch=false
+    fi
+  )
+
+  echo "--> Checking for forbidden tracked config files (.firebaserc, .env*)"
+  local forbidden
+  forbidden="$(git -C "$REPO_ROOT" ls-files | grep -E '(^|/)(\.firebaserc|\.env($|\.))' | grep -vE '\.example$' || true)"
+  if [[ -n "$forbidden" ]]; then
+    echo "Error: Forbidden sensitive/local config files are tracked in git:" >&2
+    echo "$forbidden" >&2
+    exit 1
+  fi
+
+  echo "--> Scanning tracked files for literal secret patterns"
+  local secret_hits
+  secret_hits="$(git -C "$REPO_ROOT" grep -nE \
+    'AIza[0-9A-Za-z_-]{30,}|-----BEGIN (RSA|OPENSSH|EC|PRIVATE) KEY-----|"private_key_id"[[:space:]]*:|ghp_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,}' \
+    || true)"
+  if [[ -n "$secret_hits" ]]; then
+    echo "Error: Potential secret literal detected in tracked files:" >&2
+    echo "$secret_hits" >&2
+    exit 1
+  fi
+
+  echo "--> Scanning content and docs for US phone number patterns"
+  local scan_paths=()
+  for candidate in frontend/src frontend/public docs AGENTS.md .agents README.md; do
+    if [[ -e "${REPO_ROOT}/${candidate}" ]]; then
+      scan_paths+=("$candidate")
+    fi
+  done
+  if [[ ${#scan_paths[@]} -gt 0 ]]; then
+    local phone_hits
+    phone_hits="$(git -C "$REPO_ROOT" grep -nE '\b[0-9]{3}-[0-9]{3}-[0-9]{4}\b' -- "${scan_paths[@]}" || true)"
+    if [[ -n "$phone_hits" ]]; then
+      echo "Error: Potential phone number pattern detected:" >&2
+      echo "$phone_hits" >&2
+      exit 1
+    fi
+  fi
+
+  echo "Local verification gate PASSED."
+}
+
+create_public_repo() {
+  echo "==> [2/3] Ensuring public GitHub repository ${OWNER}/${REPO} exists"
+  local gh_cmd
+  gh_cmd="$(resolve_gh_bin)"
+  if [[ -z "$gh_cmd" ]]; then
+    echo "Error: GitHub CLI (gh) was not found. Install gh or connect the Antigravity GitHub plugin." >&2
+    exit 1
+  fi
+
+  "$gh_cmd" auth status >/dev/null
+  if "$gh_cmd" repo view "${OWNER}/${REPO}" >/dev/null 2>&1; then
+    echo "Repository ${OWNER}/${REPO} already exists on GitHub."
+  else
+    echo "Creating public repository ${OWNER}/${REPO}..."
+    "$gh_cmd" repo create "${OWNER}/${REPO}" --public --description "${DESCRIPTION}"
+    echo "Created https://github.com/${OWNER}/${REPO}"
+  fi
+}
+
+push_ssh() {
+  echo "==> [3/3] Pushing branch '${BRANCH}' to ${SSH_REMOTE}"
+  if git -C "$REPO_ROOT" remote get-url origin >/dev/null 2>&1; then
+    local current_url
+    current_url="$(git -C "$REPO_ROOT" remote get-url origin)"
+    if [[ "$current_url" != "$SSH_REMOTE" ]]; then
+      echo "Updating origin remote to SSH: ${SSH_REMOTE}"
+      git -C "$REPO_ROOT" remote set-url origin "$SSH_REMOTE"
+    fi
+  else
+    echo "Adding SSH origin remote: ${SSH_REMOTE}"
+    git -C "$REPO_ROOT" remote add origin "$SSH_REMOTE"
+  fi
+
+  GIT_TERMINAL_PROMPT=0 git -C "$REPO_ROOT" push -u origin "$BRANCH"
+  echo "Push complete."
+}
+
+case "$MODE" in
+  verify)
+    verify_local
+    ;;
+  create)
+    create_public_repo
+    ;;
+  push)
+    push_ssh
+    ;;
+  all)
+    verify_local
+    create_public_repo
+    push_ssh
+    ;;
+esac
