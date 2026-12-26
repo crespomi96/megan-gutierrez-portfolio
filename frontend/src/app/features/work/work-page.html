@@ -1,0 +1,178 @@
+<section
+  class="work-theater"
+  data-surface="theater"
+  [style.--active-accent]="activeClient().accentColor"
+>
+  <div class="page-shell">
+    <div class="theater-topbar">
+      <div class="progress-segments" role="tablist" aria-label="Client case studies">
+        @for (client of clients; track client.slug; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="segment-control"
+            [class.is-active]="i === activeIndex()"
+            [class.is-visited]="i < activeIndex()"
+            [attr.aria-selected]="i === activeIndex()"
+            [attr.aria-current]="i === activeIndex() ? 'page' : null"
+            (click)="goToClient(i)"
+          >
+            <span class="segment-track" aria-hidden="true"></span>
+            <span class="segment-text">
+              <span
+                class="client-accent-dot"
+                [style.background]="client.accentColor"
+                aria-hidden="true"
+              ></span>
+              <span class="segment-name-full">{{ client.name }}</span>
+              <span class="segment-name-short">{{ client.shortName }}</span>
+            </span>
+          </button>
+        }
+      </div>
+
+      <div class="deck-controls" aria-label="Case study deck controls">
+        <button
+          type="button"
+          class="btn btn-theater-ghost deck-btn"
+          (click)="showPrev()"
+          [attr.aria-label]="'Previous client: ' + prevClient().name"
+        >
+          Prev
+        </button>
+        <span class="deck-counter" aria-live="polite">
+          {{ activeIndex() + 1 }} / {{ clients.length }}
+        </span>
+        <button
+          type="button"
+          class="btn btn-theater-ghost deck-btn"
+          (click)="showNext()"
+          [attr.aria-label]="'Next client: ' + nextClient().name"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+
+    <div class="theater-hero">
+      <div class="narrative-column">
+        <span class="client-category-pill">
+          <span
+            class="client-accent-dot"
+            [style.background]="activeClient().accentColor"
+            aria-hidden="true"
+          ></span>
+          {{ activeClient().category }}
+        </span>
+
+        <h1 class="client-title">{{ activeClient().name }}</h1>
+        <p class="client-role">{{ activeClient().role }}</p>
+        <p class="client-narrative">{{ activeClient().narrative }}</p>
+
+        @if (activeClient().metrics.length > 0) {
+          <div class="spotlight-metrics" aria-label="Highlighted campaign metrics">
+            @for (metric of activeClient().metrics; track metric.label) {
+              <div class="spotlight-metric-card">
+                <span class="spotlight-metric-value">{{ metric.value }}</span>
+                <span class="spotlight-metric-label">{{ metric.label }}</span>
+              </div>
+            }
+          </div>
+        }
+
+        <div class="deliverables-wrap">
+          <p class="deliverables-heading">Key Focus Areas</p>
+          <ul class="deliverables-list">
+            @for (item of activeClient().deliverables; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="theater-summary-box">
+        <p class="summary-kicker">Story Deck Hint</p>
+        <p class="summary-copy">
+          Use the progress tabs above or press your left and right arrow keys to move between client
+          spotlights.
+        </p>
+        <div class="summary-stats">
+          <div>
+            <strong>{{ activeClient().reels.length }}</strong>
+            <span>Short-Form Reels</span>
+          </div>
+          <div>
+            <strong>{{ activeClient().graphics.length }}</strong>
+            <span>Static Graphics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reels-section">
+      <div class="subsection-head">
+        <h2>Vertical Reels</h2>
+        <span class="subsection-note">9:16 short-form video showcase</span>
+        <span class="swipe-hint" aria-hidden="true">Swipe to browse reels &rarr;</span>
+      </div>
+
+      <div class="reels-rail" [class.has-five]="activeClient().reels.length >= 5">
+        @for (reel of activeClient().reels; track reel.id) {
+          <app-reel-card
+            class="rail-item"
+            [reel]="reel"
+            [clientName]="activeClient().name"
+            [accentColor]="activeClient().accentColor"
+          />
+        }
+      </div>
+    </div>
+
+    @if (activeClient().graphics.length > 0) {
+      <div class="graphics-section">
+        <div class="subsection-head">
+          <h2>Feed Graphics &amp; Promos</h2>
+          <span class="subsection-note">Designed campaign visuals</span>
+        </div>
+
+        <div class="graphics-grid">
+          @for (graphic of activeClient().graphics; track graphic.id) {
+            <article class="graphic-card">
+              <app-media-frame
+                variant="theater"
+                aspectRatio="4 / 5"
+                [path]="graphic.mediaPath"
+                [alt]="graphic.title + ' graphic for ' + activeClient().name"
+                [label]="graphic.title"
+                [subtitle]="graphic.subtitle"
+                [accentColor]="activeClient().accentColor"
+              />
+              <div class="graphic-meta">
+                <p class="graphic-subtitle">{{ graphic.subtitle }}</p>
+                <h3>{{ graphic.title }}</h3>
+                <p class="graphic-desc">{{ graphic.description }}</p>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    }
+
+    <nav class="case-study-pager" aria-label="Adjacent client case studies">
+      <button type="button" class="pager-card" (click)="showPrev()">
+        <span class="pager-dir">Previous Spotlight</span>
+        <span class="pager-name">{{ prevClient().name }}</span>
+      </button>
+
+      <a class="pager-card pager-cta" routerLink="/contact">
+        <span class="pager-dir">Like This Approach?</span>
+        <span class="pager-name">Work With Me</span>
+      </a>
+
+      <button type="button" class="pager-card is-right" (click)="showNext()">
+        <span class="pager-dir">Next Spotlight</span>
+        <span class="pager-name">{{ nextClient().name }}</span>
+      </button>
+    </nav>
+  </div>
+</section>

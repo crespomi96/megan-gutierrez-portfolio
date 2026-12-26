@@ -1,0 +1,125 @@
+.site-footer {
+  background: var(--color-cream);
+  padding: 2rem 0 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 2.75rem 0 2.25rem;
+}
+
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  line-height: 1.05;
+}
+
+.footer-role {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.footer-summary {
+  margin: 0.65rem 0 0;
+  max-width: 38ch;
+  font-size: 0.94rem;
+  color: var(--color-muted);
+}
+
+.footer-heading {
+  margin: 0 0 0.85rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.footer-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer-nav a {
+  font-size: 0.94rem;
+  color: var(--color-muted);
+  transition: color 150ms ease;
+}
+
+.footer-nav a:hover {
+  color: var(--color-burgundy);
+}
+
+.footer-email {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-warm-tan);
+  word-break: break-word;
+}
+
+.footer-email:hover {
+  text-decoration-color: var(--color-burgundy);
+}
+
+.footer-location {
+  margin: 0.55rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.84rem;
+  color: var(--color-muted);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    overflow-x: clip;
+    padding-bottom: var(--mobile-dock-clearance, calc(6rem + env(safe-area-inset-bottom, 0px)));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 0 1.75rem;
+  }
+
+  .footer-grid > * {
+    min-width: 0;
+  }
+
+  .footer-nav ul {
+    gap: 0.1rem;
+  }
+
+  .footer-nav a,
+  .footer-email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

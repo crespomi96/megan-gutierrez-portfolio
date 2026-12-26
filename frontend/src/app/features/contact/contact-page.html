@@ -1,0 +1,52 @@
+<section class="contact-section">
+  <div class="page-shell">
+    <div class="contact-card">
+      <div class="contact-primary">
+        <p class="eyebrow">{{ contact.eyebrow }}</p>
+        <h1 class="display-heading contact-title">{{ contact.heading }}</h1>
+        <p class="contact-subheading">{{ contact.subheading }}</p>
+
+        <div class="direct-email-box">
+          <span class="direct-email-label">Direct Email</span>
+          <a class="direct-email-address" [href]="safeMailtoHref">{{ contact.email }}</a>
+        </div>
+
+        <app-email-cta [email]="contact.email" [mailtoHref]="contact.mailtoHref" />
+
+        <p class="contact-note">{{ contact.availabilityNote }}</p>
+        <p class="contact-note muted">{{ contact.responseNote }}</p>
+      </div>
+
+      <aside class="social-column" aria-labelledby="social-heading">
+        <h2 id="social-heading" class="social-heading">Social Channels</h2>
+        <p class="social-copy">
+          Official profile links will appear here as each channel is connected.
+        </p>
+
+        <div class="social-list">
+          @for (item of socialItems; track item.id) {
+            @if (item.isLive) {
+              <a
+                class="social-item is-live"
+                [href]="item.safeUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="social-label">{{ item.label }}</span>
+                <span class="social-handle">{{ item.handle }}</span>
+              </a>
+            } @else {
+              <div class="social-item is-coming-soon">
+                <div>
+                  <span class="social-label">{{ item.label }}</span>
+                  <span class="social-handle">{{ item.handle }}</span>
+                </div>
+                <span class="status-pill">{{ item.statusNote }}</span>
+              </div>
+            }
+          }
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<section class="skills-section">
+  <div class="page-shell">
+    <div class="skills-header">
+      <p class="eyebrow">Capabilities &amp; Tools</p>
+      <h1 class="display-heading skills-title">Skills</h1>
+      <p class="skills-subtitle">
+        A blend of creative storytelling, short-form production, platform strategy, and organized
+        campaign execution.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      @for (category of categories; track category.id) {
+        <article class="skill-card">
+          <h2 class="skill-card-title">{{ category.title }}</h2>
+          <ul class="skill-list">
+            @for (skill of category.skills; track skill) {
+              <li>{{ skill }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+
+    <hr class="editorial-divider skills-divider" />
+
+    <section class="strengths-strip" aria-labelledby="strengths-heading">
+      <h2 id="strengths-heading" class="strengths-heading">ADDITIONAL STRENGTHS</h2>
+      <ul class="strengths-list">
+        @for (strength of strengths; track strength) {
+          <li class="strength-pill">{{ strength }}</li>
+        }
+      </ul>
+    </section>
+
+    <div class="skills-footer-cta">
+      <p>Ready to pair creative content with consistent brand strategy?</p>
+      <a class="btn btn-primary" routerLink="/contact">Work With Me</a>
+    </div>
+  </div>
+</section>

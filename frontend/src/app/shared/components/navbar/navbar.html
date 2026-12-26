@@ -1,0 +1,27 @@
+<header class="site-header">
+  <div class="page-shell header-inner">
+    <a class="brand-wordmark" routerLink="/" [attr.aria-label]="profile.name + ' home'">
+      <span class="brand-monogram" aria-hidden="true">MG</span>
+      <span class="brand-name">{{ profile.name }}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a
+        class="nav-link"
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+      <a class="nav-link" routerLink="/about" routerLinkActive="is-active">About</a>
+      <a class="nav-link" routerLink="/work/prima-coffee" routerLinkActive="is-active">Work</a>
+      <a class="nav-link" routerLink="/skills" routerLinkActive="is-active">Skills</a>
+      <a class="btn btn-primary nav-cta" routerLink="/contact" routerLinkActive="is-cta-active">
+        Work With Me
+      </a>
+    </nav>
+
+    <a class="mobile-about-link" routerLink="/about" routerLinkActive="is-active">About</a>
+  </div>
+</header>

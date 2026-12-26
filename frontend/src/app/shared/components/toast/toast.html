@@ -1,0 +1,16 @@
+@if (toast.visible()) {
+  <div class="toast-region" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-card">
+      <span class="toast-dot" aria-hidden="true"></span>
+      <span class="toast-text">{{ toast.message() }}</span>
+      <button
+        type="button"
+        class="toast-dismiss"
+        (click)="toast.dismiss()"
+        aria-label="Dismiss notification"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+}

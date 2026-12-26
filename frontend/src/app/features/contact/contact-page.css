@@ -1,0 +1,198 @@
+.contact-section {
+  padding: clamp(2.75rem, 6vw, 5.25rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+  overflow-x: clip;
+}
+
+.contact-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-cream-elevated);
+  border: 1px solid var(--color-warm-tan);
+  box-shadow: var(--shadow-editorial);
+}
+
+.contact-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-title {
+  font-size: clamp(2.85rem, 5.8vw, 4.6rem);
+  letter-spacing: 0.01em;
+}
+
+.contact-subheading {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.direct-email-box {
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--color-dusty-blue);
+  border: 1px solid var(--color-dusty-blue-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.direct-email-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.direct-email-address {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  font-weight: 600;
+  color: var(--color-burgundy);
+  word-break: break-word;
+}
+
+.direct-email-address:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-note {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.contact-note.muted {
+  margin-top: -0.65rem;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.social-column {
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-self: start;
+}
+
+.social-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+}
+
+.social-copy {
+  margin: -0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-cream-elevated);
+  border: 1px solid var(--color-border);
+}
+
+.social-item.is-live {
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.social-item.is-live:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-burgundy);
+  box-shadow: var(--shadow-soft);
+}
+
+.social-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-burgundy);
+}
+
+.social-handle {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.status-pill {
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-dusty-blue);
+  border: 1px solid var(--color-dusty-blue-border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 2rem 0 3rem;
+  }
+
+  .contact-card {
+    padding: 1.5rem 1.25rem;
+    gap: 1.75rem;
+  }
+
+  .contact-card,
+  .contact-primary,
+  .direct-email-box,
+  .social-column,
+  .social-item {
+    min-width: 0;
+  }
+
+  .direct-email-address {
+    font-size: clamp(1.2rem, 5.2vw, 1.55rem);
+    overflow-wrap: anywhere;
+  }
+
+  .social-column {
+    padding: 1.25rem;
+  }
+
+  .social-item {
+    flex-wrap: wrap;
+    min-height: 52px;
+  }
+}

@@ -1,0 +1,213 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.reel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.phone-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--color-theater-surface);
+  border: 1px solid rgba(248, 245, 238, 0.14);
+  box-shadow: var(--shadow-theater);
+}
+
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0d0c10;
+}
+
+.reel-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(
+      circle at 50% 34%,
+      color-mix(in srgb, var(--client-accent) 26%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(175deg, #25222d 0%, #17151c 100%);
+  color: var(--color-theater-ink);
+  overflow: hidden;
+}
+
+.reel-ambient-glow {
+  position: absolute;
+  inset: -20% -20% auto;
+  height: 45%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--client-accent) 24%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.reel-top-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.client-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 19, 24, 0.72);
+  border: 1px solid rgba(248, 245, 238, 0.14);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-cream);
+}
+
+.reel-badge,
+.reel-badge-inline {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--client-accent) 28%, rgba(20, 19, 24, 0.75));
+  border: 1px solid color-mix(in srgb, var(--client-accent) 55%, rgba(248, 245, 238, 0.15));
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+}
+
+.reel-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding-inline: 0.3rem;
+}
+
+.play-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(248, 245, 238, 0.1);
+  border: 1px solid rgba(248, 245, 238, 0.28);
+  color: var(--color-cream);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.play-ring svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 2px;
+}
+
+.reel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--color-cream);
+}
+
+.reel-caption {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-theater-muted);
+}
+
+.reel-footer-note {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(248, 245, 238, 0.1);
+}
+
+.reel-description {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: rgba(248, 245, 238, 0.78);
+}
+
+.reel-file-hint {
+  align-self: flex-start;
+  padding: 0.22rem 0.58rem;
+  border-radius: var(--radius-pill);
+  background: rgba(248, 245, 238, 0.08);
+  color: rgba(248, 245, 238, 0.68);
+  font-size: 0.66rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.reel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-inline: 0.2rem;
+}
+
+.reel-badge-inline {
+  align-self: flex-start;
+}
+
+.reel-meta-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-cream);
+}
+
+.reel-meta-caption {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-theater-muted);
+}
+
+@media (max-width: 768px) {
+  /* Allow natural horizontal rail swipes and vertical page scrolls simultaneously. */
+  .phone-frame {
+    touch-action: pan-x pan-y;
+  }
+}
+
+@media (max-width: 480px) {
+  .reel-placeholder {
+    padding: 1rem;
+  }
+
+  .reel-title {
+    font-size: 1.18rem;
+  }
+}

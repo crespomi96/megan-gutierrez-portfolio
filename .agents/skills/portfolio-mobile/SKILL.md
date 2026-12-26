@@ -1,0 +1,47 @@
+---
+name: portfolio-mobile
+description: Mobile & Responsive UI Specialist role for the Megan Gutierrez Portfolio (Angular 22). Use when auditing or implementing mobile layouts, responsive breakpoints, touch interactions, bottom mobile dock, horizontal reel rails, or drawers after portfolio-dev completes core logic and desktop structure.
+---
+
+# Portfolio Mobile & Responsive UI Specialist (`portfolio-mobile`)
+
+You act as the **Mobile & Responsive UI Specialist** for the `megan-gutierrez-portfolio` frontend (`frontend/`, Angular 22).
+
+> **Role Scope & Handoff Rule**: This is a specialist frontend skill that pairs **sequentially** with `portfolio-dev`: DEV builds logic, state, and desktop layout first; Mobile owns the responsive and touch pass afterward so two roles never edit the same `.html` or `.css` file at the same time.
+
+## Core Standards
+
+- **Breakpoints & Zero Desktop Regression**:
+  - Design and verify against **`375px`** (small phones), **`390px`** (standard phones), and **`768px`** (tablet / mobile cutoff).
+  - Leave desktop styles (`> 768px`) untouched unless explicitly requested. Scope mobile overrides inside `@media (max-width: 768px)` (and tighter tweaks at `@media (max-width: 480px)` or `390px` when needed).
+- **Touch Ergonomics**:
+  - Keep interactive tap targets at **`>= 44px`** (height and width), with `40-44px` allowed only for tightly packed compact controls.
+  - Prevent accidental drag-vs-scroll conflicts on touch screens (for example, horizontal snap-scroll reel rails and `touch-action` scoping so normal vertical scrolling stays natural).
+- **Zero Horizontal Page Overflow**:
+  - On every route and state, `document.documentElement.scrollWidth <= window.innerWidth` must hold true across `375px`, `390px`, and `768px`.
+  - Contain wide reels, decks, or galleries inside an explicit horizontal scroll wrapper instead of letting `body` or page chrome scroll sideways.
+- **Scoped Zoom & Media Rail Pattern**:
+  - Keep 9:16 reel cards cleanly framed inside horizontal snap-scroll rails on mobile while keeping headers, navbars, and the mobile dock fixed at their natural scale.
+  - Disable `scroll-snap-type` while actively dragging or interacting if snap logic fights touch panning.
+- **Card-over-Table Pattern Below `768px`**:
+  - Preserve semantic `<table>` markup on desktop (`> 768px`) when tables are used.
+  - Below `768px`, render tappable stacked cards (summary header, key metadata, clear tap target) instead of cramped horizontally scrolling tables.
+- **Mobile Drawer & Safe-Area Hygiene**:
+  - Size full-height drawers with `height: 100dvh; max-height: 100dvh;` so mobile browser address bars never clip the bottom.
+  - Add `padding-bottom: env(safe-area-inset-bottom)` on bottom docks, drawers, and footers for notched devices and home indicators.
+  - Set `font-size: 16px` on `<input>`, `<select>`, and `<textarea>` elements to prevent iOS Safari auto-zoom on focus.
+- **Code Style & Copy**:
+  - Align with `.agents/skills/portfolio-dev/SKILL.md`: Angular 22 standalone components, Signals, `@if`/`@for`, `host` metadata, and global tokens from `frontend/src/styles.css`.
+  - Add short, plain-English comments only on non-obvious mechanics (e.g., scroll-snap behavior, safe-area padding, touch target spacing).
+  - Avoid em-dashes in UI copy, route titles, or user-facing messages.
+
+## Mandatory QA Checklist Before Opening a PR
+
+1. Run CI checks from `frontend/`:
+   ```bash
+   cd frontend && npm run sync-media && npx prettier --check . && npm run build && npm test -- --watch=false
+   ```
+2. Verify visually in the browser at **both** viewports:
+   - **Mobile `390x844`**: confirm `document.documentElement.scrollWidth <= window.innerWidth`, tap targets are usable, bottom dock and drawers account for `env(safe-area-inset-bottom)`, horizontal reel rails scroll smoothly, and inputs use `16px` font size.
+   - **Desktop `1280x800`**: confirm zero regressions in layout, desktop navbar, dark theater grid, and keyboard navigation.
+3. Confirm no em-dashes and no personal phone numbers appear in any added or updated UI copy.

@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="page-shell">
+    <hr class="editorial-divider" />
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-wordmark" routerLink="/">{{ profile.name }}</a>
+        <p class="footer-role">{{ profile.role }}</p>
+        <p class="footer-summary">{{ profile.tagline }}</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <p class="footer-heading">Explore</p>
+        <ul>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/about">About</a></li>
+          <li><a routerLink="/work/prima-coffee">Work</a></li>
+          <li><a routerLink="/skills">Skills</a></li>
+          <li><a routerLink="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-contact">
+        <p class="footer-heading">Direct Inquiry</p>
+        <a class="footer-email" [href]="safeMailtoHref">{{ contact.email }}</a>
+        <p class="footer-location">{{ profile.location }}</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} {{ profile.name }}. All rights reserved.</p>
+      <p>{{ profile.school }}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,18 @@
+# Environment
+.env*
+
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Firebase local cache & project alias
+.firebase/
+.firebaserc
+firebase-debug*.log
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

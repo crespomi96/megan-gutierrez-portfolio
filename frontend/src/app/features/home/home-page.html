@@ -1,0 +1,187 @@
+<section class="hero-section">
+  <div class="page-shell hero-layout">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ hero.eyebrow }}</p>
+      <h1 class="display-heading hero-title">{{ hero.headline }}</h1>
+      <p class="hero-subtitle">{{ hero.subheadline }}</p>
+
+      <div class="hero-industries" aria-label="Target brand industries">
+        @for (industry of hero.targetIndustries; track industry) {
+          <span class="pill industry-pill">{{ industry }}</span>
+        }
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" [routerLink]="hero.primaryCtaRoute">
+          {{ hero.primaryCtaLabel }}
+        </a>
+        <a class="btn btn-secondary" [routerLink]="hero.secondaryCtaRoute">
+          {{ hero.secondaryCtaLabel }}
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Portfolio snapshot">
+      <p class="hero-card-eyebrow">{{ profile.name }}</p>
+      <p class="hero-card-role">{{ profile.role }}</p>
+      <hr class="editorial-divider" />
+      <p class="hero-card-quote">"{{ profile.tagline }}"</p>
+      <div class="hero-card-meta">
+        <span>{{ profile.location }}</span>
+        <span>{{ profile.school }}</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="proof-strip" aria-label="Selected results">
+  <div class="page-shell">
+    <div class="proof-grid">
+      @for (item of hero.proofHighlights; track item.label) {
+        <div class="proof-item">
+          <span class="proof-value">{{ item.value }}</span>
+          <span class="proof-label">{{ item.label }}</span>
+          <span class="proof-context">{{ item.context }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="deck-section" aria-labelledby="deck-heading">
+  <div class="page-shell">
+    <div class="deck-header">
+      <div>
+        <p class="eyebrow">Selected Client Work</p>
+        <h2 id="deck-heading" class="section-heading">Interactive Story Deck</h2>
+      </div>
+      <a class="deck-all-link" routerLink="/work/prima-coffee">Enter Full Reel Theater</a>
+    </div>
+
+    <div
+      class="theater-preview"
+      data-surface="theater"
+      [style.--active-accent]="activeClient().accentColor"
+    >
+      <div class="preview-segments" role="tablist" aria-label="Client spotlights">
+        @for (client of clients; track client.slug; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="segment-btn"
+            [class.is-active]="i === activeIndex()"
+            [class.is-past]="i < activeIndex()"
+            [attr.aria-selected]="i === activeIndex()"
+            [attr.aria-controls]="'preview-panel-' + client.slug"
+            (click)="selectClient(i)"
+          >
+            <span class="segment-bar" aria-hidden="true"></span>
+            <span class="segment-label">{{ client.shortName }}</span>
+          </button>
+        }
+      </div>
+
+      <div
+        class="preview-body"
+        role="tabpanel"
+        [id]="'preview-panel-' + activeClient().slug"
+        aria-live="polite"
+      >
+        <div class="preview-info">
+          <span class="preview-category">
+            <span
+              class="client-accent-dot"
+              [style.background]="activeClient().accentColor"
+              aria-hidden="true"
+            ></span>
+            {{ activeClient().category }}
+          </span>
+
+          <h3 class="preview-title">{{ activeClient().name }}</h3>
+          <p class="preview-summary">{{ activeClient().summary }}</p>
+
+          @if (activeClient().metrics.length > 0) {
+            <div class="preview-metrics">
+              @for (metric of activeClient().metrics; track metric.label) {
+                <div class="preview-metric-pill">
+                  <strong>{{ metric.value }}</strong>
+                  <span>{{ metric.label }}</span>
+                </div>
+              }
+            </div>
+          }
+
+          <div class="preview-actions">
+            <a class="btn btn-theater" [routerLink]="['/work', activeClient().slug]">
+              Open Full Case Study
+            </a>
+            <div class="preview-nav-btns">
+              <button
+                type="button"
+                class="btn btn-theater-ghost icon-nav-btn"
+                (click)="showPrev()"
+                aria-label="Previous client spotlight"
+              >
+                Prev
+              </button>
+              <button
+                type="button"
+                class="btn btn-theater-ghost icon-nav-btn"
+                (click)="showNext()"
+                aria-label="Next client spotlight"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-stats-card">
+          <p class="preview-card-kicker">Inside this case study</p>
+          <div class="preview-counts">
+            <div>
+              <span class="count-num">{{ activeClient().reels.length }}</span>
+              <span class="count-label">Vertical Reels</span>
+            </div>
+            <div>
+              <span class="count-num">{{ activeClient().graphics.length }}</span>
+              <span class="count-label">Feed Graphics</span>
+            </div>
+          </div>
+          <ul class="preview-deliverables">
+            @for (item of activeClient().deliverables.slice(0, 4); track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="explore-section" aria-label="Explore more sections">
+  <div class="page-shell">
+    <div class="explore-grid">
+      <a class="explore-card" routerLink="/about">
+        <span class="eyebrow">01 / Background</span>
+        <h3>About Megan</h3>
+        <p>From fitness to hospitality, education, and pet care storytelling.</p>
+        <span class="explore-cta">Read My Story</span>
+      </a>
+
+      <a class="explore-card" routerLink="/skills">
+        <span class="eyebrow">02 / Toolkit</span>
+        <h3>Skills &amp; Platforms</h3>
+        <p>Content creation, social media scheduling, analytics, and outreach.</p>
+        <span class="explore-cta">View Toolkit</span>
+      </a>
+
+      <a class="explore-card is-accent" routerLink="/contact">
+        <span class="eyebrow">03 / Collaborate</span>
+        <h3>Work With Me</h3>
+        <p>Looking for a creative freelance partner for your brand's channels?</p>
+        <span class="explore-cta">Start a Conversation</span>
+      </a>
+    </div>
+  </div>
+</section>

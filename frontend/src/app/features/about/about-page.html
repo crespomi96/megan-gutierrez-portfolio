@@ -1,0 +1,44 @@
+<section class="about-section">
+  <div class="page-shell about-layout">
+    <div class="portrait-column">
+      <app-media-frame
+        variant="arch"
+        aspectRatio="4 / 5"
+        [path]="about.portraitPath"
+        [alt]="about.portraitAlt"
+        [label]="profile.name"
+        [subtitle]="profile.role"
+        accentColor="#641F32"
+      />
+      <p class="portrait-caption">{{ profile.school }} &middot; {{ profile.location }}</p>
+    </div>
+
+    <div class="bio-column">
+      <p class="eyebrow">Personal Story</p>
+      <h1 class="display-heading about-title">{{ about.heading }}</h1>
+      <p class="about-role-tag">{{ profile.graduationNote }}</p>
+
+      <div class="bio-paragraphs">
+        @for (paragraph of about.paragraphs; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+
+      <hr class="editorial-divider" />
+
+      <div class="industries-block">
+        <p class="industries-heading">Industries &amp; Experience</p>
+        <div class="industries-list">
+          @for (industry of about.industries; track industry) {
+            <span class="pill industry-badge">{{ industry }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="about-actions">
+        <a class="btn btn-primary" [routerLink]="about.ctaRoute">{{ about.ctaLabel }}</a>
+        <a class="btn btn-secondary" routerLink="/work/prima-coffee">Explore Client Work</a>
+      </div>
+    </div>
+  </div>
+</section>

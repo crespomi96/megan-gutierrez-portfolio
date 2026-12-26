@@ -1,0 +1,50 @@
+<article class="reel-card" [style.--client-accent]="accentColor()">
+  <div class="phone-frame">
+    @if (hasAsset()) {
+      <video
+        class="reel-video"
+        controls
+        playsinline
+        preload="metadata"
+        [src]="reel().mediaPath"
+        [attr.aria-label]="reel().title + ' for ' + clientName()"
+      ></video>
+    } @else {
+      <div class="reel-placeholder" role="group" [attr.aria-label]="reel().title + ' preview'">
+        <div class="reel-ambient-glow" aria-hidden="true"></div>
+
+        <div class="reel-top-bar">
+          <span class="client-pill">
+            <span class="client-accent-dot" [style.background]="accentColor()" aria-hidden="true">
+            </span>
+            {{ clientName() }}
+          </span>
+          <span class="reel-badge">{{ reel().badge }}</span>
+        </div>
+
+        <div class="reel-center">
+          <span class="play-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+            </svg>
+          </span>
+          <h3 class="reel-title">{{ reel().title }}</h3>
+          <p class="reel-caption">{{ reel().caption }}</p>
+        </div>
+
+        <div class="reel-footer-note">
+          <p class="reel-description">{{ reel().description }}</p>
+          <span class="reel-file-hint">Drop in: {{ fileName() }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (hasAsset()) {
+    <div class="reel-meta">
+      <span class="reel-badge-inline">{{ reel().badge }}</span>
+      <h3 class="reel-meta-title">{{ reel().title }}</h3>
+      <p class="reel-meta-caption">{{ reel().caption }}</p>
+    </div>
+  }
+</article>

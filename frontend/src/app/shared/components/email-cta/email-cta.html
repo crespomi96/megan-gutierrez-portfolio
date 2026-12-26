@@ -1,0 +1,29 @@
+<div class="email-cta">
+  <a class="btn btn-primary email-cta-primary" [href]="safeMailtoHref()">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span>{{ primaryLabel() }}</span>
+  </a>
+
+  <button type="button" class="btn btn-secondary email-cta-copy" (click)="copyEmail()">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      aria-hidden="true"
+    >
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15V6a2 2 0 0 1 2-2h9" stroke-linecap="round" />
+    </svg>
+    <span>{{ copyLabel() }}</span>
+  </button>
+</div>
