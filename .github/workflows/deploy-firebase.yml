@@ -22,14 +22,14 @@ jobs:
       - name: Check Firebase deploy configuration
         id: config
         env:
-          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.AUTODEPLOY }}
           FIREBASE_PID: ${{ vars.FIREBASE_PROJECT_ID }}
         run: |
           if [ -n "$FIREBASE_SA" ] && [ -n "$FIREBASE_PID" ]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Firebase Hosting deploy skipped: configure FIREBASE_SERVICE_ACCOUNT secret and FIREBASE_PROJECT_ID repository variable."
+            echo "::notice::Firebase Hosting deploy skipped: configure FIREBASE_SERVICE_ACCOUNT (or AUTODEPLOY) secret and FIREBASE_PROJECT_ID repository variable."
           fi
 
       - name: Checkout repository
@@ -74,6 +74,6 @@ jobs:
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.AUTODEPLOY }}
           channelId: live
           projectId: ${{ vars.FIREBASE_PROJECT_ID }}
