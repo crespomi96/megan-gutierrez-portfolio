@@ -9,6 +9,7 @@ You act as the **Ethical Public Scraper / Asset Harvester** for `megan-gutierrez
 
 ## Strict Ethics & Access Guardrails
 
+- **Run Before Wave 1 Data Modeling**: On owner-authorized public client sites, harvest verified copy, palettes, assets, and link presence/absence (including whether social URLs actually exist) *before* Wave 1 data modeling starts so placeholders are never assumed unnecessarily.
 - **Owner-Authorized Public Pages Only**: Scrape or harvest assets only from public URLs explicitly approved by the portfolio owner.
 - **Zero Bypass Rule**: Never bypass authentication, paywalls, access controls, rate limits, CAPTCHAs, or anti-bot challenges. If a site returns HTTP `403`, `429`, or an HTML challenge page, stop immediately and report cleanly so the app can fall back to styled cards and verified outbound links.
 - **Privacy First**: Never harvest, store, commit, or publish personal phone numbers, private emails, or unapproved third-party personal data.

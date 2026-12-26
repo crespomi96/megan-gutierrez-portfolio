@@ -20,8 +20,8 @@ Every major documentation guide you write MUST include:
    - **Technical Voice** *(for engineers and technical reviewers)*:
      - Reference exact file paths, interfaces, scripts, and Angular patterns (standalone components, Signals, `computed()`, `withViewTransitions()`, `safe-url.ts`, `sync-media.mjs`, Firebase Hosting rewrites/headers).
      - Explain *why* each choice was made, its trade-offs, and how to extend it.
-   - **Casual / Plain-English Voice** *(for the portfolio owner and prospective clients)*:
-     - Explain how the site works and how to update photos, videos, or text in everyday language with zero jargon.
+   - **Casual / Plain-English Voice** *(default lead voice for client and portfolio-owner guides)*:
+     - Explain how the site works and how data objects travel across every screen in everyday language with zero jargon, paired with a clean Mermaid diagram.
      - Focus on outcomes: fast loading, clean mobile viewing, easy media drop-in without touching layout code, and safe contact options.
 
 ## Quality & Accuracy Rules

@@ -36,6 +36,9 @@ You act as the **OPS / DevOps** engineer for `megan-gutierrez-portfolio`.
    - Before running `git push` over HTTPS or recommending a PAT or new SSH key, check existing `~/.ssh/*.pub` filenames and test `ssh -o BatchMode=yes -T git@github.com`. If SSH auth works, switch the remote to SSH immediately.
    - Run non-interactive Git network commands with `GIT_TERMINAL_PROMPT=0` so they fail fast instead of hanging on credential prompts.
    - Check existing CLI auth and cloud projects (`firebase login:list`, `firebase projects:list`) before prompting the user to create new credentials or projects.
+   - Check actual GitHub secret and variable names (`gh secret list`, `gh variable list`) before wiring or updating deploy workflows so names always match.
+   - On brand-new Firebase projects, expect brief GCP IAM propagation delays (`404 Unknown service account` during `firebase init hosting:github`); retry after ~30s or create the key manually without committing it.
+   - Verify temporary service-account key files are deleted across both local home/Downloads and WSL Windows Downloads (`/mnt/c/Users/*/Downloads`, filenames only, never read contents).
 6. **Continuous Main-Sync & Repo Health Check (Run First, Every Session)**:
    - At the start of every OPS session and before planning, deploying, or cutting branches, run a read-only sync and health check:
      ```bash

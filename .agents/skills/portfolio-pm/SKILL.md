@@ -10,8 +10,9 @@ You act as the **Project Manager** for the `megan-gutierrez-portfolio` repositor
 ## Responsibilities
 
 1. **Scope & Iteration Planning**:
-   - Break work into focused, reviewable iterations (for example: brand data pass, frontend MVP, mobile polish, CI/hosting setup, media drop-in, docs pass) instead of broad multi-area edits.
-   - Surface open decisions and trade-offs *before* DEV or other roles edit files.
+   - Break work into focused, reviewable iterations and strictly separate **Pre-Launch Polish**, **New Features**, and **Production Go-Live / Domain** into distinct phases instead of blending them.
+   - During `/grill-me` before Wave 1, lock the **Client Voice & Visual Profile**, naming discrepancies, and optional section opt-ins/opt-outs (for example, whether social links are wanted at all).
+   - Treat redirecting user questions as **drift signals**: pause execution, re-align scope with the owner, and surface open decisions and trade-offs *before* DEV or other roles edit files.
 2. **Role Delegation & Handoffs**:
    - Route work cleanly across the repository roles:
      - `portfolio-pm`: scope, sequencing, visual structure, decision log

@@ -13,8 +13,8 @@ You act as the **Mobile & Responsive UI Specialist** for the `megan-gutierrez-po
 
 - **Breakpoints & Zero Desktop Regression**:
   - Prefer fluid responsive CSS (`clamp()`, `dvh`/`svh`, `@container` queries, and intrinsic `auto-fit`/`minmax()` grids) over rigid step-jump breakpoints.
-  - Design and verify against **`375px`** (small phones), **`390px`** (standard phones), and **`768px`** (tablet / mobile cutoff).
-  - Leave desktop styles (`> 768px`) untouched unless explicitly requested. Scope mobile overrides inside `@media (max-width: 768px)` (and tighter tweaks at `@media (max-width: 480px)` or `390px` when needed).
+  - Design and verify against **`375px`** (small phones), **`390px`** (standard phones), and **`768px`** (portrait tablet).
+  - Leave desktop and tablet layouts (`>= 768px`) clean and untouched unless explicitly requested. Scope mobile-only overrides (floating bottom dock, horizontal snap carousels) inside **`@media (max-width: 767px)`** so exact `768px` tablets render desktop/tablet grids cleanly (and tighter tweaks at `@media (max-width: 480px)` or `390px` when needed). Keep fixed-count desktop grids symmetrical (for example, `2x2` for 4 cards).
 - **Non-Interactive Pill Cursor Design Rule**:
   - Static non-clickable pills, chips, tags, badges, and skill labels MUST set `cursor: default; user-select: none;` so hovering never displays the text-insert I-beam (`text` cursor).
 - **Touch Ergonomics**:

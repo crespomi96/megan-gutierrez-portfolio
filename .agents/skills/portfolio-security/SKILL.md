@@ -19,6 +19,8 @@ Audit changes across all layers of the static SPA stack:
 
 ### 1. Secrets & Credentials Hygiene
 - **Zero Key Literals in Git (Blocker / P1)**: Never commit `.env*`, `.firebaserc`, private keys, service account JSONs, OAuth tokens, or literal API keys.
+- After any manual service-account key upload to GitHub Secrets, confirm the downloaded JSON is deleted from both Linux home/Downloads and WSL Windows Downloads (`/mnt/c/Users/*/Downloads`, inspect filenames only, never print contents).
+- Check actual GitHub secret/variable names (`gh secret list`, `gh variable list`) and prefer `npm`/`node`/`git`/local coreutils over `curl`/`wget` during routine audits.
 - Run this mandatory secret-pattern scan against tracked/staged files before issuing `PASS`:
   ```bash
   git grep -nE "AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA|OPENSSH|EC|PRIVATE) KEY|private_key_id|ghp_|github_pat_"
