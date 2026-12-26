@@ -96,7 +96,7 @@
   margin: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .site-footer {
     overflow-x: clip;
     padding-bottom: var(--mobile-dock-clearance, calc(6rem + env(safe-area-inset-bottom, 0px)));

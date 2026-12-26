@@ -1,5 +1,5 @@
 .skills-section {
-  padding: clamp(2.75rem, 6vw, 5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+  padding: var(--space-section) 0 var(--space-section);
   overflow-x: clip;
 }
 
@@ -28,7 +28,9 @@
 }
 
 .skill-card {
-  padding: clamp(1.65rem, 3vw, 2.2rem);
+  container-type: inline-size;
+  container-name: skill-card;
+  padding: var(--space-card);
   border-radius: var(--radius-lg);
   background: var(--color-dusty-blue);
   border: 1px solid var(--color-dusty-blue-border);
@@ -60,11 +62,13 @@
 .skill-list li {
   padding: 0.5rem 1rem;
   border-radius: var(--radius-pill);
-  background: var(--color-cream-elevated);
-  border: 1px solid rgba(100, 31, 50, 0.12);
+  background: var(--skill-pill-bg);
+  border: 1px solid var(--skill-pill-border);
   font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--color-ink);
+  font-weight: 600;
+  color: var(--skill-pill-ink);
+  cursor: default;
+  user-select: none;
 }
 
 .skills-divider {
@@ -73,8 +77,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    var(--color-warm-tan) 10%,
-    var(--color-warm-tan) 90%,
+    var(--color-warm-gold) 10%,
+    var(--color-warm-gold) 90%,
     transparent
   );
 }
@@ -82,8 +86,8 @@
 .strengths-strip {
   padding: clamp(1.75rem, 3.5vw, 2.4rem);
   border-radius: var(--radius-lg);
-  background: var(--color-cream-elevated);
-  border: 1px solid var(--color-warm-tan);
+  background: var(--color-surface);
+  border: 1px solid var(--color-warm-gold);
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -114,10 +118,12 @@
 .strength-pill {
   padding: 0.6rem 1.25rem;
   border-radius: var(--radius-pill);
-  background: var(--color-burgundy);
-  color: var(--color-cream);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
   font-size: 0.92rem;
   font-weight: 600;
+  cursor: default;
+  user-select: none;
 }
 
 .skills-footer-cta {
@@ -129,7 +135,7 @@
   gap: 1rem;
   padding: 1.35rem 1.65rem;
   border-radius: var(--radius-md);
-  background: rgba(201, 183, 156, 0.22);
+  background: var(--cta-strip-bg);
 }
 
 .skills-footer-cta p {
@@ -138,7 +144,18 @@
   color: var(--color-ink);
 }
 
-@media (max-width: 768px) {
+@container skill-card (max-width: 300px) {
+  .skill-list {
+    gap: 0.45rem;
+  }
+
+  .skill-list li {
+    padding: 0.42rem 0.85rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 767px) {
   .skills-section {
     padding: 2rem 0 3rem;
   }

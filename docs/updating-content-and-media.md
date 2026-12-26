@@ -1,16 +1,17 @@
 # Updating Content and Media
 
-This handbook walks you through everyday updates to Megan Gutierrez's portfolio website. You do not need to redesign any pages or dig through layout code. Almost every update happens in just one folder (for photos and videos) or one file (for text and links).
+This handbook walks you through everyday updates to Megan Gutierrez's portfolio website. You do not need to redesign pages or edit layout code. Almost every update happens in just one folder (for photos, posters, and optional videos) or one file (for words, colors, and links).
 
 ## Table of Contents
 
 - [At a Glance: Where Everything Lives](#at-a-glance-where-everything-lives)
-- [1. Adding Real Videos and Photos](#1-adding-real-videos-and-photos)
-- [2. Turning On Social Media Links (LinkedIn, Instagram, TikTok)](#2-turning-on-social-media-links-linkedin-instagram-tiktok)
-- [3. Editing Your Bio, Client Stories, Metrics, or Skills](#3-editing-your-bio-client-stories-metrics-or-skills)
-- [4. Checking Your Changes Before Sharing](#4-checking-your-changes-before-sharing)
-- [5. Publishing Updates Safely to GitHub](#5-publishing-updates-safely-to-github)
+- [1. Adding or Updating Photos, Posters, and Optional Videos](#1-adding-or-updating-photos-posters-and-optional-videos)
+- [2. Media Storage and Free-Tier Bandwidth Budget](#2-media-storage-and-free-tier-bandwidth-budget)
+- [3. Turning On Social Media Links and Reel Watch Links](#3-turning-on-social-media-links-and-reel-watch-links)
+- [4. Editing Your Bio, Client Stories, Metrics, or Skills](#4-editing-your-bio-client-stories-metrics-or-skills)
+- [5. Checking Your Changes Before Sharing](#5-checking-your-changes-before-sharing)
 - [6. Privacy and Safety Checklist](#6-privacy-and-safety-checklist)
+- [Future Upgrade: Contact Form (Phase 4)](#future-upgrade-contact-form-phase-4)
 
 ---
 
@@ -18,11 +19,11 @@ This handbook walks you through everyday updates to Megan Gutierrez's portfolio 
 
 ```mermaid
 flowchart LR
-    Photos["Drop videos and photos into frontend/public/media/"]
-    Text["Edit words, numbers, and links in portfolio.data.ts"]
-    Run["Run npm start or npm run build inside frontend/"]
-    AutoScan["sync-media.mjs runs automatically and updates media-manifest.generated.ts"]
-    Live["Website displays updated text, live social links, and real media"]
+    Photos["Drop or replace files in frontend/public/media/"]
+    Text["Edit words, links, and metrics in portfolio.data.ts"]
+    Run["Run npm start, npm run build, or ./scripts/publish-repo.sh --verify-only"]
+    AutoScan["sync-media.mjs refreshes media-manifest.generated.ts and budget check runs"]
+    Live["Website updates text, Light/Dark styling, links, and real media"]
 
     Photos --> Run
     Run --> AutoScan
@@ -30,48 +31,62 @@ flowchart LR
     Text --> Live
 ```
 
-- **Photos and videos go in**: `frontend/public/media/`
-- **Exact filename checklist**: [`frontend/public/media/README.md`](../frontend/public/media/README.md)
-- **All words, numbers, and links go in**: `frontend/src/app/core/data/portfolio.data.ts`
+- **Photos, reel posters, and optional videos go in**: `frontend/public/media/`
+- **Exact current 17-file manifest**: [`frontend/public/media/README.md`](../frontend/public/media/README.md)
+- **All words, brand colors, numbers, and links go in**: `frontend/src/app/core/data/portfolio.data.ts`
 - **Auto-generated media check-in list (do not edit by hand)**: `frontend/src/app/core/data/media-manifest.generated.ts`
 
 ---
 
-## 1. Adding Real Videos and Photos
+## 1. Adding or Updating Photos, Posters, and Optional Videos
 
-Every placeholder card on the website is already waiting for a specific filename. The moment you drop that file into the matching folder, the placeholder automatically turns into a real photo or playable video.
+All **17 real images and reel posters** are already saved inside `frontend/public/media/`:
 
-1. Open the exact checklist in [`frontend/public/media/README.md`](../frontend/public/media/README.md).
-2. Create the matching subfolders inside `frontend/public/media/` if they do not exist yet:
-   - `frontend/public/media/portraits/`
-   - `frontend/public/media/prima-coffee/`
-   - `frontend/public/media/goddard-school/`
-   - `frontend/public/media/all-breed-care/`
-3. Copy your files in using the **exact lowercase filenames** listed in the checklist.
-   - Supported video formats: `.mp4`, `.webm` (vertical `9:16` works best for reels).
-   - Supported image formats: `.jpg`, `.jpeg`, `.png`, `.webp` (`4:5` works best for the About portrait and feed graphics).
-4. Start or rebuild the site inside `frontend/`:
-   ```bash
-   cd frontend
-   npm start
-   ```
-   You do **not** need to run the scan script separately. `npm run sync-media` runs automatically before `npm start`, `npm run build`, and `npm test`. If you want to refresh the check-in list by itself right away, you can run `npm run sync-media` anytime.
-5. Do **not** manually edit `media-manifest.generated.ts`. The script rebuilds that file cleanly every time it runs.
+- `frontend/public/media/portraits/` (Megan's headshot)
+- `frontend/public/media/prima-cafe/` (2 feed graphics + 3 reel posters)
+- `frontend/public/media/goddard-school/` (5 reel posters)
+- `frontend/public/media/all-breed-care/` (2 feed graphics + 4 reel posters)
 
-> **Tip:** If a file uses a slightly different name or extension (for example, `.webp` instead of `.jpg`), either rename it to match the checklist or update its `mediaPath` (or `portraitPath`) inside `portfolio.data.ts` so both match exactly.
+To swap a photo, add a new graphic, or optionally drop in a real `.mp4` reel video later:
+
+1. Check the exact folder and filename in [`frontend/public/media/README.md`](../frontend/public/media/README.md).
+2. Save the file using the **exact lowercase name** listed there (note that two feed graphics use `.png`: `graphic-blueberry-scones.png` and `graphic-less-scrolling.png`).
+3. Supported formats:
+   - **Images and posters**: `.jpg`, `.jpeg`, `.png`, `.webp` (`4:5` works best for the About portrait and feed graphics; `9:16` works best for vertical reel posters).
+   - **Optional videos**: `.mp4`, `.webm` (vertical `9:16`). Whenever a matching `.mp4` file is dropped in, the reel card automatically upgrades from showing the poster cover to playing the real video with controls!
+4. Run `npm start` or `npm run build` inside `frontend/`. The check-in script (`npm run sync-media`) runs automatically before `start`, `build`, and `test`, so you never need to edit `media-manifest.generated.ts` by hand.
+
+> **Tip:** If you ever replace a `.jpg` with a `.webp` (or change a filename), update the matching `portraitPath`, `mediaPath`, or `posterPath` inside `portfolio.data.ts` so the names match exactly.
 
 ---
 
-## 2. Turning On Social Media Links (LinkedIn, Instagram, TikTok)
+## 2. Media Storage and Free-Tier Bandwidth Budget
 
-Right now, LinkedIn, Instagram, and TikTok are intentionally left blank so the Contact screen shows clean **Coming Soon** pills instead of dead links.
+Keeping files lightweight makes the website load fast on phones and keeps free hosting comfortable as traffic grows.
 
-When a social profile is ready to go live:
+- **Single file limit**: **`10 MB` max** per file (`10,485,760` bytes).
+- **Total folder limit**: **`50 MB` max** across all of `frontend/public/media/` (`52,428,800` bytes).
+- **Current usage**: **17 images totaling `2.46 MB` (`2.35 MiB`)**, which is only **`4.7%` of the `50 MB` budget**. The largest single file (`prima-cafe/graphic-blueberry-scones.png`) is `687 KB` (`6.6%` of the `10 MB` limit).
+- **Firebase Spark free-tier tip (`360 MB/day` Hosting transfer)**:
+  - At `2.46 MB` per full uncached load, the free tier comfortably supports roughly **146 full image-set visits per day** (and far more with repeat browser caching).
+  - The two `.png` graphics (`graphic-blueberry-scones.png` and `graphic-less-scrolling.png`) make up about **half (`1.27 MB`)** of the entire media folder. Converting those two PNGs to compressed `.webp` or `.jpg` later would roughly double daily free-tier capacity.
+  - Because hosting full `.mp4` videos uses significantly more daily transfer than poster images (a single sample reel is `2.74 MB`), keeping reels as crisp **9:16 poster covers + live Instagram/TikTok links** is the lightest and most budget-friendly approach. If you do self-host video later, consider hosting just one featured highlight reel.
+
+Good news: **`./scripts/publish-repo.sh --verify-only`** checks these `10 MB` per-file and `50 MB` total media limits **automatically** every time it runs, so oversized files cannot slip into a release by accident.
+
+---
+
+## 3. Turning On Social Media Links and Reel Watch Links
+
+### Profile Buttons on the Contact Screen
+
+Right now, LinkedIn, Instagram, and TikTok are intentionally blank so `/contact` displays clean **Coming Soon** pills instead of dead links.
+
+When a profile is ready:
 
 1. Open `frontend/src/app/core/data/portfolio.data.ts`.
-2. Scroll down to `SOCIAL_LINKS` (your list of social channel cards near the bottom of the file).
-3. Find the matching entry (`linkedin`, `instagram`, or `tiktok`).
-4. Paste the full `https://` web address into `url` and update `handle` with the real username or display name:
+2. Scroll to `SOCIAL_LINKS`.
+3. Paste the full `https://` address into `url` and update `handle`:
 
 ```ts
 {
@@ -83,42 +98,47 @@ When a social profile is ready to go live:
 }
 ```
 
-5. Save the file. What happens automatically:
-   - Empty `url: ''` keeps the card as a polite **Coming Soon** pill.
-   - A valid `https://` web address passes through the link safety helper (`safe-url.ts`) and turns the card into a clickable button that opens safely in a new tab.
-   - Any broken or unsafe link format is blocked automatically so visitors stay protected.
+### Individual Reel Watch Links on the Work Screen
+
+Each reel inside `CLIENT_SPOTLIGHTS` already has optional `socialUrl` and `platformLabel` fields. While `socialUrl` is empty (`''`), the reel poster displays a calm **Reel Cover** chip. The moment you paste a valid `https://` post link into `socialUrl`, it automatically upgrades into a clickable **Watch on Instagram** (or **Watch on Instagram / TikTok**) pill that opens safely in a new tab after passing through `safe-url.ts`.
 
 ---
 
-## 3. Editing Your Bio, Client Stories, Metrics, or Skills
+## 4. Editing Your Bio, Client Stories, Metrics, or Skills
 
-Because `portfolio.data.ts` is the single master binder for the whole website, one edit updates every screen that displays that piece of information.
-
-Open `frontend/src/app/core/data/portfolio.data.ts` and look for the section you want to update:
+Because `portfolio.data.ts` is the single master binder for the whole site, one edit updates every screen that uses it:
 
 | Section name in `portfolio.data.ts` | Plain-English meaning | Where it shows up |
 | --- | --- | --- |
-| `PROFILE` | Name, role, tagline, location, school, graduation note, email, and brand colors | Top bar, Home snapshot card, About caption, Footer |
+| `PROFILE` | Name, role, tagline, Raleigh-Durham Triangle location, bachelor's degree note, email, and brand colors | Top bar, Home snapshot card, About caption, Footer |
 | `HERO_CONTENT` | Opening headline, short intro, buttons, industries, and proof numbers (`1.3 Million` Views, `210.6K` Likes, `3` Partnerships) | Home screen |
 | `ABOUT_CONTENT` | Portrait path, alt description, three bio paragraphs, and industry badges | About screen |
-| `CLIENT_SPOTLIGHTS` | Master list of the three client stories (`prima-coffee`, `goddard-school`, `all-breed-care`), including narratives, metrics, reels, graphics, and deliverables | Home preview deck and Work theater |
-| `SKILL_CATEGORIES` | The four rounded dusty-blue skill cards and their bullet items | Skills screen |
+| `CLIENT_SPOTLIGHTS` | Master list of the three brand stories (`prima-cafe`, `goddard-school`, `all-breed-care`), including narratives, metrics, reels, posters, graphics, and deliverables | Home preview deck and Work showcase |
+| `SKILL_CATEGORIES` | The four rounded powder-blue skill cards and their bullet items | Skills screen |
 | `ADDITIONAL_STRENGTHS` | Bottom strengths strip | Skills screen |
-| `CONTACT_CONTENT` | Headline, invitation copy, email address, `mailto:` link, and availability/response notes | Contact screen and Footer |
+| `CONTACT_CONTENT` | Headline, invitation copy, email address, `mailto:` link, and availability/response notes | Contact screen, Footer, and Mobile Bottom Dock |
 | `SOCIAL_LINKS` | LinkedIn, Instagram, and TikTok profile cards | Contact screen |
 
 **Helpful reminders while editing:**
 
-- Keep quote marks (`'` or `"`) and trailing commas matching the lines around them.
-- If you update Megan's email address, update it in all three spots so everything stays in sync: `PROFILE.email`, `CONTACT_CONTENT.email`, and `CONTACT_CONTENT.mailtoHref`.
-- Avoid adding em-dashes in copy; commas, colons, periods, or parentheses read cleanly across all screens.
-- Keep each client's `slug` (for example, `prima-coffee`) short, lowercase, and hyphenated, because it becomes part of the web address (`/work/prima-coffee`).
+- Keep quote marks and commas matching the lines around them.
+- If you ever change Megan's email address, update all three matching places: `PROFILE.email`, `CONTACT_CONTENT.email`, and `CONTACT_CONTENT.mailtoHref`.
+- Avoid em-dashes in copy; commas, colons, periods, or parentheses stay crisp on every device.
+- Keep each client's `slug` (for example, `prima-cafe`) short, lowercase, and hyphenated because it becomes part of the web address (`/work/prima-cafe`). Note that `/work/prima-coffee` already redirects cleanly to `/work/prima-cafe`.
 
 ---
 
-## 4. Checking Your Changes Before Sharing
+## 5. Checking Your Changes Before Sharing
 
-After making edits, open a terminal inside `frontend/` and run these quick checks:
+From the **repository root**, the easiest all-in-one check is:
+
+```bash
+./scripts/publish-repo.sh --verify-only
+```
+
+It runs the media budget check (`<= 10 MB`/file, `<= 50 MB` total), indexes media via `sync-media`, checks Prettier formatting, builds the production website, runs all automated tests, and scans for stray secrets or phone numbers.
+
+Or run the frontend checks directly inside `frontend/`:
 
 ```bash
 npm run sync-media
@@ -127,54 +147,25 @@ npm run build
 npm test -- --watch=false
 ```
 
-What each check confirms:
-
-- `npm run sync-media`: Indexes every photo and video currently in `frontend/public/media/`.
-- `npx prettier --check .`: Confirms formatting is tidy (run `npx prettier --write .` if it asks to tidy a file).
-- `npm run build`: Makes sure the website builds cleanly with zero errors.
-- `npm test -- --watch=false`: Verifies links are safe, all three client spotlights work, keyboard navigation responds properly, the mobile bottom dock displays its four buttons, and no personal phone number slipped in.
-
----
-
-## 5. Publishing Updates Safely to GitHub
-
-When your updates look good and you are ready to save them to GitHub, you can run one simple helper script from the main project folder:
-
-```bash
-./scripts/publish-repo.sh
-```
-
-Here is what it does automatically, in order:
-
-1. **Checks everything locally first:** Runs the media check-in scan, formatting check, production build, automated tests, secret scan, and personal phone-number check. If anything looks off, it stops before sending anything online.
-2. **Creates the public GitHub home if needed:** Checks whether the public repository already exists under your GitHub account. If it does not exist yet, it creates a clean empty public repository for you.
-3. **Sends your updates up safely:** Points your project at the secure SSH address and pushes your `main` branch.
-
-If you ever want to run just one part by itself:
-
-- `./scripts/publish-repo.sh --verify-only` (run all local checks only)
-- `./scripts/publish-repo.sh --create-only` (create the public GitHub repository if missing)
-- `./scripts/publish-repo.sh --push-only` (push your branch over SSH)
-
 ---
 
 ## 6. Privacy and Safety Checklist
 
-Before committing or pushing any updates to GitHub, run through this quick checklist:
+Before committing or pushing updates to GitHub:
 
-- [ ] **No personal phone numbers**: Never type personal phone numbers into `portfolio.data.ts`, docs, tests, or image captions. Keep inquiries routed through email (`mailto:`) and public social profiles only.
-- [ ] **No passwords, tokens, or private keys**: Never save `.env` files, `.firebaserc`, API keys, or service-account files inside tracked project folders. (`.firebaserc` is already ignored by Git; `.firebaserc.example` is only a placeholder.)
-- [ ] **Check social links**: Use full `https://` links for live profiles and leave unready profiles as `url: ''`.
-- [ ] **Run the quick secret-pattern scan** from the repository root before pushing:
+- [ ] **No personal phone numbers**: Never type personal phone numbers into `portfolio.data.ts`, docs, tests, or captions. Keep inquiries routed through email (`mailto:`) and verified public social profiles.
+- [ ] **No passwords, tokens, or private keys**: Never save `.env` files, `.firebaserc`, API keys, or service-account JSONs in tracked folders.
+- [ ] **Check live links**: Use full `https://` links for active social profiles and reel post links; leave unready ones blank (`''`).
+- [ ] **Run the secret-pattern scan** from the repository root before pushing:
 
 ```bash
 git grep -nE "AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA|OPENSSH|EC|PRIVATE) KEY|private_key_id|ghp_|github_pat_"
 ```
 
-If that command prints nothing, the scan is clean and you are ready to push.
+If that command prints nothing (aside from the documented scan rule itself), you are clean and ready to push.
 
 ---
 
-## Quick Technical Note (For Developers)
+## Future Upgrade: Contact Form (Phase 4)
 
-When pushing updates live to Firebase Hosting, `firebase.json` serves the production build from `frontend/dist/frontend/browser`, rewrites all routes to `/index.html`, keeps `/index.html` set to `no-cache`, caches static assets and media long-term (`immutable`), and applies strict security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `Cross-Origin-Opener-Policy`).
+A styled native contact form on `/contact` connected to Google Forms is planned for Phase 4. It is not coded yet so Phase 2 and Phase 3 stay focused and lightweight. Read the full plan in [`docs/contact-form-plan.md`](contact-form-plan.md).

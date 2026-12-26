@@ -1,10 +1,10 @@
 # How the Portfolio Works
 
-Welcome to the behind-the-scenes tour of Megan Gutierrez's portfolio website. This guide is written in plain English so you can understand exactly how words, numbers, photos, videos, and links travel onto each screen, without needing a computer science degree.
+Welcome to the behind-the-scenes tour of Megan Gutierrez's portfolio website. This guide is written in plain English so you can see exactly how words, colors, theme choices, photos, reel posters, and links travel onto each screen, without heavy developer jargon.
 
 ## Table of Contents
 
-- [The Big Picture: One Master Binder and a Front-Desk Check-In List](#the-big-picture-one-master-binder-and-a-front-desk-check-in-list)
+- [The Big Picture: One Master Binder, a Theme Switch, and a Check-In List](#the-big-picture-one-master-binder-a-theme-switch-and-a-check-in-list)
 - [Visual Map: How Information Travels Through the Site](#visual-map-how-information-travels-through-the-site)
 - [The Outer Frame (Stays With You on Every Page)](#the-outer-frame-stays-with-you-on-every-page)
 - [Screen by Screen Walkthrough](#screen-by-screen-walkthrough)
@@ -13,19 +13,19 @@ Welcome to the behind-the-scenes tour of Megan Gutierrez's portfolio website. Th
   - [3. About Screen (`/about`)](#3-about-screen-about)
   - [4. Skills Screen (`/skills`)](#4-skills-screen-skills)
   - [5. Contact Screen (`/contact`)](#5-contact-screen-contact)
-- [How Videos and Photos Decide What to Show (Zero Broken Links)](#how-videos-and-photos-decide-what-to-show-zero-broken-links)
+- [The 3-Step Reel Card Decision (Zero Broken Links)](#the-3-step-reel-card-decision-zero-broken-links)
 - [Quick Technical Note (For Developers)](#quick-technical-note-for-developers)
 
 ---
 
-## The Big Picture: One Master Binder and a Front-Desk Check-In List
+## The Big Picture: One Master Binder, a Theme Switch, and a Check-In List
 
-Instead of scattering Megan's bio, client stories, and skills across dozens of separate pages, the entire website relies on two helpful helpers:
+Instead of scattering Megan's bio, client stories, colors, and skills across dozens of separate pages, the website leans on four simple helpers:
 
-1. **The Master Portfolio Binder (`frontend/src/app/core/data/portfolio.data.ts`)**: Think of this file as one neatly organized binder holding every piece of text, color, metric, client story, skill, and link on the site. If you update Megan's bio or a campaign number once in this binder, every screen that uses it updates automatically.
-2. **The Front-Desk Check-In List (`frontend/src/app/core/data/media-manifest.generated.ts`)**: Before the site opens (whenever you start, build, or test it), a small helper script (`frontend/scripts/sync-media.mjs`) peeks inside the `frontend/public/media/` folder and writes down which real photo and video files are actually sitting there. That list acts like a front-desk clipboard so every screen knows instantly whether to play a real file or show a polished placeholder card.
-
-There is also a small **Link Safety Checker** (`frontend/src/app/core/utils/safe-url.ts`). Anytime the site prepares an email link or social media button, this helper double-checks that the address is safe and valid (allowing normal web links like `https://`, `mailto:` email links, and internal pages starting with `/`, while blocking unsafe link formats).
+1. **The Master Portfolio Binder (`frontend/src/app/core/data/portfolio.data.ts`)**: One neatly organized binder holding every headline, paragraph, brand color, metric, client story, skill card, and link. Change something once in this binder and every screen that reads it updates automatically.
+2. **The Front-Desk Check-In List (`frontend/src/app/core/data/media-manifest.generated.ts`)**: Every time the site starts, builds, or tests, a small helper script (`frontend/scripts/sync-media.mjs`) scans `frontend/public/media/` and records the exact photo, poster, and video files currently sitting inside. Right now, it indexes all **17 real harvested images and reel posters**.
+3. **The Theme Switch (`frontend/src/app/core/services/theme.service.ts`)**: Known in code as `ThemeService`, this helper remembers whether the visitor wants **Light Mode** (the popping default inspired by Megan's brand palette) or **Dark Mode**. It saves that choice quietly in the visitor's browser (`localStorage` under `'mg-portfolio-theme'`) so refreshing the page keeps their preferred look.
+4. **The Link Safety Helper (`frontend/src/app/core/utils/safe-url.ts`)**: Anytime the site prepares an email link, social channel button, or optional reel link, this helper double-checks that the address is safe (allowing normal `https://`, `http://`, `mailto:`, and internal `/` links while blocking unsafe formats).
 
 ---
 
@@ -34,13 +34,14 @@ There is also a small **Link Safety Checker** (`frontend/src/app/core/utils/safe
 ```mermaid
 flowchart TD
     Binder["Master Portfolio Binder (portfolio.data.ts): PROFILE, HERO_CONTENT, ABOUT_CONTENT, CLIENT_SPOTLIGHTS, SKILL_CATEGORIES, ADDITIONAL_STRENGTHS, CONTACT_CONTENT, SOCIAL_LINKS"]
-    MediaFolder["Media Folder (frontend/public/media/)"]
+    MediaFolder["Media Folder (frontend/public/media/): 17 harvested images and posters"]
     SyncScript["Check-In Script (sync-media.mjs)"]
     CheckIn["Front-Desk Check-In List (media-manifest.generated.ts): AVAILABLE_MEDIA_PATHS / hasMediaAsset"]
+    Theme["Theme Switch (ThemeService): Light or Dark mode saved in browser"]
     Safety["Link Safety Helper (safe-url.ts): checks web and mailto links"]
     Toast["Pop-Up Toast Helper (toast.service.ts)"]
 
-    Frame["Outer App Frame (Top Bar, Mobile Bottom Dock, Footer, Toast Popup)"]
+    Frame["Outer App Frame (Top Bar with Theme Toggle, Mobile Bottom Dock, Footer, Toast Popup)"]
 
     Home["Home Screen ('/')"]
     Work["Client Work and Story Deck ('/work/:slug')"]
@@ -52,18 +53,26 @@ flowchart TD
     SyncScript --> CheckIn
 
     Binder --> Frame
+    Theme --> Frame
     Safety --> Frame
     Toast --> Frame
 
     Binder --> Home
     Binder --> Work
     CheckIn --> Work
+    Safety --> Work
     Binder --> About
     CheckIn --> About
     Binder --> Skills
     Binder --> Contact
     Safety --> Contact
     Toast --> Contact
+
+    Theme -- "Applies Light or Dark colors everywhere" --> Home
+    Theme -- "Applies Light or Dark colors everywhere" --> Work
+    Theme -- "Applies Light or Dark colors everywhere" --> About
+    Theme -- "Applies Light or Dark colors everywhere" --> Skills
+    Theme -- "Applies Light or Dark colors everywhere" --> Contact
 
     Home -- "Click client card (passes slug)" --> Work
     Frame -- "Navigates smoothly without full reload" --> Home
@@ -77,13 +86,13 @@ flowchart TD
 
 ## The Outer Frame (Stays With You on Every Page)
 
-No matter which screen a visitor opens, the site wraps it inside a steady outer frame (`frontend/src/app/app.html`). That way, navigation always feels familiar and calm:
+No matter which screen a visitor opens, the site wraps it inside a steady outer frame (`frontend/src/app/app.html`):
 
-- **Skip Link**: A hidden-until-focused link at the very top lets keyboard and screen-reader visitors jump straight to the main content.
-- **Top Bar (`navbar`)**: Reads `PROFILE` (Megan's name and identity). On desktop screens, it shows the `MG` monogram, Megan's name, and links to **Home**, **About**, **Work**, **Skills**, and a burgundy **Work With Me** button leading to `/contact`. On phone-sized screens (`768px` wide or smaller), it slims down to keep just Megan's name and a quick **About** button so nothing crowds or wraps awkwardly.
-- **Mobile Bottom Dock (`mobile-dock`)**: On phone-sized screens (`768px` wide or smaller), a floating bottom bar keeps the four most common taps right under the visitor's thumb: **Home**, **Work**, **Skills**, and **Email** (which opens Megan's `mailto:` email address after passing through the link safety helper). On desktop screens, this dock stays tucked away out of sight. Extra space is reserved at the bottom of phone screens so the footer is never covered by the dock.
-- **Footer (`footer`)**: Reads `PROFILE` and `CONTACT_CONTENT`, shows quick links to all five pages, displays Megan's location and school (`UNC-Chapel Hill`), and includes her direct email link after checking it with `safe-url.ts`.
-- **Pop-Up Toast Message (`toast`)**: Listens to the small pop-up helper (`toast.service.ts`). Whenever an action needs a friendly confirmation (like copying Megan's email address), a soft pill-shaped message slides into view, announces itself to screen readers, stays for a few seconds, and closes on its own (or when tapped **Close**). On phones, it floats safely above the bottom dock.
+- **Skip Link**: A hidden-until-focused link at the very top lets keyboard and screen-reader users jump straight to the main content.
+- **Top Bar (`navbar`)**: Reads `PROFILE` (Megan's name) and connects to `ThemeService`. On desktop screens, it shows the `MG` monogram, Megan's name, **Home**, **About**, **Work**, **Skills**, the **Sun/Moon Light & Dark Mode toggle**, and the burgundy **Work With Me** button leading to `/contact`. On phone-sized screens (`768px` wide or smaller), it slims down to keep Megan's name, the **Sun/Moon toggle**, and a crisp **About** button on one comfortable row.
+- **Mobile Bottom Dock (`mobile-dock`)**: Visible only on phone-sized screens (`768px` wide or smaller), this floating pill sits under the visitor's thumb with four `44px+` tap targets: **Home**, **Work** (pointing to `/work/prima-cafe` and staying highlighted on any `/work/*` page), **Skills**, and **Email** (launching Megan's `mailto:` address after checking it with `safe-url.ts`). Extra space is reserved at the bottom of phone screens so the footer never hides behind the dock.
+- **Footer (`footer`)**: Reads `PROFILE` and `CONTACT_CONTENT`, lists quick links to all five screens, shows **Raleigh-Durham Triangle, NC** and her bachelor's degree in progress, and links her email safely.
+- **Pop-Up Toast Message (`toast`)**: Listens to `toast.service.ts`. When a visitor copies Megan's email address, a gentle confirmation slides into view above the dock on phones (or near the bottom corner on desktop), announces itself to screen readers, and dismisses automatically or when tapped **Close**.
 
 ---
 
@@ -91,93 +100,70 @@ No matter which screen a visitor opens, the site wraps it inside a steady outer 
 
 ### 1. Home Screen (`/`)
 
-- **What arrives here**: `PROFILE` (name, role, tagline, location, school), `HERO_CONTENT` (headline, subheadline, buttons, target industries, and proof numbers), and `CLIENT_SPOTLIGHTS` (your master list of three client stories).
+- **What arrives here**: `PROFILE` (name, role, tagline, Raleigh-Durham Triangle location, bachelor's degree note), `HERO_CONTENT` (headline, intro, buttons, industries, proof numbers), and `CLIENT_SPOTLIGHTS` (the three brand stories).
 - **How the screen uses it**:
-  - The opening editorial hero introduces Megan's brand and freelance focus, pairs it with industry pills (`Hospitality`, `Education`, `Pet Care`), and offers two clear buttons: **Work With Me** (`/contact`) and **Explore Client Work** (`/work/prima-coffee`).
-  - Beside the hero sits a snapshot card quoting Megan's tagline, location, and school.
-  - Below the hero, the proof strip highlights three standout numbers: **`1.3 Million` Views**, **`210.6K` Likes** (both from The Goddard School), and **`3` Featured Brand Partnerships**.
-  - Next is the **Interactive Story Deck** preview: a dark theater card with three top segment bars (`Prima`, `Goddard`, `All Breed`). It tracks whichever client is currently highlighted.
-  - At the bottom, three explore cards invite visitors to step into **About**, **Skills**, or **Contact**.
-- **What happens when a visitor taps a button**:
-  - Clicking **Prev**, **Next**, or one of the three client segment bars swaps the preview card immediately, changing its accent color dot, summary, metrics (when present), reel/graphic counts, and deliverables list.
-  - Clicking **Open Full Case Study** sends that client's short web address name (`prima-coffee`, `goddard-school`, or `all-breed-care`) to the Work screen so it opens directly to that exact brand.
+  - Pairs Megan's story and freelance partner pitch with industry pills (`Hospitality`, `Education`, `Pet Care`) and two buttons: **Work With Me** (`/contact`) and **Explore Client Work** (`/work/prima-cafe`).
+  - Displays a snapshot card beside the hero quoting Megan's tagline, location, and degree progress.
+  - Highlights standout results in the proof strip: **`1.3 Million` Views**, **`210.6K` Likes** (both from The Goddard School), and **`3` Featured Brand Partnerships**.
+  - Features the **Interactive Story Deck** preview (`Prima Cafe`, `Goddard`, `All Breed`) with three top segment bars, summary text, metrics when available, reel/graphic counts, and deliverables.
+  - Finishes with a **horizontal Explore rail** linking to **About**, **Skills**, and **Work With Me** (side by side in 3 columns on desktop, and a smooth swipeable row on phones).
+- **What happens when a visitor taps a button**: Prev/Next and segment bars swap the preview card instantly. Clicking **Open Full Case Study** sends that brand's web address name tag (`prima-cafe`, `goddard-school`, or `all-breed-care`) straight to the Work screen.
 
 ### 2. Client Work and Story Deck (`/work/:slug`)
 
-First, a quick plain-English note on `:slug`: think of a **slug** as a friendly **name tag in the web address**. Instead of using a confusing number like `/work/2`, the website uses clean, readable words:
+In plain English, `:slug` is simply a readable **name tag in the web address**:
 
-- `/work/prima-coffee` for **Prima Coffee**
+- `/work/prima-cafe` for **Prima Cafe**
 - `/work/goddard-school` for **The Goddard School**
 - `/work/all-breed-care` for **All Breed Care**
 
-If someone visits `/work` with no name tag (or types an unfamiliar name tag), the site politely defaults to **Prima Coffee** so nobody ever lands on a blank error page.
+If someone visits `/work` with no name tag, or follows an older `/work/prima-coffee` link, the site gracefully redirects straight to `/work/prima-cafe` so nobody ever hits a dead end.
 
-- **What arrives here**: The full `CLIENT_SPOTLIGHTS` list plus the Front-Desk Check-In List (`hasMediaAsset`) inside each reel and graphic frame.
-- **How the screen uses it**:
-  - The page reads the name tag in the web address, matches it against `CLIENT_SPOTLIGHTS`, and pulls out that single client story object.
-  - The dark theater room (`#141318`) shifts its subtle accent glow to match that client's brand color: bright magenta (`#D81B60`) for Prima Coffee, classic navy (`#1B365D`) for The Goddard School, and warm crimson (`#B91C1C`) for All Breed Care.
-  - It fills in the client's category pill, title, role, full narrative paragraph, and key focus areas.
-  - If that client has headline metrics (like The Goddard School's **`1.3 Million` Views** and **`210.6K` Likes**), bold spotlight cards appear right beneath the story.
-  - The **Vertical Reels** rail shows 9:16 phone-shaped video cards (`3` for Prima Coffee, `5` for The Goddard School, `4` for All Breed Care). On desktop, they arrange into a balanced grid. On phones, they turn into a smooth horizontal swipe-to-scroll rail so visitors can flick through them reel by reel without making the whole page scroll sideways.
-  - If that client has static graphics (`2` for Prima Coffee and `2` for All Breed Care), a **Feed Graphics & Promos** gallery appears neatly underneath.
-  - At the bottom, a three-card pager shows the Previous Spotlight, a burgundy **Work With Me** card, and the Next Spotlight.
-- **What happens when a visitor taps a button**:
-  - Clicking one of the three top segment tabs, clicking **Prev** / **Next**, tapping a bottom pager card, or pressing the **Left / Right arrow keys** on a keyboard updates the web address name tag and swaps the entire theater room smoothly without reloading the whole website. (Arrow-key shortcuts pause politely if someone is typing in an input field or holding modifier keys.)
+- **What arrives here**: `CLIENT_SPOTLIGHTS`, the Front-Desk Check-In List (`hasMediaAsset`), and the Link Safety Helper (`safe-url.ts`).
+- **How each brand's personality pops in Light Mode and Dark Mode**:
+  - **Prima Cafe (`#F70D8A` hot magenta in Light Mode, `#FF4DAE` in Dark Mode)**: Crisp white/cream story card with an energetic magenta pop frame and soft pink (`#FFE3F2`) accent touches.
+  - **The Goddard School (`#0D0073` royal indigo in Light Mode, `#5B7BFF` accents in Dark Mode)**: Bold full-contrast indigo banner card with crisp white lettering and standout **`1.3 Million` Views** and **`210.6K` Likes** spotlight cards.
+  - **All Breed Care (`#C83232` crimson red in Light Mode, `#F05252` in Dark Mode)**: Clean editorial canvas with a warm crimson accent rail and highlight framing.
+- **Inside the deck**:
+  - Top 3-segment tabs, **Prev** / **Next** buttons, and **Left / Right arrow key** shortcuts move smoothly between brands without reloading the whole page (arrow keys pause politely while typing in a form field).
+  - The **Vertical Reels** rail shows 9:16 phone-shaped frames (`3` for Prima Cafe, `5` for The Goddard School, `4` for All Breed Care). On phones, it turns into a smooth horizontal swipe-to-scroll rail so visitors can browse reel by reel with zero sideways page wobble.
+  - Clients with static promos (`2` for Prima Cafe, `2` for All Breed Care) also show a **Feed Graphics & Promos** gallery displaying the real `.jpg` and `.png` artwork.
+  - A bottom three-card pager lets visitors step to the previous client, jump to **Work With Me** (`/contact`), or move to the next client.
 
 ### 3. About Screen (`/about`)
 
-- **What arrives here**: `ABOUT_CONTENT` (heading, portrait path and description, three authentic story paragraphs, industry tags, and button label/route) plus `PROFILE` (name, role, school, location, and graduation note).
-- **How the screen uses it**:
-  - On the left, an arch-shaped portrait frame (`media-frame`) asks the Front-Desk Check-In List whether `megan-headshot.jpg` is sitting in the media folder, with her school and location centered beneath it.
-  - On the right, the warm editorial column displays **About Megan**, her graduation note, the three personal story paragraphs, a horizontal divider, industry pills (`Fitness`, `Hospitality`, `Education`, `Pet Care`), and two buttons: **Work With Me** (`/contact`) and **Explore Client Work** (`/work/prima-coffee`).
-- **What happens when a visitor taps a button**: Both buttons route smoothly to the Contact or Work screen without a full page refresh.
+- **What arrives here**: `ABOUT_CONTENT` (heading, portrait path, alt text, three authentic bio paragraphs, industry tags, CTA) and `PROFILE` (name, role, Raleigh-Durham Triangle location, degree progress note).
+- **How the screen uses it**: Displays Megan's real portrait headshot inside an arch-shaped frame (`media-frame`), paired with her story mentioning the **Raleigh-Durham Triangle** area and her bachelor's degree in Exercise and Sport Science, followed by industry pills (`Fitness`, `Hospitality`, `Education`, `Pet Care`) and buttons to **Work With Me** or **Explore Client Work**.
 
 ### 4. Skills Screen (`/skills`)
 
-- **What arrives here**: `SKILL_CATEGORIES` (the master list of four tool groups) and `ADDITIONAL_STRENGTHS` (the extra highlights list).
-- **How the screen uses it**:
-  - Displays a clean heading and short introduction.
-  - Draws four rounded dusty-blue (`#E6EFF6`) cards from `SKILL_CATEGORIES`: **Content Creation & Design**, **Social Media Management**, **Marketing & Communication**, and **Organization & Planning**.
-  - Below a warm tan divider sits the **Additional Strengths** strip listing `Brand Storytelling`, `Event Coordination`, `Community Partnerships`, and `Bilingual Communication`.
-  - Finishes with a friendly **Work With Me** call to action linking to `/contact`.
-- **What happens when a visitor taps a button**: Tapping **Work With Me** brings visitors straight to the Contact screen.
+- **What arrives here**: `SKILL_CATEGORIES` (four grouped tool lists) and `ADDITIONAL_STRENGTHS` (extra highlights).
+- **How the screen uses it**: Renders four rounded cards styled in bold **powder blue (`#B8CCD9`)** with olive ink (`#4A5240`) in Light Mode (and dark slate-blue `#253647` with warm cream text in Dark Mode). Static non-clickable pills use a calm arrow cursor so hovering never looks like editable text. A warm gold (`#C4AC86`) divider introduces the **Additional Strengths** strip and a **Work With Me** button.
 
 ### 5. Contact Screen (`/contact`)
 
-- **What arrives here**: `CONTACT_CONTENT` (eyebrow, heading, invitation copy, email address, `mailto:` link, availability note, and response note) and `SOCIAL_LINKS` (LinkedIn, Instagram, and TikTok).
+- **What arrives here**: `CONTACT_CONTENT` and `SOCIAL_LINKS` (LinkedIn, Instagram, TikTok), all checked through `safe-url.ts`.
 - **How the screen uses it**:
-  - Before any link goes onto the page, it passes through the **Link Safety Checker** (`safe-url.ts`).
-  - The main panel shows **MEGAN GUTIERREZ**, **LET'S CONNECT**, the direct email address box, the reusable `email-cta` button pair (**Send an Email** and **Copy Email**), and availability notes.
-  - The side panel (**Social Channels**) checks each item in `SOCIAL_LINKS`. While a link's `url` is still empty (or fails the safety check), it appears politely as a rounded **Coming Soon** pill instead of a dead or broken button. The moment a real `https://` profile link is pasted into `portfolio.data.ts`, it automatically transforms into a live clickable card opening safely in a new tab (`target="_blank"` with `rel="noopener noreferrer"`).
-  - Personal phone numbers are intentionally left out of this screen and the entire codebase for privacy.
-- **What happens when a visitor taps a button**:
-  - **Send an Email** opens the visitor's default email app pre-addressed to Megan with the subject line `"Portfolio Inquiry"`.
-  - **Copy Email** copies Megan's email address to the clipboard (with a built-in fallback for older browsers) and asks `toast.service.ts` to pop up the friendly message: *"Email address copied to clipboard."*
+  - Displays **MEGAN GUTIERREZ**, **LET'S CONNECT**, her direct email link, and the reusable `email-cta` pair (**Send an Email** and **Copy Email**).
+  - Empty social links show politely as **Coming Soon** pills. Once a real `https://` profile URL is pasted into `portfolio.data.ts`, the pill upgrades automatically into a live button opening safely in a new tab.
+  - Personal phone numbers are intentionally kept out of the site for privacy.
+  - A future Phase 4 styled inquiry form connected to Google Forms is documented in [`docs/contact-form-plan.md`](contact-form-plan.md).
 
 ---
 
-## How Videos and Photos Decide What to Show (Zero Broken Links)
+## The 3-Step Reel Card Decision (Zero Broken Links)
 
-Every photo and video on the site uses a simple yes-or-no check so visitors never hit a broken image icon or a spinning error box:
+Every vertical reel card (`reel-card`) follows a clear three-step priority order so visitors always see a sharp, reliable visual with zero broken players or 404 errors:
 
-1. Each item in `portfolio.data.ts` names the exact file path it expects:
-   - `ABOUT_CONTENT.portraitPath` for Megan's headshot on the About screen
-   - `reel.mediaPath` for each vertical video card in the Work theater
-   - `graphic.mediaPath` for each static feed graphic card in the Work theater
-2. The media frame (`media-frame`) or reel card (`reel-card`) asks `hasMediaAsset(path)` from the Front-Desk Check-In List (`media-manifest.generated.ts`).
-3. **If the answer is YES** (the file is actually in `frontend/public/media/` and indexed by `sync-media.mjs`):
-   - A **reel card** displays a real playable `<video controls playsinline preload="metadata">` player with its badge, title, and caption underneath.
-   - A **portrait or graphic frame** displays the real `<img>` photo with lazy loading for fast page speed.
-4. **If the answer is NO** (the real file has not been dropped in yet):
-   - The browser does **not** try to download a missing file, so there are zero broken links or console errors.
-   - Instead, visitors see a sleek, color-matched placeholder card showing the title, short caption, description, and a subtle hint naming the exact file to drop in (for example, `Drop in: reel-event-coffee.mp4`).
+1. **Step 1: Real `.mp4` (or `.webm`) video present?** If `hasMediaAsset(reel.mediaPath)` says YES, the card plays the real video using `<video controls playsinline preload="metadata">` (and pairs it with `posterPath` as the cover image if available).
+2. **Step 2: Real harvested `.jpg` poster image present?** (This is how all 12 reels display today!) If `hasMediaAsset(reel.posterPath)` says YES, the card displays the full-bleed 9:16 poster image with a dark gradient for crisp readability, the client badge, title, and caption. If Megan adds a `socialUrl`, a safe **Watch on Instagram** (or **Instagram / TikTok**) pill appears automatically; while `socialUrl` is empty, it shows a calm static **Reel Cover** chip.
+3. **Step 3: Clean placeholder fallback.** If neither file is present yet, the card shows a styled placeholder with the title, caption, description, and exact drop-in filename hint, making zero broken network requests.
 
 ---
 
 ## Quick Technical Note (For Developers)
 
-If you are inspecting the Angular codebase directly:
-
-- Every page and shared element uses Angular 22 standalone components with Signals (`signal()`, `computed()`, `input()`), modern `@if`/`@for` template flow, and lazy-loaded routes configured with `PreloadAllModules`, `withViewTransitions()`, and `withInMemoryScrolling()` in `frontend/src/app/app.config.ts`.
-- Keyboard arrow switching on `WorkPage` uses Angular's `host` listener metadata (`'(document:keydown)': 'onKeydown($event)'`).
-- `firebase.json` serves `frontend/dist/frontend/browser`, rewrites all routes to `/index.html` for clean SPA deep links (like `/work/goddard-school`), sets strict security headers, keeps `/index.html` fresh (`no-cache`), and caches static media and bundles long-term (`immutable`).
+- Built with Angular 22 standalone components, Signals (`signal()`, `computed()`, `input()`, `effect()`), `@if`/`@for` templates, lazy-loaded routes with `PreloadAllModules`, `withViewTransitions()`, and `withInMemoryScrolling()` (`app.config.ts`).
+- `ThemeService` initializes immediately in `App`, defaults to `'light'`, guards `localStorage` access against restricted browsing modes, and updates `document.documentElement.dataset['theme']` plus `colorScheme` so every component responds via CSS custom properties in `styles.css`.
+- Non-interactive pills, badges, and chips set `cursor: default; user-select: none;` to prevent accidental text-selection I-beam cursors on hover.
+- `firebase.json` serves `frontend/dist/frontend/browser`, rewrites all SPA routes to `/index.html`, keeps `/index.html` fresh (`no-cache`), caches hashed bundles and media long-term (`immutable`), and enforces strict HTTP security headers.

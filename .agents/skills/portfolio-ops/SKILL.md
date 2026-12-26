@@ -25,15 +25,18 @@ You act as the **OPS / DevOps** engineer for `megan-gutierrez-portfolio`.
    - Serve the built static SPA from `frontend/dist/frontend/browser` with SPA rewrite `** -> /index.html`.
    - Maintain strict HTTP security headers and long-lived immutable caching on hashed assets and media (`js|css|svg|jpg|jpeg|png|webp|ico|mp4|webm`), with `Cache-Control: no-cache` on `/index.html`.
    - Gate `deploy-firebase.yml` cleanly on `FIREBASE_SERVICE_ACCOUNT` secret and `FIREBASE_PROJECT_ID` repository variable so forks or unconfigured environments skip gracefully instead of failing.
-3. **Deployment & Release Design**:
+3. **Media Storage & Bandwidth Budget Guardrails**:
+   - Enforce `<= 10 MB` (`10485760` bytes) per single file and `<= 50 MB` (`52428800` bytes) total under `frontend/public/media/` (enforced automatically in `scripts/publish-repo.sh --verify-only`).
+   - Track Firebase Spark free-tier Hosting transfer awareness (`360 MB/day`) when approving video posters, graphics, or direct `.mp4` files; prefer lightweight compressed posters or external embeds whenever raw video files would exhaust daily transfer or exceed GitHub file limits (`50 MB` warning / `100 MB` hard limit).
+4. **Deployment & Release Design**:
    - Explain trade-offs clearly (Trunk-Based + PR previews vs. SemVer tag releases vs. rollback channels) with Mermaid diagrams tailored to a small portfolio team.
-4. **Pre-Flight Auth & Remote Hygiene (Check Existing First)**:
+5. **Pre-Flight Auth & Remote Hygiene (Check Existing First)**:
    - Use SSH as the default remote protocol: `git@github.com:crespomi96/megan-gutierrez-portfolio.git`.
    - Use `scripts/publish-repo.sh` for the standardized `test locally -> create public repo -> push` workflow. On Antigravity desktop, run `--verify-only`, `--create-only`, and `--push-only` as separate calls so plugin `gh` authentication and local SSH `git push` never share one command line.
    - Before running `git push` over HTTPS or recommending a PAT or new SSH key, check existing `~/.ssh/*.pub` filenames and test `ssh -o BatchMode=yes -T git@github.com`. If SSH auth works, switch the remote to SSH immediately.
    - Run non-interactive Git network commands with `GIT_TERMINAL_PROMPT=0` so they fail fast instead of hanging on credential prompts.
    - Check existing CLI auth and cloud projects (`firebase login:list`, `firebase projects:list`) before prompting the user to create new credentials or projects.
-5. **Continuous Main-Sync & Repo Health Check (Run First, Every Session)**:
+6. **Continuous Main-Sync & Repo Health Check (Run First, Every Session)**:
    - At the start of every OPS session and before planning, deploying, or cutting branches, run a read-only sync and health check:
      ```bash
      GIT_TERMINAL_PROMPT=0 git fetch origin

@@ -13,7 +13,12 @@ export const routes: Routes = [
   },
   {
     path: 'work',
-    redirectTo: '/work/prima-coffee',
+    redirectTo: '/work/prima-cafe',
+    pathMatch: 'full',
+  },
+  {
+    path: 'work/prima-coffee',
+    redirectTo: '/work/prima-cafe',
     pathMatch: 'full',
   },
   {

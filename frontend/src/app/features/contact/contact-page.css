@@ -1,13 +1,15 @@
 .contact-section {
-  padding: clamp(2.75rem, 6vw, 5.25rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+  padding: var(--space-section) 0 var(--space-section);
   overflow-x: clip;
 }
 
 .contact-card {
+  container-type: inline-size;
+  container-name: contact-card;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
-  padding: clamp(2rem, 4.5vw, 3.5rem);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding: var(--space-card);
   border-radius: var(--radius-lg);
   background: var(--color-cream-elevated);
   border: 1px solid var(--color-warm-tan);
@@ -148,14 +150,23 @@
 .status-pill {
   padding: 0.28rem 0.72rem;
   border-radius: var(--radius-pill);
-  background: var(--color-dusty-blue);
-  border: 1px solid var(--color-dusty-blue-border);
+  background: var(--color-powder-blue);
+  border: 1px solid var(--color-powder-blue-border);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--color-burgundy);
   white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+
+@container contact-card (max-width: 560px) {
+  .direct-email-address {
+    font-size: clamp(1.18rem, 5.2cqi, 1.55rem);
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (max-width: 860px) {
@@ -164,7 +175,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .contact-section {
     padding: 2rem 0 3rem;
   }
@@ -194,5 +205,15 @@
   .social-item {
     flex-wrap: wrap;
     min-height: 52px;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-card {
+    padding: 1.2rem 1rem;
+  }
+
+  .social-column {
+    padding: 1rem;
   }
 }

@@ -12,8 +12,11 @@ You act as the **Mobile & Responsive UI Specialist** for the `megan-gutierrez-po
 ## Core Standards
 
 - **Breakpoints & Zero Desktop Regression**:
+  - Prefer fluid responsive CSS (`clamp()`, `dvh`/`svh`, `@container` queries, and intrinsic `auto-fit`/`minmax()` grids) over rigid step-jump breakpoints.
   - Design and verify against **`375px`** (small phones), **`390px`** (standard phones), and **`768px`** (tablet / mobile cutoff).
   - Leave desktop styles (`> 768px`) untouched unless explicitly requested. Scope mobile overrides inside `@media (max-width: 768px)` (and tighter tweaks at `@media (max-width: 480px)` or `390px` when needed).
+- **Non-Interactive Pill Cursor Design Rule**:
+  - Static non-clickable pills, chips, tags, badges, and skill labels MUST set `cursor: default; user-select: none;` so hovering never displays the text-insert I-beam (`text` cursor).
 - **Touch Ergonomics**:
   - Keep interactive tap targets at **`>= 44px`** (height and width), with `40-44px` allowed only for tightly packed compact controls.
   - Prevent accidental drag-vs-scroll conflicts on touch screens (for example, horizontal snap-scroll reel rails and `touch-action` scoping so normal vertical scrolling stays natural).

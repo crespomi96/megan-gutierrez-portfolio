@@ -15,7 +15,15 @@ export interface BrandColors {
   cream: string;
   burgundy: string;
   dustyBlue: string;
+  powderBlue: string;
   warmTan: string;
+  warmGold: string;
+  deepMaroon: string;
+  oliveInk: string;
+  primaPink: string;
+  primaSoftPink: string;
+  goddardIndigo: string;
+  allBreedCrimson: string;
   theaterDark: string;
   theaterSurface: string;
 }
@@ -76,6 +84,9 @@ export interface ReelItem {
   caption: string;
   description: string;
   mediaPath: string;
+  posterPath?: string;
+  socialUrl?: string;
+  platformLabel?: string;
   aspectRatio: MediaAspectRatio;
   badge: string;
 }

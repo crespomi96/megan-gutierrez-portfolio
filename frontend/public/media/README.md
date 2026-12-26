@@ -1,50 +1,55 @@
-# Media Drop-In Checklist
+# Media Asset Manifest
 
-Drop Megan Gutierrez's real headshot, vertical reels, and feed graphics into this folder (`frontend/public/media/`) using the exact subfolder and filename paths below.
+This folder (`frontend/public/media/`) holds all **17 real harvested images and reel posters** used across Megan Gutierrez's portfolio website.
 
-Right now, this folder holds no media files, so the website automatically displays clean, labeled placeholder cards with zero broken links. The moment you drop a file in and start or build the site, the automatic check-in script (`frontend/scripts/sync-media.mjs`) spots it and swaps the placeholder out for the real photo or playable video.
+Every time you run `npm start`, `npm run build`, or `npm test` inside `frontend/`, the automatic check-in script (`frontend/scripts/sync-media.mjs`) scans this folder and refreshes `frontend/src/app/core/data/media-manifest.generated.ts`.
 
-## Recommended Formats
+## Storage & Bandwidth Summary
 
-- **Vertical Reels**: `.mp4` (or `.webm`), `9:16` vertical orientation (for example, `1080 x 1920`). Keep file sizes reasonably compressed so videos load quickly on mobile data.
-- **Portrait and Feed Graphics**: `.jpg` (or `.webp`, `.jpeg`, `.png`), `4:5` portrait orientation works best for both Megan's arch portrait on the About screen and the static promo cards on the Work screen.
+- **Total harvested image assets**: **17 files**
+- **Combined image size**: `2,463,979` bytes (`2.350 MiB` / **`2.464 MB`** decimal)
+- **Budget status**: **`4.7%` of the `50 MB` total budget**; largest single file is `687,457` bytes (`0.656 MiB`, **`6.6%` of the `10 MB`/file limit**)
+- **Firebase Spark free-tier estimate (`360 MB/day` Hosting transfer)**: roughly **146 full uncached image-set visits/day** (much higher with repeat browser caching)
+- **Quick optimization note**: The two `600x800` PNG graphics (`prima-cafe/graphic-blueberry-scones.png` and `all-breed-care/graphic-less-scrolling.png`) account for `1.27 MB` (about half of total bytes). Converting them to compressed `.webp` or `.jpg` later would roughly double daily free-tier capacity.
 
-## How to Activate Your Files
+## Complete Live Asset Table (17 Files Total)
 
-1. Create the subfolders below inside `frontend/public/media/` (`portraits/`, `prima-coffee/`, `goddard-school/`, `all-breed-care/`).
-2. Place each file using the exact name in the **Save As (inside `frontend/public/media/`)** column.
-3. Run `npm start` or `npm run build` inside `frontend/` (or run `npm run sync-media` directly). The script automatically updates `frontend/src/app/core/data/media-manifest.generated.ts`.
-
-## Complete Drop-In Checklist (17 Files Total)
-
-| #   | Screen / Client    | Type             | Title / Description                                | Save As (inside `frontend/public/media/`)    | Site Path (`portfolio.data.ts`)                     |
-| --- | ------------------ | ---------------- | -------------------------------------------------- | -------------------------------------------- | --------------------------------------------------- |
-| 1   | About              | Portrait (`4:5`) | Megan Gutierrez headshot                           | `portraits/megan-headshot.jpg`               | `/media/portraits/megan-headshot.jpg`               |
-| 2   | Prima Coffee       | Reel (`9:16`)    | POV: you ordered Prima coffee for your event       | `prima-coffee/reel-event-coffee.mp4`         | `/media/prima-coffee/reel-event-coffee.mp4`         |
-| 3   | Prima Coffee       | Reel (`9:16`)    | TIS THE SEASON (holiday espresso)                  | `prima-coffee/reel-holiday-espresso.mp4`     | `/media/prima-coffee/reel-holiday-espresso.mp4`     |
-| 4   | Prima Coffee       | Reel (`9:16`)    | Spring days call for coffee you can take anywhere. | `prima-coffee/reel-spring-blossom.mp4`       | `/media/prima-coffee/reel-spring-blossom.mp4`       |
-| 5   | Prima Coffee       | Graphic (`4:5`)  | BOTTLED LATTES (coffee subscription graphic)       | `prima-coffee/graphic-bottled-lattes.jpg`    | `/media/prima-coffee/graphic-bottled-lattes.jpg`    |
-| 6   | Prima Coffee       | Graphic (`4:5`)  | Blueberry Scones (pastry promo)                    | `prima-coffee/graphic-blueberry-scones.jpg`  | `/media/prima-coffee/graphic-blueberry-scones.jpg`  |
-| 7   | The Goddard School | Reel (`9:16`)    | PRESCHOOL FASHION                                  | `goddard-school/reel-preschool-fashion.mp4`  | `/media/goddard-school/reel-preschool-fashion.mp4`  |
-| 8   | The Goddard School | Reel (`9:16`)    | can't believe this plane flew so close!            | `goddard-school/reel-plane-flyover.mp4`      | `/media/goddard-school/reel-plane-flyover.mp4`      |
-| 9   | The Goddard School | Reel (`9:16`)    | Classroom anatomy riddle                           | `goddard-school/reel-anatomy-riddle.mp4`     | `/media/goddard-school/reel-anatomy-riddle.mp4`     |
-| 10  | The Goddard School | Reel (`9:16`)    | Why have this...? (classroom clip)                 | `goddard-school/reel-why-have-this.mp4`      | `/media/goddard-school/reel-why-have-this.mp4`      |
-| 11  | The Goddard School | Reel (`9:16`)    | Classroom Moment (hand and shoe interaction)       | `goddard-school/reel-classroom-moment.mp4`   | `/media/goddard-school/reel-classroom-moment.mp4`   |
-| 12  | All Breed Care     | Reel (`9:16`)    | DOG WALKING & PETSITTING promo                     | `all-breed-care/reel-dog-walking-promo.mp4`  | `/media/all-breed-care/reel-dog-walking-promo.mp4`  |
-| 13  | All Breed Care     | Reel (`9:16`)    | Your cats run the house. We just follow the rules. | `all-breed-care/reel-cats-run-the-house.mp4` | `/media/all-breed-care/reel-cats-run-the-house.mp4` |
-| 14  | All Breed Care     | Reel (`9:16`)    | 9:00 AM lock-screen notification mockup            | `all-breed-care/reel-9am-notification.mp4`   | `/media/all-breed-care/reel-9am-notification.mp4`   |
-| 15  | All Breed Care     | Reel (`9:16`)    | Looking for a dog walker near Wake Forest?         | `all-breed-care/reel-wake-forest-walker.mp4` | `/media/all-breed-care/reel-wake-forest-walker.mp4` |
-| 16  | All Breed Care     | Graphic (`4:5`)  | Waiting patiently, for my next scheduled snack.    | `all-breed-care/graphic-scheduled-snack.jpg` | `/media/all-breed-care/graphic-scheduled-snack.jpg` |
-| 17  | All Breed Care     | Graphic (`4:5`)  | less scrolling / more throwing                     | `all-breed-care/graphic-less-scrolling.jpg`  | `/media/all-breed-care/graphic-less-scrolling.jpg`  |
+| #   | Screen / Client    | Type        | Save Path (inside `frontend/public/media/`)    |   Bytes | MIME Type    | Dimensions | Site Path (`portfolio.data.ts`)                       |
+| --- | ------------------ | ----------- | ---------------------------------------------- | ------: | ------------ | ---------- | ----------------------------------------------------- |
+| 1   | About              | Portrait    | `portraits/megan-headshot.jpg`                 |  62,083 | `image/jpeg` | `449x799`  | `/media/portraits/megan-headshot.jpg`                 |
+| 2   | Prima Cafe         | Graphic     | `prima-cafe/graphic-bottled-lattes.jpg`        |  69,276 | `image/jpeg` | `654x799`  | `/media/prima-cafe/graphic-bottled-lattes.jpg`        |
+| 3   | Prima Cafe         | Graphic     | `prima-cafe/graphic-blueberry-scones.png`      | 687,457 | `image/png`  | `600x800`  | `/media/prima-cafe/graphic-blueberry-scones.png`      |
+| 4   | Prima Cafe         | Reel Poster | `prima-cafe/poster-event-coffee.jpg`           |  53,308 | `image/jpeg` | `720x1280` | `/media/prima-cafe/poster-event-coffee.jpg`           |
+| 5   | Prima Cafe         | Reel Poster | `prima-cafe/poster-holiday-espresso.jpg`       |  46,751 | `image/jpeg` | `720x1280` | `/media/prima-cafe/poster-holiday-espresso.jpg`       |
+| 6   | Prima Cafe         | Reel Poster | `prima-cafe/poster-spring-blossom.jpg`         | 123,927 | `image/jpeg` | `720x1280` | `/media/prima-cafe/poster-spring-blossom.jpg`         |
+| 7   | The Goddard School | Reel Poster | `goddard-school/poster-preschool-fashion.jpg`  |  82,623 | `image/jpeg` | `720x1280` | `/media/goddard-school/poster-preschool-fashion.jpg`  |
+| 8   | The Goddard School | Reel Poster | `goddard-school/poster-plane-flyover.jpg`      |  86,195 | `image/jpeg` | `720x1280` | `/media/goddard-school/poster-plane-flyover.jpg`      |
+| 9   | The Goddard School | Reel Poster | `goddard-school/poster-anatomy-riddle.jpg`     |  71,989 | `image/jpeg` | `720x1280` | `/media/goddard-school/poster-anatomy-riddle.jpg`     |
+| 10  | The Goddard School | Reel Poster | `goddard-school/poster-why-have-this.jpg`      |  34,415 | `image/jpeg` | `720x1280` | `/media/goddard-school/poster-why-have-this.jpg`      |
+| 11  | The Goddard School | Reel Poster | `goddard-school/poster-classroom-moment.jpg`   |  82,664 | `image/jpeg` | `720x1280` | `/media/goddard-school/poster-classroom-moment.jpg`   |
+| 12  | All Breed Care     | Graphic     | `all-breed-care/graphic-scheduled-snack.jpg`   |  82,889 | `image/jpeg` | `640x800`  | `/media/all-breed-care/graphic-scheduled-snack.jpg`   |
+| 13  | All Breed Care     | Graphic     | `all-breed-care/graphic-less-scrolling.png`    | 585,398 | `image/png`  | `600x800`  | `/media/all-breed-care/graphic-less-scrolling.png`    |
+| 14  | All Breed Care     | Reel Poster | `all-breed-care/poster-dog-walking-promo.jpg`  |  95,438 | `image/jpeg` | `720x1280` | `/media/all-breed-care/poster-dog-walking-promo.jpg`  |
+| 15  | All Breed Care     | Reel Poster | `all-breed-care/poster-cats-run-the-house.jpg` |  43,741 | `image/jpeg` | `720x900`  | `/media/all-breed-care/poster-cats-run-the-house.jpg` |
+| 16  | All Breed Care     | Reel Poster | `all-breed-care/poster-9am-notification.jpg`   | 132,997 | `image/jpeg` | `720x1280` | `/media/all-breed-care/poster-9am-notification.jpg`   |
+| 17  | All Breed Care     | Reel Poster | `all-breed-care/poster-wake-forest-walker.jpg` | 122,828 | `image/jpeg` | `720x1280` | `/media/all-breed-care/poster-wake-forest-walker.jpg` |
 
 ## Breakdown by Section
 
 - **About Portrait**: 1 image
-- **Prima Coffee**: 3 vertical reels + 2 feed graphics (5 files)
-- **The Goddard School**: 5 vertical reels (5 files)
-- **All Breed Care**: 4 vertical reels + 2 feed graphics (6 files)
-- **Total**: 17 files
+- **Prima Cafe**: 2 feed graphics + 3 vertical reel posters (5 files)
+- **The Goddard School**: 5 vertical reel posters (5 files)
+- **All Breed Care**: 2 feed graphics + 4 vertical reel posters (6 files)
+- **Total**: **17 files** (`2,463,979` bytes)
 
-## Need a Different Format?
+## Optionally Adding Real `.mp4` Videos Later
 
-If your file is `.webp` or `.png` instead of `.jpg` (or `.webm` instead of `.mp4`), update the matching `portraitPath` or `mediaPath` inside `frontend/src/app/core/data/portfolio.data.ts`, then run `npm run sync-media` (or restart `npm start`). For full step-by-step help, see [`docs/updating-content-and-media.md`](../../../docs/updating-content-and-media.md).
+All 12 reels are intentionally served as crisp, fast-loading **poster images** today, with optional `socialUrl` fields ready in `frontend/src/app/core/data/portfolio.data.ts` so visitors can jump out to Instagram or TikTok without burning Hosting bandwidth.
+
+If you ever want to self-host a real video inside this folder:
+
+1. Keep each file well under **`10 MB`** (and all files in this folder under **`50 MB`** total). As a benchmark, one sample `.mp4` clip checked at `2.74 MB` would roughly halve daily Firebase Spark free-tier visits if loaded by visitors.
+2. Save the clip using the matching `mediaPath` already reserved inside `portfolio.data.ts` (for example, `prima-cafe/reel-event-coffee.mp4`, `goddard-school/reel-preschool-fashion.mp4`, or `all-breed-care/reel-dog-walking-promo.mp4`).
+3. Run `npm run sync-media` (or restart `npm start` / run `npm run build`). The reel card automatically switches from the poster card to a playable `<video controls playsinline preload="metadata">` player using the matching `poster-*.jpg` as its cover frame.
+
+For full step-by-step help and budget checks, see [`docs/updating-content-and-media.md`](../../../docs/updating-content-and-media.md).

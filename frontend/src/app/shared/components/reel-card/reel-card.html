@@ -1,14 +1,51 @@
 <article class="reel-card" [style.--client-accent]="accentColor()">
   <div class="phone-frame">
-    @if (hasAsset()) {
+    @if (hasVideo()) {
       <video
         class="reel-video"
         controls
         playsinline
         preload="metadata"
         [src]="reel().mediaPath"
+        [attr.poster]="hasPoster() ? reel().posterPath : null"
         [attr.aria-label]="reel().title + ' for ' + clientName()"
       ></video>
+    } @else if (hasPoster()) {
+      <img
+        class="reel-poster-img"
+        [src]="reel().posterPath"
+        [alt]="reel().title + ' for ' + clientName()"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="reel-poster-overlay">
+        <div class="reel-top-bar">
+          <span class="client-pill">
+            <span class="client-accent-dot" [style.background]="accentColor()" aria-hidden="true">
+            </span>
+            {{ clientName() }}
+          </span>
+          <span class="reel-badge">{{ reel().badge }}</span>
+        </div>
+
+        <div class="reel-poster-footer">
+          <h3 class="reel-title">{{ reel().title }}</h3>
+          <p class="reel-caption">{{ reel().caption }}</p>
+
+          @if (safeSocialUrl()) {
+            <a
+              class="reel-watch-link"
+              [href]="safeSocialUrl()"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch on {{ reel().platformLabel || 'Social' }}
+            </a>
+          } @else {
+            <span class="reel-cover-chip">Reel Cover</span>
+          }
+        </div>
+      </div>
     } @else {
       <div class="reel-placeholder" role="group" [attr.aria-label]="reel().title + ' preview'">
         <div class="reel-ambient-glow" aria-hidden="true"></div>
@@ -23,11 +60,6 @@
         </div>
 
         <div class="reel-center">
-          <span class="play-ring" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5.5v13l11-6.5-11-6.5Z" />
-            </svg>
-          </span>
           <h3 class="reel-title">{{ reel().title }}</h3>
           <p class="reel-caption">{{ reel().caption }}</p>
         </div>
@@ -40,7 +72,7 @@
     }
   </div>
 
-  @if (hasAsset()) {
+  @if (hasVideo()) {
     <div class="reel-meta">
       <span class="reel-badge-inline">{{ reel().badge }}</span>
       <h3 class="reel-meta-title">{{ reel().title }}</h3>

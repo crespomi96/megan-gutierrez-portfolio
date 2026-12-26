@@ -1,11 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './app';
 import { routes } from './app.routes';
 
 describe('App shell and routing', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    delete document.documentElement.dataset['theme'];
+    document.documentElement.style.colorScheme = '';
+  });
+
   it('renders the skip link, navbar wordmark, main landmark, footer, and mobile dock', async () => {
     await TestBed.configureTestingModule({
       imports: [App],
@@ -33,11 +39,35 @@ describe('App shell and routing', () => {
       'Email',
     ]);
     expect(dockLinks[0].getAttribute('href')).toBe('/');
-    expect(dockLinks[1].getAttribute('href')).toBe('/work/prima-coffee');
+    expect(dockLinks[1].getAttribute('href')).toBe('/work/prima-cafe');
     expect(dockLinks[2].getAttribute('href')).toBe('/skills');
     expect(dockLinks[3].getAttribute('href')).toBe(
       'mailto:mvannessag2025@gmail.com?subject=Portfolio%20Inquiry',
     );
+  });
+
+  it('toggles light and dark theme via the navbar theme button', async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter(routes)],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    TestBed.flushEffects();
+
+    const toggle = fixture.nativeElement.querySelector(
+      'button.theme-toggle',
+    ) as HTMLButtonElement | null;
+    expect(toggle).not.toBeNull();
+    expect(toggle?.getAttribute('aria-pressed')).toBe('false');
+    expect(document.documentElement.dataset['theme']).toBe('light');
+
+    toggle?.click();
+    fixture.detectChanges();
+    TestBed.flushEffects();
+    expect(toggle?.getAttribute('aria-pressed')).toBe('true');
+    expect(document.documentElement.dataset['theme']).toBe('dark');
   });
 
   it('keeps the Work mobile dock item active across all /work/* routes', async () => {
@@ -56,7 +86,7 @@ describe('App shell and routing', () => {
     fixture.detectChanges();
 
     const workLink = element.querySelector(
-      'nav[aria-label="Mobile navigation"] a[href="/work/prima-coffee"]',
+      'nav[aria-label="Mobile navigation"] a[href="/work/prima-cafe"]',
     );
     expect(workLink?.classList.contains('is-active')).toBe(true);
     expect(workLink?.getAttribute('aria-current')).toBe('page');
@@ -77,21 +107,27 @@ describe('App shell and routing', () => {
     expect(workLink?.classList.contains('is-active')).toBe(false);
   });
 
-  it('redirects /work to /work/prima-coffee and renders core routes', async () => {
+  it('redirects /work and legacy /work/prima-coffee to /work/prima-cafe', async () => {
     await TestBed.configureTestingModule({
       providers: [provideRouter(routes)],
     }).compileComponents();
 
+    const router = TestBed.inject(Router);
     const harness = await RouterTestingHarness.create();
 
     await harness.navigateByUrl('/');
     expect(harness.routeNativeElement?.textContent).toContain('Interactive Story Deck');
 
     await harness.navigateByUrl('/work');
-    expect(harness.routeNativeElement?.textContent).toContain('Prima Coffee');
+    expect(router.url).toBe('/work/prima-cafe');
+    expect(harness.routeNativeElement?.textContent).toContain('Prima Cafe');
+
+    await harness.navigateByUrl('/work/prima-coffee');
+    expect(router.url).toBe('/work/prima-cafe');
+    expect(harness.routeNativeElement?.textContent).toContain('Prima Cafe');
 
     await harness.navigateByUrl('/about');
-    expect(harness.routeNativeElement?.textContent).toContain('UNC-Chapel Hill');
+    expect(harness.routeNativeElement?.textContent).toContain('Raleigh-Durham Triangle');
 
     await harness.navigateByUrl('/skills');
     expect(harness.routeNativeElement?.textContent).toContain('ADDITIONAL STRENGTHS');

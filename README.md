@@ -1,20 +1,22 @@
 # Megan Gutierrez Portfolio
 
-Welcome to the portfolio website for **Megan Gutierrez**, a creative marketing and social media specialist helping hospitality, education, and pet care brands connect with their communities.
+Welcome to the portfolio website for **Megan Gutierrez**, a creative marketing and social media specialist based in the **Raleigh-Durham Triangle, NC** area. Completing her bachelor's degree in Exercise and Sport Science, Megan helps hospitality, education, and pet care brands grow through authentic storytelling and community connection.
 
-The site is built as a fast, modern single-page website using **Angular 22** and is prepared for hosting on **Firebase Hosting**. It combines a warm, editorial look (cream, burgundy, dusty blue, and warm tan) with a dark, phone-friendly "reel theater" showcase for short-form vertical videos.
+The site is built as a fast, modern single-page website using **Angular 22** and is prepared for hosting on **Firebase Hosting**. It combines a bold, popping Light Mode inspired by Megan's editorial brand palette (cream, burgundy, powder blue, warm gold, and distinct client colors) with an optional full-site Dark Mode toggle.
 
 ## What Is Inside
 
-The website is organized into five connected screens, framed by a consistent header, footer, friendly pop-up message bar, and a mobile bottom dock for easy thumb navigation on phones:
+The website is organized into five connected screens, framed by a sticky top bar (with a Light/Dark theme switch), a floating mobile bottom dock, a clean footer, and a friendly pop-up toast bar:
 
-- **Home (`/`)**: Introduces Megan, shares key proof highlights (`1.3 Million` Views, `210.6K` Likes, and `3` Featured Brand Partnerships), and offers a mini interactive Story Deck preview.
-- **Client Work & Story Deck (`/work/:slug`)**: A dark theater-style case study showcase for **Prima Coffee**, **The Goddard School**, and **All Breed Care**. Visitors can switch brands using the top progress bars, Previous/Next buttons, or keyboard arrow keys, and swipe through 9:16 vertical reels on mobile.
-- **About (`/about`)**: Megan's personal story in three paragraphs, paired with an arched portrait frame and industry focus tags (`Fitness`, `Hospitality`, `Education`, and `Pet Care`).
-- **Skills (`/skills`)**: Four dusty-blue cards covering creative design, social media management, marketing and communication, and organization, followed by an Additional Strengths strip.
-- **Contact (`/contact`)**: A warm invitation to collaborate with a direct `mailto:` email link, a one-click Copy Email button (with a pop-up confirmation), and social channel pills that stay neatly labeled as "Coming Soon" until live links are added.
+- **Home (`/`)**: Introduces Megan, highlights key proof numbers (`1.3 Million` Views, `210.6K` Likes, and `3` Featured Brand Partnerships), previews the interactive **Story Deck**, and features a horizontal **Explore** rail across desktop and mobile.
+- **Client Work & Story Deck (`/work/:slug`)**: Case study showcase for **Prima Cafe** (`/work/prima-cafe`), **The Goddard School** (`/work/goddard-school`), and **All Breed Care** (`/work/all-breed-care`). Each brand carries its own visual personality, real harvested feed graphics and 9:16 reel posters, top progress bars, Previous/Next controls, and keyboard arrow-key switching. (Visiting the older `/work/prima-coffee` address redirects smoothly to `/work/prima-cafe`.)
+- **About (`/about`)**: Megan's personal story in three paragraphs, paired with her real arched portrait headshot and industry focus tags (`Fitness`, `Hospitality`, `Education`, and `Pet Care`).
+- **Skills (`/skills`)**: Four bold powder-blue cards in Light Mode (and crisp slate-blue in Dark Mode) covering content creation, social media management, marketing and communication, and organization, followed by an Additional Strengths strip.
+- **Contact (`/contact`)**: A warm invitation to collaborate with a direct `mailto:` email link, a one-click Copy Email button (with pop-up confirmation), and social channel pills that stay neatly labeled as "Coming Soon" until live links are added.
 
-Behind the scenes, an automatic media check-in script (`frontend/scripts/sync-media.mjs`) scans the media folder before the site starts, builds, or runs tests. If a photo or video has already been dropped in, it displays right away. If not, the site shows a clean labeled placeholder card so visitors never see broken images or empty video players.
+**Real Media & Smart Sizing:** All **17 harvested images and reel posters** (`2.46 MB` total, only `4.7%` of the `50 MB` media budget) live in `frontend/public/media/`. An automatic check-in script (`frontend/scripts/sync-media.mjs`) scans that folder before the site starts, builds, or runs tests so every screen knows whether to play a video, display a real poster/photo, or fall back to a clean placeholder card.
+
+**Light Mode + Dark Mode:** A Sun/Moon toggle in the top bar switches every screen cleanly between Light Mode (the default) and Dark Mode, saving each visitor's preference in their browser.
 
 ## Quick Start (Running Locally)
 
@@ -26,25 +28,37 @@ npm install
 npm start
 ```
 
-Then open your browser to `http://localhost:4200`. Every time you edit a file or add a photo or video to the media folder, the preview updates smoothly.
+Then open your browser to `http://localhost:4200`.
 
-Other helpful commands inside `frontend/`:
+Helpful commands inside `frontend/`:
 
-- `npm run sync-media`: Rescans `frontend/public/media/` and refreshes the media check-in list (this also runs automatically before `start`, `build`, and `test`).
+- `npm run sync-media`: Rescans `frontend/public/media/` and refreshes the media check-in list (also runs automatically before `start`, `build`, and `test`).
 - `npm run build`: Builds the finished production website inside `frontend/dist/frontend/browser/`.
-- `npm test -- --watch=false`: Runs the automated checks once to confirm links, client switching, and privacy rules all pass.
-- `npx prettier --check .`: Checks that code and files follow consistent formatting.
+- `npm test -- --watch=false`: Runs the automated test suite (theme switching, safe links, client spotlights, mobile dock, and privacy checks).
+- `npx prettier --check .`: Verifies consistent code and doc formatting.
+
+From the repository root, you can also run the portable verify/publish helper:
+
+```bash
+./scripts/publish-repo.sh --verify-only   # Checks media budget, formatting, build, tests, secrets, and privacy
+./scripts/publish-repo.sh                 # Verifies, creates GitHub repo if needed, and pushes over SSH
+```
 
 ## Documentation Guides
 
-- [How the Portfolio Works](docs/how-the-portfolio-works.md): A plain-English walkthrough (with a visual map) showing how one master portfolio binder feeds every screen of the site.
-- [Updating Content and Media](docs/updating-content-and-media.md): A step-by-step owner's handbook for adding real videos and photos, turning on social links, editing text, and staying safe with privacy.
-- [Media Drop-In Checklist](frontend/public/media/README.md): The exact folder and filename table for all 17 photos and videos used across the portfolio.
+- [How the Portfolio Works](docs/how-the-portfolio-works.md): Plain-English walkthrough (with a visual map) showing how the master portfolio binder, `ThemeService`, and front-desk media check-in list power every screen.
+- [Updating Content and Media](docs/updating-content-and-media.md): Step-by-step owner's handbook covering media drop-ins, storage/bandwidth budgets, live social links, editing text, and privacy safety checks.
+- [Media Asset Manifest](frontend/public/media/README.md): Complete table of all 17 live images and reel posters (exact filenames, byte sizes, MIME types, dimensions, and optional `.mp4` instructions).
+- [Phase 4 Contact Form Plan](docs/contact-form-plan.md): Planning spec for the future Google Forms-powered lead intake form on `/contact`.
 
-## Phase 1 vs. Phase 2
+## Roadmap (Phases 1 to 4)
 
-- **Phase 1 (Ready Now)**: All five screens, the interactive Story Deck, mobile bottom dock, automatic media check-in, clean placeholder cards, automated tests, and `firebase.json` hosting rules (SPA rewrites and security headers) are built and ready locally. The project is configured for an SSH GitHub remote (`git@github.com:crespomi96/megan-gutierrez-portfolio.git`).
-- **Phase 2 (Coming Next)**: Push the repository to GitHub, drop Megan's real headshot, vertical reels, and feed graphics into `frontend/public/media/`, paste live LinkedIn, Instagram, and TikTok links into the data file, and deploy the site live on Firebase Hosting.
+| Phase | Focus | Status |
+| --- | --- | --- |
+| **Phase 1** | Core Angular 22 SPA, 5 screens, mobile dock, safe-link helper, privacy rules, and `firebase.json` hosting config | Complete |
+| **Phase 2** | Real harvested media (17 assets), `Prima Cafe` rebrand & redirect, Light Mode + Dark Mode toggle, popping client colors, horizontal Explore rail, and media budget guardrails | In progress / Finishing |
+| **Phase 3** | Push to GitHub over SSH, paste live social profile URLs, and launch live on Firebase Hosting | Planned |
+| **Phase 4** | Styled native contact form on `/contact` connected to Google Forms ([see plan](docs/contact-form-plan.md)) | Planned |
 
 ## Privacy Note
 

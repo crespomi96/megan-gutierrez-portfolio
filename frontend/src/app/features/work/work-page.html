@@ -1,6 +1,6 @@
 <section
   class="work-theater"
-  data-surface="theater"
+  [attr.data-client]="activeClient().slug"
   [style.--active-accent]="activeClient().accentColor"
 >
   <div class="page-shell">
@@ -34,7 +34,7 @@
       <div class="deck-controls" aria-label="Case study deck controls">
         <button
           type="button"
-          class="btn btn-theater-ghost deck-btn"
+          class="deck-btn"
           (click)="showPrev()"
           [attr.aria-label]="'Previous client: ' + prevClient().name"
         >
@@ -45,7 +45,7 @@
         </span>
         <button
           type="button"
-          class="btn btn-theater-ghost deck-btn"
+          class="deck-btn"
           (click)="showNext()"
           [attr.aria-label]="'Next client: ' + nextClient().name"
         >
@@ -139,7 +139,7 @@
           @for (graphic of activeClient().graphics; track graphic.id) {
             <article class="graphic-card">
               <app-media-frame
-                variant="theater"
+                variant="card"
                 aspectRatio="4 / 5"
                 [path]="graphic.mediaPath"
                 [alt]="graphic.title + ' graphic for ' + activeClient().name"

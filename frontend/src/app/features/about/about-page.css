@@ -1,5 +1,5 @@
 .about-section {
-  padding: clamp(2.75rem, 6vw, 5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+  padding: var(--space-section) 0 var(--space-section);
   overflow-x: clip;
 }
 
@@ -106,7 +106,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .about-section {
     padding: 2rem 0 3rem;
   }

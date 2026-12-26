@@ -171,6 +171,48 @@ verify_local() {
     fi
   fi
 
+  echo "--> Checking media storage budget (max 10 MB/file, 50 MB total)"
+  if [[ -d "${REPO_ROOT}/frontend/public/media" ]]; then
+    node -e '
+      const fs = require("fs");
+      const path = require("path");
+      const root = process.argv[1];
+      const maxFile = 10485760;
+      const maxTotal = 52428800;
+      let fileCount = 0;
+      let totalBytes = 0;
+      const oversized = [];
+      function walk(dir) {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) {
+            walk(full);
+          } else if (entry.isFile()) {
+            const size = fs.statSync(full).size;
+            fileCount += 1;
+            totalBytes += size;
+            if (size > maxFile) {
+              oversized.push(`${path.relative(root, full)} (${(size / 1048576).toFixed(2)} MB)`);
+            }
+          }
+        }
+      }
+      walk(root);
+      if (oversized.length > 0) {
+        console.error("Error: Media file(s) exceed 10 MB limit:");
+        for (const item of oversized) console.error(`  - ${item}`);
+        process.exit(1);
+      }
+      if (totalBytes > maxTotal) {
+        console.error(`Error: Total media size ${(totalBytes / 1048576).toFixed(2)} MB exceeds 50 MB limit.`);
+        process.exit(1);
+      }
+      console.log(`Media budget OK: ${fileCount} file(s), ${(totalBytes / 1048576).toFixed(2)} MB total (limit: 50.00 MB).`);
+    ' "${REPO_ROOT}/frontend/public/media"
+  else
+    echo "Notice: frontend/public/media not present, skipping media budget check."
+  fi
+
   echo "Local verification gate PASSED."
 }
 
