@@ -1,0 +1,115 @@
+name: Weekly Health & Cost Check
+
+on:
+  schedule:
+    # Mondays at 9:00 AM EST (10:00 AM EDT)
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  weekly-check:
+    name: Build, Cost Budget & Live Site Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Sync media manifest
+        working-directory: frontend
+        run: npm run sync-media
+
+      - name: Check formatting with Prettier
+        working-directory: frontend
+        run: npx prettier --check .
+
+      - name: Build production bundle
+        working-directory: frontend
+        run: npm run build
+
+      - name: Run unit tests
+        working-directory: frontend
+        run: npm test -- --watch=false
+
+      - name: Check media storage and Spark free-tier headroom
+        run: |
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            const root = 'frontend/public/media';
+            const maxFile = 10 * 1024 * 1024;
+            const maxTotal = 50 * 1024 * 1024;
+            let count = 0;
+            let total = 0;
+            const oversized = [];
+            function walk(dir) {
+              if (!fs.existsSync(dir)) return;
+              for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+                const p = path.join(dir, e.name);
+                if (e.isDirectory()) walk(p);
+                else if (e.isFile()) {
+                  const sz = fs.statSync(p).size;
+                  count++;
+                  total += sz;
+                  if (sz > maxFile) oversized.push(p + ' (' + (sz / 1048576).toFixed(2) + ' MB)');
+                }
+              }
+            }
+            walk(root);
+            const mb = (total / 1048576).toFixed(2);
+            const dailyLoads = total > 0 ? Math.floor((360 * 1000 * 1000) / total) : 'unlimited';
+            console.log('Media files: ' + count + ' | Total: ' + mb + ' MB / 50.00 MB cap');
+            console.log('Estimated Firebase Spark (360 MB/day) full uncached loads/day: ' + dailyLoads);
+            if (oversized.length > 0 || total > maxTotal) {
+              console.error('Budget exceeded:', oversized);
+              process.exit(1);
+            }
+          "
+
+      - name: Check live HTTPS status and security headers
+        run: |
+          node -e "
+            const urls = [
+              'https://mvannessag.web.app/',
+              'https://mvannessag.web.app/work/goddard-school',
+              'https://mvannessag.web.app/contact',
+              'https://mvannessag.web.app/work/prima-coffee'
+            ];
+            const required = [
+              ['x-content-type-options', 'nosniff'],
+              ['x-frame-options', 'DENY'],
+              ['referrer-policy', 'strict-origin-when-cross-origin'],
+              ['permissions-policy', 'camera=(), microphone=(), geolocation=()'],
+              ['cross-origin-opener-policy', 'same-origin-allow-popups']
+            ];
+            (async () => {
+              let ok = true;
+              for (const url of urls) {
+                const res = await fetch(url, { method: 'HEAD' });
+                console.log(url + ' -> HTTP ' + res.status);
+                if (res.status !== 200) ok = false;
+                for (const [k, v] of required) {
+                  const got = res.headers.get(k);
+                  if (got !== v) {
+                    console.error('  HEADER MISMATCH ' + k + ': got ' + got);
+                    ok = false;
+                  }
+                }
+              }
+              process.exit(ok ? 0 : 1);
+            })();
+          "
