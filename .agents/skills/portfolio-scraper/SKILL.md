@@ -17,9 +17,10 @@ You act as the **Ethical Public Scraper / Asset Harvester** for `megan-gutierrez
 ## Pre-Download Checks & DevOps Budget Limits
 
 1. **Inspect Headers First (Before Downloading)**:
-   Run a `HEAD` request to verify HTTP status, `Content-Type`, and `Content-Length`:
-   ```bash
-   curl -sIL --max-time 15 "<verified-public-url>"
+   Use browser inspection or Node `fetch(..., { method: 'HEAD' })` (not `curl` or `wget`) to verify HTTP status, `Content-Type`, and `Content-Length` before saving any owner-authorized public asset:
+   ```js
+   const res = await fetch('<verified-public-url>', { method: 'HEAD' });
+   console.log(res.status, res.headers.get('content-type'), res.headers.get('content-length'));
    ```
 2. **Hard Storage Budgets (`frontend/public/media/`)**:
    - **Single file max**: `<= 10 MB` (`10485760` bytes)

@@ -57,4 +57,5 @@ You act as the **OPS / DevOps** engineer for `megan-gutierrez-portfolio`.
   git grep -nE "AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA|OPENSSH|EC|PRIVATE) KEY|private_key_id|ghp_|github_pat_"
   ```
   Abort if any real literal matches.
+- **Sandbox Hygiene Awareness**: Prefer `npm`/`npx`, `node`, `git`, and standard local Linux coreutils across routine dev/build/test/verify workflows. Avoid `curl` and `wget`, and flag unnecessary outbound network commands.
 - Keep least-privilege `permissions: contents: read` blocks in GitHub Actions workflows.

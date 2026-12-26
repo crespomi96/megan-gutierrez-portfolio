@@ -8,6 +8,11 @@
   --deck-chip-bg: var(--color-burgundy-soft);
   --deck-chip-ink: var(--color-burgundy);
   --deck-role-ink: var(--deck-accent);
+  --deck-metric-bg: rgba(13, 0, 115, 0.06);
+  --deck-metric-border: color-mix(in srgb, var(--deck-accent) 28%, transparent);
+  --deck-metric-value: var(--deck-accent);
+  --deck-metric-label: var(--color-ink);
+  --deck-summary-bg: rgba(248, 245, 238, 0.72);
   --deck-surface: var(--color-surface);
 
   min-height: calc(100vh - var(--nav-height));
@@ -30,14 +35,19 @@
 
 .work-theater[data-client='goddard-school'] {
   --deck-accent: var(--accent-goddard);
-  --deck-hero-bg: var(--accent-goddard);
-  --deck-hero-ink: #ffffff;
-  --deck-hero-muted: rgba(255, 255, 255, 0.88);
+  --deck-hero-bg: #fffdf8;
+  --deck-hero-ink: var(--color-ink);
+  --deck-hero-muted: var(--color-muted);
   --deck-hero-border: var(--accent-goddard);
-  --deck-hero-shadow: 0 22px 48px rgba(13, 0, 115, 0.28);
-  --deck-chip-bg: rgba(255, 255, 255, 0.16);
-  --deck-chip-ink: #ffffff;
-  --deck-role-ink: #dce4ff;
+  --deck-hero-shadow: 8px 8px 0 var(--accent-goddard);
+  --deck-chip-bg: #e8ecfa;
+  --deck-chip-ink: #0d0073;
+  --deck-role-ink: #0d0073;
+  --deck-metric-bg: #eef1fb;
+  --deck-metric-border: rgba(13, 0, 115, 0.32);
+  --deck-metric-value: #0d0073;
+  --deck-metric-label: #1c244b;
+  --deck-summary-bg: #f4f6fc;
 }
 
 .work-theater[data-client='all-breed-care'] {
@@ -59,6 +69,11 @@
   --deck-chip-bg: color-mix(in srgb, var(--deck-accent) 22%, #1e1b24);
   --deck-chip-ink: #f8f5ee;
   --deck-role-ink: var(--color-warm-gold);
+  --deck-metric-bg: rgba(255, 255, 255, 0.1);
+  --deck-metric-border: color-mix(in srgb, var(--deck-accent) 44%, rgba(255, 255, 255, 0.24));
+  --deck-metric-value: #ffffff;
+  --deck-metric-label: rgba(248, 245, 238, 0.86);
+  --deck-summary-bg: rgba(248, 245, 238, 0.08);
   --deck-surface: var(--color-theater-surface);
 
   background:
@@ -71,7 +86,8 @@
 }
 
 :host-context([data-theme='dark']) .work-theater[data-client='goddard-school'] {
-  --deck-hero-bg: linear-gradient(145deg, #14198f 0%, #16142c 100%);
+  --deck-accent: #5b7bff;
+  --deck-hero-border: color-mix(in srgb, #5b7bff 60%, var(--color-border));
 }
 
 .theater-topbar {
@@ -251,8 +267,8 @@
   min-width: 190px;
   padding: 1.05rem 1.4rem;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: var(--deck-metric-bg);
+  border: 1px solid var(--deck-metric-border);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -263,7 +279,7 @@
   font-size: clamp(2.1rem, 3.6vw, 2.75rem);
   font-weight: 600;
   line-height: 1;
-  color: #ffffff;
+  color: var(--deck-metric-value);
 }
 
 .spotlight-metric-label {
@@ -271,7 +287,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--deck-metric-label);
 }
 
 .deliverables-heading {
@@ -304,7 +320,7 @@
 .theater-summary-box {
   padding: 1.4rem;
   border-radius: var(--radius-md);
-  background: rgba(248, 245, 238, 0.12);
+  background: var(--deck-summary-bg);
   border: 1px solid color-mix(in srgb, var(--deck-hero-ink) 18%, transparent);
   display: flex;
   flex-direction: column;

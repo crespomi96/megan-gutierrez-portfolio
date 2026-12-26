@@ -32,3 +32,5 @@ Before asking the user to generate new keys/tokens or running commands that can 
    - `portfolio-ops` must consistently check `origin/main`, open PRs (`gh pr list`), and recent GitHub Actions runs (`gh run list`) and surface any failing CI, deploy, or Dependabot issues immediately.
 6. **Copy & Style Baseline**:
    - Avoid em-dashes in UI copy, route titles, metadata, and user-facing messages; use commas, periods, or colons instead.
+7. **Local Sandbox Hygiene (npm & Coreutils First)**:
+   - Standard development, build, test, and verification sessions should stick to `npm`/`npx`, `node`, `git`, and local Linux coreutils. Avoid `curl` and `wget` in routine workflows; `portfolio-ops` monitors sandbox hygiene and flags unnecessary outbound network commands.
