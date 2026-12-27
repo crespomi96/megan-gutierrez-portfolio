@@ -5,63 +5,84 @@
       <span class="brand-name">{{ profile.name }}</span>
     </a>
 
-    <div class="header-right">
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a
-          class="nav-link"
-          routerLink="/"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-        >
-          Home
-        </a>
-        <a class="nav-link" routerLink="/about" routerLinkActive="is-active">About</a>
-        <a class="nav-link" routerLink="/work/prima-cafe" routerLinkActive="is-active">Work</a>
-        <a class="nav-link" routerLink="/skills" routerLinkActive="is-active">Skills</a>
-        <a class="btn btn-primary nav-cta" routerLink="/contact" routerLinkActive="is-cta-active">
-          Work With Me
-        </a>
-      </nav>
-
-      <button
-        type="button"
-        class="theme-toggle"
-        [attr.aria-pressed]="themeService.isDark()"
-        [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
-        [attr.title]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
-        (click)="themeService.toggle()"
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a
+        class="nav-link"
+        routerLink="/"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
       >
-        @if (themeService.isDark()) {
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.9"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path
-              d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"
-            />
-          </svg>
-        } @else {
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.9"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20.2 14.3A8.5 8.5 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z" />
-          </svg>
-        }
-      </button>
+        Home
+      </a>
+      <a
+        class="nav-link"
+        routerLink="/about"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        >About</a
+      >
+      <a
+        class="nav-link"
+        routerLink="/work"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        >Work</a
+      >
+      <a
+        class="nav-link"
+        routerLink="/skills"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        >Skills</a
+      >
+      <a
+        class="btn btn-primary nav-cta"
+        routerLink="/contact"
+        routerLinkActive="is-cta-active"
+        ariaCurrentWhenActive="page"
+      >
+        <span class="desktop-label">Work With Me</span>
+        <span class="mobile-label">Contact</span>
+      </a>
+    </nav>
 
-      <a class="mobile-about-link" routerLink="/about" routerLinkActive="is-active">About</a>
-    </div>
+    <button
+      type="button"
+      class="theme-toggle"
+      [attr.aria-pressed]="themeService.isDark()"
+      [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+      [attr.title]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+      (click)="themeService.toggle()"
+    >
+      @if (themeService.isDark()) {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"
+          />
+        </svg>
+      } @else {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.2 14.3A8.5 8.5 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z" />
+        </svg>
+      }
+    </button>
   </div>
 </header>

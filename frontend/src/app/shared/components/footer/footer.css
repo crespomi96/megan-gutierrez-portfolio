@@ -101,7 +101,7 @@
 @media (max-width: 767px) {
   .site-footer {
     overflow-x: clip;
-    padding-bottom: var(--mobile-dock-clearance, calc(6rem + env(safe-area-inset-bottom, 0px)));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
 
   .footer-grid {

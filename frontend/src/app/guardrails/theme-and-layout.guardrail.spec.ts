@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { App } from '../app';
 import { ThemeService } from '../core/services/theme.service';
 import { HomePage } from '../features/home/home-page';
 import { Footer } from '../shared/components/footer/footer';
@@ -49,6 +50,20 @@ describe('Theme and layout guardrails', () => {
     theme.setTheme('light');
     TestBed.flushEffects();
     expect(document.documentElement.dataset['theme']).toBe('light');
+  });
+
+  it('renders one primary header nav and no legacy mobile controls', async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter([])],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const shell = fixture.nativeElement as HTMLElement;
+
+    expect(shell.querySelectorAll('header nav')).toHaveLength(1);
+    expect(shell.querySelector('app-mobile-dock, .mobile-about-link')).toBeNull();
+    expect(shell.querySelectorAll('header nav a')).toHaveLength(5);
   });
 
   it('renders 5 footer navigation items and the public inquiry email', async () => {

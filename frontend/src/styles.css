@@ -2,24 +2,31 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  /* Core Palette: Canva-Faithful Popping Light Mode */
-  --color-cream: #f8f5ee;
-  --color-surface: #ffffff;
-  --color-cream-elevated: #ffffff;
-  --color-burgundy: #641f32;
-  --color-burgundy-deep: #581f2d;
-  --color-maroon-deep: #581f2d;
-  --color-burgundy-soft: rgba(100, 31, 50, 0.09);
+  /* Core Palette: Sage and Soft Blush */
+  --color-cream: #faf9f6;
+  --color-surface: #fff;
+  --color-cream-elevated: #f2f1ec;
+  --color-primary: #2d4f40;
+  --color-primary-soft: #ebf2ee;
+  --color-primary-border: #c8dacf;
+  --color-blush: #d896a7;
+  --color-blush-soft: #f9eef1;
+  --color-blush-ink: #7e3c50;
+  --color-warm-bottom: #efeae3;
+  --color-burgundy: var(--color-primary);
+  --color-burgundy-deep: var(--color-ink);
+  --color-maroon-deep: var(--color-primary);
+  --color-burgundy-soft: var(--color-primary-soft);
 
-  /* Powder Blue & Warm Gold (Canva Skills & Dividers) */
-  --color-powder-blue: #b8ccd9;
-  --color-dusty-blue: #b8ccd9;
-  --color-powder-blue-border: #9bb4c5;
-  --color-dusty-blue-border: #9bb4c5;
-  --color-olive-ink: #4a5240;
-  --color-warm-gold: #c4ac86;
-  --color-warm-tan: #c4ac86;
-  --color-warm-tan-soft: rgba(196, 172, 134, 0.28);
+  /* Existing palette aliases */
+  --color-powder-blue: var(--color-primary-soft);
+  --color-dusty-blue: var(--color-primary-soft);
+  --color-powder-blue-border: var(--color-primary-border);
+  --color-dusty-blue-border: var(--color-primary-border);
+  --color-olive-ink: var(--color-ink);
+  --color-warm-gold: var(--color-blush);
+  --color-warm-tan: var(--color-warm-bottom);
+  --color-warm-tan-soft: var(--color-warm-bottom);
 
   /* Dark Reels & Preview Surfaces */
   --color-theater-bg: #141218;
@@ -30,21 +37,19 @@
   --color-theater-muted: rgba(248, 245, 238, 0.78);
 
   /* Semantic UI Chrome */
-  --header-bg: rgba(248, 245, 238, 0.94);
-  --dock-bg: rgba(255, 255, 255, 0.94);
-  --dock-border: rgba(100, 31, 50, 0.2);
+  --header-bg: var(--color-cream);
   --toast-bg: #1e1b24;
   --toast-ink: #f8f5ee;
   --toast-border: rgba(248, 245, 238, 0.16);
-  --cta-strip-bg: rgba(196, 172, 134, 0.24);
-  --btn-primary-bg: #641f32;
-  --btn-primary-hover: #581f2d;
-  --btn-primary-ink: #f8f5ee;
+  --cta-strip-bg: var(--color-warm-bottom);
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-hover: color-mix(in srgb, var(--color-primary) 88%, var(--color-ink));
+  --btn-primary-ink: var(--color-cream);
 
   /* Ink & Borders */
-  --color-ink: #23181c;
-  --color-muted: #5b494f;
-  --color-border: rgba(35, 24, 28, 0.13);
+  --color-ink: #1e2421;
+  --color-muted: #55605a;
+  --color-border: #e3e1da;
 
   /* Popping Client Accents */
   --accent-prima: #f70d8a;
@@ -59,7 +64,7 @@
   --skill-pill-border: rgba(74, 82, 64, 0.22);
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: 'Bricolage Grotesque', var(--font-body);
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Layout & Spacing (fluid across 320px to 1920px+) */
@@ -84,37 +89,42 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --color-cream: #141218;
-  --color-surface: #1e1b24;
-  --color-cream-elevated: #26222e;
-  --color-burgundy: #f0d7dc;
-  --color-burgundy-deep: #f8f5ee;
-  --color-maroon-deep: #641f32;
-  --color-burgundy-soft: rgba(240, 215, 220, 0.12);
+  --color-cream: #141716;
+  --color-surface: #1d2220;
+  --color-cream-elevated: #252b28;
+  --color-primary: #9fc5b2;
+  --color-primary-soft: #213029;
+  --color-primary-border: #354e42;
+  --color-blush: #e3a7b7;
+  --color-blush-soft: #36272d;
+  --color-blush-ink: #f3c6d1;
+  --color-warm-bottom: #262320;
+  --color-burgundy: var(--color-primary);
+  --color-burgundy-deep: var(--color-ink);
+  --color-maroon-deep: var(--color-primary);
+  --color-burgundy-soft: var(--color-primary-soft);
 
-  --color-powder-blue: #253647;
-  --color-dusty-blue: #253647;
-  --color-powder-blue-border: #3a5168;
-  --color-dusty-blue-border: #3a5168;
-  --color-olive-ink: #f8f5ee;
-  --color-warm-gold: #d8bf98;
-  --color-warm-tan: #d8bf98;
-  --color-warm-tan-soft: rgba(216, 191, 152, 0.18);
+  --color-powder-blue: var(--color-primary-soft);
+  --color-dusty-blue: var(--color-primary-soft);
+  --color-powder-blue-border: var(--color-primary-border);
+  --color-dusty-blue-border: var(--color-primary-border);
+  --color-olive-ink: var(--color-ink);
+  --color-warm-gold: var(--color-blush);
+  --color-warm-tan: var(--color-warm-bottom);
+  --color-warm-tan-soft: var(--color-warm-bottom);
 
-  --header-bg: rgba(20, 18, 24, 0.92);
-  --dock-bg: rgba(30, 27, 36, 0.94);
-  --dock-border: rgba(248, 245, 238, 0.16);
+  --header-bg: var(--color-cream);
   --toast-bg: #26222e;
   --toast-ink: #f8f5ee;
   --toast-border: rgba(216, 191, 152, 0.36);
-  --cta-strip-bg: rgba(216, 191, 152, 0.1);
-  --btn-primary-bg: #8a2c46;
-  --btn-primary-hover: #a13452;
-  --btn-primary-ink: #f8f5ee;
+  --cta-strip-bg: var(--color-warm-bottom);
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-hover: color-mix(in srgb, var(--color-primary) 88%, var(--color-ink));
+  --btn-primary-ink: var(--color-cream);
 
-  --color-ink: #f8f5ee;
-  --color-muted: #c7bdc4;
-  --color-border: #383242;
+  --color-ink: #f4f3ee;
+  --color-muted: #b5c0ba;
+  --color-border: #303834;
 
   --accent-prima: #ff4dae;
   --accent-prima-soft: rgba(255, 77, 174, 0.16);

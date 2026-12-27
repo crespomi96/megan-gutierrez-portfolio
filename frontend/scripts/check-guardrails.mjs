@@ -122,6 +122,19 @@ for (const filePath of cssFiles) {
   }
 }
 
+const dockPath = join(srcRoot, 'app', 'shared', 'components', 'mobile-dock');
+if (existsSync(dockPath)) {
+  failures.push('[NAV] Remove the mobile dock component directory.');
+}
+
+for (const filePath of walkFiles(srcRoot, {
+  filter: (path) => /\.(html|css|ts)$/.test(path) && !path.endsWith('.spec.ts'),
+})) {
+  if (/mobile-dock|mobile-about-link/.test(readFileSync(filePath, 'utf8'))) {
+    failures.push(`[NAV] Use only the shared top primary nav in ${rel(filePath)}`);
+  }
+}
+
 const globalStylesPath = join(srcRoot, 'styles.css');
 if (existsSync(globalStylesPath)) {
   const globalStyles = readFileSync(globalStylesPath, 'utf8');
@@ -129,6 +142,11 @@ if (existsSync(globalStylesPath)) {
     failures.push(
       '[CSS] frontend/src/styles.css must set "font-variant-ligatures: none" to prevent odd fi/fl ligature rendering',
     );
+  }
+  if (
+    !/font-feature-settings\s*:\s*['"]liga['"]\s+0\s*,\s*['"]clig['"]\s+0\s*;/i.test(globalStyles)
+  ) {
+    failures.push('[CSS] Global font-feature-settings must disable liga and clig.');
   }
 }
 

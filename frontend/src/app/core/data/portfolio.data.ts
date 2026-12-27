@@ -16,7 +16,7 @@ import {
 export const PROFILE: PortfolioProfile = {
   name: 'Megan Gutierrez',
   role: 'Creative Marketing & Social Media Specialist',
-  tagline: 'Storytelling that helps brands connect with their communities.',
+  tagline: 'Creative social media and content that help brands grow and connect.',
   location: 'Raleigh-Durham Triangle, NC',
   school: 'B.S. in Exercise & Sport Science (in progress)',
   graduationNote: "Completing bachelor's degree in Exercise and Sport Science",
@@ -41,14 +41,14 @@ export const PROFILE: PortfolioProfile = {
 
 export const HERO_CONTENT: HeroContent = {
   eyebrow: 'Creative Marketing & Social Media',
-  headline: 'Story-driven social media for brands that value community.',
+  headline: 'Creative social media that helps brands grow and connect.',
   subheadline:
-    'Helping hospitality, education, and pet care brands grow through engaging short-form reels, intentional visuals, and authentic local connection.',
+    'I create short-form reels and visuals for brands of all kinds, drawing on my work in fitness, hospitality, education, and pet care.',
   primaryCtaLabel: 'Work With Me',
   primaryCtaRoute: '/contact',
   secondaryCtaLabel: 'Explore Client Work',
   secondaryCtaRoute: '/work/prima-cafe',
-  targetIndustries: ['Hospitality', 'Education', 'Pet Care'],
+  targetIndustries: ['All Industries Welcome', 'Fitness', 'Hospitality', 'Education', 'Pet Care'],
   proofHighlights: [
     {
       value: '1.3 Million',
@@ -75,7 +75,7 @@ export const ABOUT_CONTENT: AboutContent = {
   paragraphs: [
     "I'm a creative marketing professional with experience in social media management, content creation, and community engagement. My journey started in the fitness industry and has since grown to include hospitality, education, and pet care.",
     "Based in the Raleigh-Durham Triangle area, I'm completing my bachelor's degree in Exercise and Sport Science with one semester left until graduation. I've also recently started my own freelance business, where I'm excited to continue growing, collaborating with new brands, and bringing creative ideas to life.",
-    "What I love most about this work is the storytelling behind it, whether that's capturing events, highlighting businesses, or creating engaging content that helps brands connect with their communities.",
+    "What I love most about this work is finding the moments worth sharing, whether that's capturing events, highlighting businesses, or creating engaging content that helps brands connect with their communities.",
   ],
   industries: ['Fitness', 'Hospitality', 'Education', 'Pet Care'],
   ctaLabel: 'Work With Me',
@@ -168,7 +168,7 @@ export const CLIENT_SPOTLIGHTS: ClientSpotlight[] = [
     accentColor: '#0D0073',
     role: 'Social Media Marketing & Community Engagement',
     summary:
-      'High-reach reels and school storytelling that earned 1.3 Million views and 210.6K likes while connecting local families.',
+      'High-reach reels and school content that earned 1.3 Million views and 210.6K likes while connecting local families.',
     narrative:
       'At The Goddard School, I managed social media marketing, content creation, and community engagement to strengthen brand awareness and connect with local families. I developed promotional campaigns, created engaging social media content, coordinated school events, and built partnerships with local businesses to increase visibility, encourage enrollment, and strengthen community relationships.',
     metrics: [
@@ -392,13 +392,11 @@ export const CONTACT_CONTENT: ContactContent = {
   eyebrow: 'MEGAN GUTIERREZ',
   heading: "LET'S CONNECT",
   subheading:
-    'Open to freelance collaborations with hospitality, education, pet care, and lifestyle brands ready to grow through authentic social media storytelling.',
+    'Open to freelance collaborations with brands in any industry looking to grow and connect through social media.',
   email: 'hellomeganvannessa@gmail.com',
   mailtoHref: 'mailto:hellomeganvannessa@gmail.com?subject=Portfolio%20Inquiry',
   availabilityNote:
     'Currently accepting select freelance social media management and content creation projects.',
-  responseNote:
-    'Send a note with your brand, timeline, and goals. Replies typically arrive within two business days.',
   collaborationHeading: 'How We Can Work Together',
   collaborationIntro:
     'Reach out by email for monthly social retainers, seasonal campaigns, or local event coverage.',

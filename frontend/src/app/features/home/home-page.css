@@ -170,7 +170,7 @@
   --preview-accent: var(--active-accent);
   --preview-bar-bg: rgba(35, 24, 28, 0.14);
   --preview-bar-past: var(--color-warm-gold);
-  --preview-pill-bg: var(--color-burgundy-soft);
+  --preview-pill-bg: var(--color-cream-elevated);
   --preview-pill-border: color-mix(in srgb, var(--preview-accent) 28%, transparent);
   --preview-shadow: 8px 8px 0 var(--preview-accent);
   container-type: inline-size;
@@ -190,34 +190,24 @@
 
 .theater-preview[data-client='prima-cafe'] {
   --preview-accent: var(--accent-prima);
-  --preview-pill-bg: var(--accent-prima-soft);
 }
 
 .theater-preview[data-client='goddard-school'] {
   --preview-accent: var(--accent-goddard);
-  --preview-pill-bg: #eef1fb;
 }
 
 .theater-preview[data-client='all-breed-care'] {
   --preview-accent: var(--accent-allbreed);
-  --preview-pill-bg: var(--accent-allbreed-soft);
 }
 
 :host-context([data-theme='dark']) .theater-preview {
   --preview-bar-bg: rgba(248, 245, 238, 0.2);
   --preview-bar-past: rgba(248, 245, 238, 0.56);
-  --preview-pill-bg: color-mix(in srgb, var(--preview-accent) 18%, var(--color-cream-elevated));
   --preview-pill-border: color-mix(in srgb, var(--preview-accent) 44%, var(--color-border));
   --preview-shadow: 0 20px 48px color-mix(in srgb, var(--preview-accent) 20%, rgba(0, 0, 0, 0.55));
-  background:
-    radial-gradient(
-      circle at 86% 18%,
-      color-mix(in srgb, var(--preview-accent) 22%, transparent),
-      transparent 48%
-    ),
-    var(--color-surface);
+  background: var(--color-surface);
   color: var(--color-ink);
-  border-color: var(--preview-accent);
+  border-color: var(--color-ink);
   box-shadow: var(--preview-shadow);
 }
 
@@ -331,7 +321,7 @@
 .preview-metric-pill strong {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  color: var(--preview-accent);
+  color: var(--color-ink);
 }
 
 :host-context([data-theme='dark']) .preview-metric-pill strong {
@@ -473,7 +463,7 @@
 .explore-card.is-accent .eyebrow,
 .explore-card.is-accent p,
 .explore-card.is-accent .explore-cta {
-  color: rgba(248, 245, 238, 0.92);
+  color: var(--btn-primary-ink);
 }
 
 .explore-card h3 {
@@ -486,7 +476,7 @@
 }
 
 .explore-card.is-accent h3 {
-  color: #f8f5ee;
+  color: var(--btn-primary-ink);
 }
 
 .explore-card p {
@@ -633,4 +623,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
+}
+
+.hero-copy > .eyebrow {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
 }

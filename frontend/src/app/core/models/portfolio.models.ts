@@ -144,7 +144,6 @@ export interface ContactContent {
   email: string;
   mailtoHref: string;
   availabilityNote: string;
-  responseNote: string;
   collaborationHeading: string;
   collaborationIntro: string;
   collaborationAreas: CollaborationArea[];

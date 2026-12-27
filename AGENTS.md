@@ -48,3 +48,10 @@ Before asking the user to generate new keys/tokens or running commands that can 
    - Before opening a PR, verify BOTH Light Mode and Dark Mode in the browser at Desktop (`1280px`) and Mobile (`390px`) including horizontal footer navigation, video playback, and logo visibility.
 5. **Persistent Bug & Backlog Recall**:
    - Read `docs/backlog-and-bugs.md` at the start of every session and proactively resurface any open bug even if the user pivots to another topic.
+
+## Portfolio design and mobile navigation
+
+- At widths up to 767px render one sticky horizontal top primary nav with Home, About, Work, Skills, and Contact. Every target is at least 44px wide and tall. Verify zero overflow at 375px and 390px. Never restore the mobile-dock or a duplicate header menu.
+- Use Bricolage Grotesque for display and Plus Jakarta Sans for body. Set `font-variant-ligatures: none` and `font-feature-settings: 'liga' 0, 'clig' 0`. Never enable `text-rendering: optimizeLegibility`.
+- Use the Sage and Soft Blush theme tokens for general chrome and neutral panels for Client Spotlights and client detail pages. Preserve each client’s sampled accent and keep the home eyebrow unboxed.
+- Use the approved creator voice and welcome all industries while naming Megan’s actual experience. Keep mailto and Copy Email until a form is connected. Publish only verified credentials via `CertificationsDataService`.
