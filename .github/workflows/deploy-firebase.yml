@@ -1,6 +1,13 @@
 name: Deploy to Firebase Hosting
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - "firebase.json"
+      - ".github/workflows/deploy-firebase.yml"
   push:
     branches:
       - main
@@ -14,8 +21,86 @@ permissions:
   contents: read
 
 jobs:
+  deploy-preview:
+    name: Build & Deploy PR Preview
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+
+    steps:
+      - name: Check Firebase deploy configuration
+        id: config
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.AUTODEPLOY }}
+          FIREBASE_PID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          if [ -n "$FIREBASE_SA" ] && [ -n "$FIREBASE_PID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          elif [ "${GITHUB_REPOSITORY}" = "crespomi96/megan-gutierrez-portfolio" ]; then
+            echo "::error::Missing FIREBASE_SERVICE_ACCOUNT (or AUTODEPLOY) secret or FIREBASE_PROJECT_ID variable."
+            exit 1
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Firebase Hosting preview skipped on fork repository."
+          fi
+
+      - name: Checkout repository
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        if: steps.config.outputs.configured == 'true'
+        working-directory: frontend
+        run: npm ci
+
+      - name: Sync media manifest
+        if: steps.config.outputs.configured == 'true'
+        working-directory: frontend
+        run: npm run sync-media
+
+      - name: Run design, copy, and PII guardrails
+        if: steps.config.outputs.configured == 'true'
+        working-directory: frontend
+        run: npm run check:guardrails
+
+      - name: Check formatting with Prettier
+        if: steps.config.outputs.configured == 'true'
+        working-directory: frontend
+        run: npx prettier --check .
+
+      - name: Build Angular production bundle
+        if: steps.config.outputs.configured == 'true'
+        working-directory: frontend
+        run: npm run build
+
+      - name: Run unit tests
+        if: steps.config.outputs.configured == 'true'
+        working-directory: frontend
+        run: npm test -- --watch=false
+
+      - name: Deploy to Firebase Hosting (PR preview channel)
+        if: steps.config.outputs.configured == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.AUTODEPLOY }}
+          expires: 7d
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+
   deploy:
     name: Build & Deploy Static Site
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
@@ -27,9 +112,12 @@ jobs:
         run: |
           if [ -n "$FIREBASE_SA" ] && [ -n "$FIREBASE_PID" ]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
+          elif [ "${GITHUB_REPOSITORY}" = "crespomi96/megan-gutierrez-portfolio" ]; then
+            echo "::error::Missing FIREBASE_SERVICE_ACCOUNT (or AUTODEPLOY) secret or FIREBASE_PROJECT_ID variable."
+            exit 1
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Firebase Hosting deploy skipped: configure FIREBASE_SERVICE_ACCOUNT (or AUTODEPLOY) secret and FIREBASE_PROJECT_ID repository variable."
+            echo "::notice::Firebase Hosting deploy skipped on fork repository."
           fi
 
       - name: Checkout repository
@@ -82,3 +170,69 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.AUTODEPLOY }}
           channelId: live
           projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+
+      - name: Verify live production deployment
+        if: steps.config.outputs.configured == 'true'
+        run: |
+          node - <<'NODE'
+            const fs = require('node:fs');
+            const localHtml = fs.readFileSync('frontend/dist/frontend/browser/index.html', 'utf8');
+            const expectedBundles = (localHtml.match(/main-[A-Za-z0-9_-]+\.js/g) || []).sort();
+            if (expectedBundles.length === 0) {
+              console.error('Could not determine expected main-*.js bundle hash from dist index.html.');
+              process.exit(1);
+            }
+            const base = 'https://mvannessag.web.app';
+            const routes = ['/', '/work/all-breed-care', '/work/goddard-school', '/contact'];
+            const requiredHeaders = [
+              ['x-content-type-options', 'nosniff'],
+              ['x-frame-options', 'DENY'],
+              ['referrer-policy', 'strict-origin-when-cross-origin'],
+              ['permissions-policy', 'camera=(), microphone=(), geolocation=()'],
+              ['cross-origin-opener-policy', 'same-origin-allow-popups']
+            ];
+            const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+            (async () => {
+              let bundleLive = false;
+              for (let attempt = 1; attempt <= 6; attempt++) {
+                const res = await fetch(base + '/', {
+                  headers: { 'Cache-Control': 'no-cache' }
+                });
+                const html = await res.text();
+                const liveBundles = (html.match(/main-[A-Za-z0-9_-]+\.js/g) || []).sort();
+                console.log(`Attempt ${attempt}/6: HTTP ${res.status}, live=${liveBundles.join(',')} expected=${expectedBundles.join(',')}`);
+                if (res.status === 200 && JSON.stringify(liveBundles) === JSON.stringify(expectedBundles)) {
+                  bundleLive = true;
+                  break;
+                }
+                if (attempt < 6) await sleep(5000);
+              }
+              if (!bundleLive) {
+                console.error('Live site did not serve the expected build hash after 6 attempts.');
+                process.exit(1);
+              }
+              let ok = true;
+              for (const route of routes) {
+                const res = await fetch(base + route, { headers: { 'Cache-Control': 'no-cache' } });
+                console.log(`${route} -> HTTP ${res.status}`);
+                if (res.status !== 200) ok = false;
+                for (const [k, v] of requiredHeaders) {
+                  const got = res.headers.get(k);
+                  if (got !== v) {
+                    console.error(`  HEADER MISMATCH ${k}: got=${got} expected=${v}`);
+                    ok = false;
+                  }
+                }
+              }
+              const mp4Res = await fetch(base + '/media/all-breed-care/reel-dog-walking-promo.mp4', {
+                headers: { Range: 'bytes=0-1023' }
+              });
+              const ct = mp4Res.headers.get('content-type') || '';
+              console.log(`MP4 range check -> HTTP ${mp4Res.status} content-type=${ct}`);
+              if (mp4Res.status !== 206 || !ct.includes('video/mp4')) ok = false;
+              process.exit(ok ? 0 : 1);
+            })().catch((err) => {
+              console.error('Live verification failed:', err);
+              process.exit(1);
+            });
+          NODE
