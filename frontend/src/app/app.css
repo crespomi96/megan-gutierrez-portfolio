@@ -4,7 +4,6 @@
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: clip;
-  --mobile-dock-clearance: calc(6rem + env(safe-area-inset-bottom, 0px));
 }
 
 main {
@@ -12,10 +11,4 @@ main {
   min-width: 0;
   overflow-x: clip;
   outline: none;
-}
-
-@media (max-width: 767px) {
-  :host {
-    scroll-padding-bottom: var(--mobile-dock-clearance);
-  }
 }

@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { App } from '../app';
 import { ThemeService } from '../core/services/theme.service';
 import { HomePage } from '../features/home/home-page';
 import { Footer } from '../shared/components/footer/footer';
@@ -49,6 +51,31 @@ describe('Theme and layout guardrails', () => {
     theme.setTheme('light');
     TestBed.flushEffects();
     expect(document.documentElement.dataset['theme']).toBe('light');
+  });
+
+  it('renders one primary navigation with all five destinations and no mobile dock', async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    const primaryNav = element.querySelectorAll('header nav');
+    expect(primaryNav).toHaveLength(1);
+    expect(primaryNav[0].getAttribute('aria-label')).toBe('Primary navigation');
+    expect(
+      [...primaryNav[0].querySelectorAll('a')].map((link) => link.getAttribute('href')),
+    ).toEqual(['/', '/about', '/work', '/skills', '/contact']);
+    expect(element.querySelector('app-mobile-dock, .mobile-dock, .mobile-about-link')).toBeNull();
+  });
+
+  it('disables common ligatures in the global typography', () => {
+    const styles = readFileSync('src/styles.css', 'utf8');
+    expect(styles).toMatch(/font-variant-ligatures\s*:\s*none;/);
+    expect(styles).toMatch(/font-feature-settings\s*:\s*'liga'\s+0\s*,\s*'clig'\s+0;/);
+    expect(styles).not.toMatch(/text-rendering\s*:\s*optimizeLegibility/i);
   });
 
   it('renders 5 footer navigation items and the public inquiry email', async () => {

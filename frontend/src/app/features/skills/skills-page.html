@@ -4,7 +4,7 @@
       <p class="eyebrow">Capabilities &amp; Tools</p>
       <h1 class="display-heading skills-title">Skills</h1>
       <p class="skills-subtitle">
-        A blend of creative storytelling, short-form production, platform strategy, and organized
+        A blend of content creation, short-form production, platform strategy, and organized
         campaign execution.
       </p>
     </div>
@@ -31,6 +31,22 @@
           <li class="strength-pill">{{ strength }}</li>
         }
       </ul>
+    </section>
+
+    <section class="certifications" aria-labelledby="certifications-heading">
+      <h2 class="section-heading" id="certifications-heading">Certifications</h2>
+      @if (certifications().length) {
+        <ul>
+          @for (certification of certifications(); track certification.id) {
+            <li>
+              <strong>{{ certification.name }}</strong>
+              <span>{{ certification.issuer }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p>No certifications listed yet.</p>
+      }
     </section>
 
     <div class="skills-footer-cta">

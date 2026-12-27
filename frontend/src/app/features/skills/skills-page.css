@@ -32,8 +32,8 @@
   container-name: skill-card;
   padding: var(--space-card);
   border-radius: var(--radius-lg);
-  background: var(--color-dusty-blue);
-  border: 1px solid var(--color-dusty-blue-border);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -47,7 +47,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-burgundy);
+  color: var(--color-primary);
 }
 
 .skill-list {
@@ -77,8 +77,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    var(--color-warm-gold) 10%,
-    var(--color-warm-gold) 90%,
+    var(--color-primary-border) 10%,
+    var(--color-primary-border) 90%,
     transparent
   );
 }
@@ -87,7 +87,7 @@
   padding: clamp(1.75rem, 3.5vw, 2.4rem);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  border: 1px solid var(--color-warm-gold);
+  border: 1px solid var(--color-primary-border);
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -102,7 +102,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-burgundy);
+  color: var(--color-primary);
 }
 
 .strengths-list {
@@ -126,6 +126,33 @@
   user-select: none;
 }
 
+.certifications {
+  margin-top: var(--space-section-tight);
+}
+
+.certifications p,
+.certifications span {
+  color: var(--color-muted);
+}
+
+.certifications ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.certifications li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
 .skills-footer-cta {
   margin-top: 2.5rem;
   display: flex;
@@ -135,7 +162,7 @@
   gap: 1rem;
   padding: 1.35rem 1.65rem;
   border-radius: var(--radius-md);
-  background: var(--cta-strip-bg);
+  background: var(--color-warm-surface);
 }
 
 .skills-footer-cta p {

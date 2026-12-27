@@ -115,6 +115,14 @@ for (const filePath of cssFiles) {
   if (/(?<![-\w])color\s*:\s*var\(\s*--color-cream\s*\)/i.test(content)) {
     failures.push(`[CSS] Forbidden "color: var(--color-cream)" in ${rel(filePath)}`);
   }
+  if (
+    [...content.matchAll(/font-variant-ligatures\s*:\s*([^;{}]+)/gi)].some(
+      ([, value]) => !/^(none|inherit)$/i.test(value.trim()),
+    ) ||
+    /font-feature-settings\s*:[^;{}]*['"](?:liga|clig)['"]\s+(?:on|[1-9]\d*)/i.test(content)
+  ) {
+    failures.push(`[CSS] Ligatures must stay disabled in ${rel(filePath)}`);
+  }
   if (/text-rendering\s*:\s*optimizeLegibility/i.test(content)) {
     failures.push(
       `[CSS] Forbidden "text-rendering: optimizeLegibility" (forces fi/fl ligatures) in ${rel(filePath)}`,
@@ -122,9 +130,24 @@ for (const filePath of cssFiles) {
   }
 }
 
+const sourceFiles = walkFiles(srcRoot, {
+  filter: (fullPath) => /\.(css|html|ts)$/.test(fullPath) && !fullPath.endsWith('.spec.ts'),
+});
+for (const filePath of sourceFiles) {
+  const content = readFileSync(filePath, 'utf8');
+  if (/mobile-dock|mobile-about-link/i.test(rel(filePath) + '\n' + content)) {
+    failures.push(`[NAV] Use the single top navigation in ${rel(filePath)}`);
+  }
+}
+
 const globalStylesPath = join(srcRoot, 'styles.css');
 if (existsSync(globalStylesPath)) {
   const globalStyles = readFileSync(globalStylesPath, 'utf8');
+  if (
+    !/font-feature-settings\s*:\s*['"]liga['"]\s+0\s*,\s*['"]clig['"]\s+0\s*;/i.test(globalStyles)
+  ) {
+    failures.push('[CSS] Global typography must disable both liga and clig font features');
+  }
   if (!/font-variant-ligatures\s*:\s*none\b/i.test(globalStyles)) {
     failures.push(
       '[CSS] frontend/src/styles.css must set "font-variant-ligatures: none" to prevent odd fi/fl ligature rendering',
