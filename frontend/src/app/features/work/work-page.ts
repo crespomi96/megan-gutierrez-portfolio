@@ -1,7 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { hasMediaAsset } from '../../core/data/media-manifest.generated';
 import { CLIENT_SPOTLIGHTS } from '../../core/data/portfolio.data';
+import { ReelPlaybackService } from '../../core/services/reel-playback.service';
+import { sanitizeHref } from '../../core/utils/safe-url';
 import { MediaFrame } from '../../shared/components/media-frame/media-frame';
 import { ReelCard } from '../../shared/components/reel-card/reel-card';
 
@@ -17,6 +20,7 @@ import { ReelCard } from '../../shared/components/reel-card/reel-card';
 export class WorkPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly playback = inject(ReelPlaybackService);
 
   protected readonly clients = CLIENT_SPOTLIGHTS;
   protected readonly activeIndex = signal(0);
@@ -24,6 +28,13 @@ export class WorkPage {
   protected readonly activeClient = computed(
     () => this.clients[this.activeIndex()] ?? this.clients[0],
   );
+  protected readonly safeWebsiteUrl = computed(() =>
+    sanitizeHref(this.activeClient().websiteUrl ?? ''),
+  );
+  protected readonly hasClientLogo = computed(() => {
+    const logoPath = this.activeClient().logoPath;
+    return Boolean(logoPath && hasMediaAsset(logoPath));
+  });
   protected readonly prevClient = computed(() => {
     const count = this.clients.length;
     return this.clients[(this.activeIndex() - 1 + count) % count];
@@ -37,6 +48,7 @@ export class WorkPage {
     this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       const slug = params.get('slug');
       const index = this.clients.findIndex((client) => client.slug === slug);
+      this.playback.stopAll();
       if (index >= 0) {
         this.activeIndex.set(index);
       } else {
@@ -50,6 +62,7 @@ export class WorkPage {
     if (!target) {
       return;
     }
+    this.playback.stopAll();
     this.activeIndex.set(index);
     void this.router.navigate(['/work', target.slug]);
   }

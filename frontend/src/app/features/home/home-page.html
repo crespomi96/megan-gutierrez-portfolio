@@ -53,14 +53,14 @@
     <div class="deck-header">
       <div>
         <p class="eyebrow">Selected Client Work</p>
-        <h2 id="deck-heading" class="section-heading">Interactive Story Deck</h2>
+        <h2 id="deck-heading" class="section-heading">Client Spotlights</h2>
       </div>
-      <a class="deck-all-link" routerLink="/work/prima-cafe">Enter Full Reel Theater</a>
+      <a class="deck-all-link" routerLink="/work/prima-cafe">View All Work</a>
     </div>
 
     <div
       class="theater-preview"
-      data-surface="theater"
+      [attr.data-client]="activeClient().slug"
       [style.--active-accent]="activeClient().accentColor"
     >
       <div class="preview-segments" role="tablist" aria-label="Client spotlights">
@@ -89,11 +89,7 @@
       >
         <div class="preview-info">
           <span class="preview-category">
-            <span
-              class="client-accent-dot"
-              [style.background]="activeClient().accentColor"
-              aria-hidden="true"
-            ></span>
+            <span class="client-accent-dot" aria-hidden="true"></span>
             {{ activeClient().category }}
           </span>
 
@@ -112,13 +108,13 @@
           }
 
           <div class="preview-actions">
-            <a class="btn btn-theater" [routerLink]="['/work', activeClient().slug]">
-              Open Full Case Study
+            <a class="btn btn-primary" [routerLink]="['/work', activeClient().slug]">
+              View Spotlight
             </a>
             <div class="preview-nav-btns">
               <button
                 type="button"
-                class="btn btn-theater-ghost icon-nav-btn"
+                class="btn btn-secondary icon-nav-btn"
                 (click)="showPrev()"
                 aria-label="Previous client spotlight"
               >
@@ -126,7 +122,7 @@
               </button>
               <button
                 type="button"
-                class="btn btn-theater-ghost icon-nav-btn"
+                class="btn btn-secondary icon-nav-btn"
                 (click)="showNext()"
                 aria-label="Next client spotlight"
               >
@@ -137,16 +133,23 @@
         </div>
 
         <div class="preview-stats-card">
-          <p class="preview-card-kicker">Inside this case study</p>
+          <p class="preview-card-kicker">Campaign Highlights</p>
           <div class="preview-counts">
             <div>
               <span class="count-num">{{ activeClient().reels.length }}</span>
-              <span class="count-label">Vertical Reels</span>
+              <span class="count-label">Reels</span>
             </div>
-            <div>
-              <span class="count-num">{{ activeClient().graphics.length }}</span>
-              <span class="count-label">Feed Graphics</span>
-            </div>
+            @if (activeClient().graphics.length > 0) {
+              <div>
+                <span class="count-num">{{ activeClient().graphics.length }}</span>
+                <span class="count-label">Social Graphics</span>
+              </div>
+            } @else {
+              <div>
+                <span class="count-num">{{ activeClient().deliverables.length }}</span>
+                <span class="count-label">Focus Areas</span>
+              </div>
+            }
           </div>
           <ul class="preview-deliverables">
             @for (item of activeClient().deliverables.slice(0, 4); track $index) {
@@ -164,21 +167,21 @@
     <p class="explore-swipe-hint" aria-hidden="true">Swipe to explore &rarr;</p>
     <div class="explore-grid">
       <a class="explore-card" routerLink="/about">
-        <span class="eyebrow">01 / Background</span>
+        <span class="eyebrow">Background</span>
         <h3>About Megan</h3>
         <p>From fitness to hospitality, education, and pet care storytelling.</p>
         <span class="explore-cta">Read My Story</span>
       </a>
 
       <a class="explore-card" routerLink="/skills">
-        <span class="eyebrow">02 / Toolkit</span>
+        <span class="eyebrow">Skills</span>
         <h3>Skills &amp; Platforms</h3>
         <p>Content creation, social media scheduling, analytics, and outreach.</p>
         <span class="explore-cta">View Toolkit</span>
       </a>
 
       <a class="explore-card is-accent" routerLink="/contact">
-        <span class="eyebrow">03 / Collaborate</span>
+        <span class="eyebrow">Collaborate</span>
         <h3>Work With Me</h3>
         <p>Looking for a creative freelance partner for your brand's channels?</p>
         <span class="explore-cta">Start a Conversation</span>

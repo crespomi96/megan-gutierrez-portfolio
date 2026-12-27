@@ -16,8 +16,4 @@ export class MediaFrame {
   readonly accentColor = input('#641F32');
 
   protected readonly hasAsset = computed(() => hasMediaAsset(this.path()));
-  protected readonly fileName = computed(() => {
-    const parts = this.path().split('/').filter(Boolean);
-    return parts.at(-1) ?? this.path();
-  });
 }

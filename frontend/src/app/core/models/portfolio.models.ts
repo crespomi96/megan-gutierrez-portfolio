@@ -7,10 +7,10 @@
  * consistent, predictable fields.
  */
 
-/** Standard display aspect ratios for vertical reels and static social graphics. */
+/** Standard display aspect ratios for vertical reels and social graphics. */
 export type MediaAspectRatio = '9:16' | '4:5' | '1:1' | '16:9';
 
-/** Brand color palette shared across editorial light sections and dark reel theater sections. */
+/** Brand color palette shared across editorial light and dark sections. */
 export interface BrandColors {
   cream: string;
   burgundy: string;
@@ -77,7 +77,7 @@ export interface ClientMetric {
   label: string;
 }
 
-/** Short-form vertical video item displayed inside the dark Work reel theater. */
+/** Short-form vertical video item displayed inside a client spotlight on the Work page. */
 export interface ReelItem {
   id: string;
   title: string;
@@ -91,7 +91,7 @@ export interface ReelItem {
   badge: string;
 }
 
-/** Static social graphic or promotional card displayed alongside a client spotlight. */
+/** Social graphic or promotional card displayed alongside a client spotlight. */
 export interface GraphicItem {
   id: string;
   title: string;
@@ -101,7 +101,7 @@ export interface GraphicItem {
   aspectRatio: MediaAspectRatio;
 }
 
-/** Complete case study card shown in the Home preview deck and the full Work theater. */
+/** Complete client spotlight shown on the Home preview and the Work page. */
 export interface ClientSpotlight {
   slug: string;
   name: string;
@@ -115,6 +115,11 @@ export interface ClientSpotlight {
   reels: ReelItem[];
   graphics: GraphicItem[];
   deliverables: string[];
+  logoPath?: string;
+  logoAlt?: string;
+  logoSurface?: 'light' | 'dark';
+  websiteUrl?: string;
+  websiteLabel?: string;
 }
 
 /** Grouped list of marketing tools and skills shown as a dusty-blue card on the Skills page. */

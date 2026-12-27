@@ -50,7 +50,8 @@
   --accent-prima: #f70d8a;
   --accent-prima-soft: #ffe3f2;
   --accent-goddard: #0d0073;
-  --accent-allbreed: #c83232;
+  --accent-allbreed: #d42341;
+  --accent-allbreed-soft: rgba(212, 35, 65, 0.12);
 
   /* Skill Pill Surface */
   --skill-pill-bg: #ffffff;
@@ -118,7 +119,8 @@
   --accent-prima: #ff4dae;
   --accent-prima-soft: rgba(255, 77, 174, 0.16);
   --accent-goddard: #5b7bff;
-  --accent-allbreed: #f05252;
+  --accent-allbreed: #f33848;
+  --accent-allbreed-soft: rgba(243, 56, 72, 0.2);
 
   --skill-pill-bg: #1e1b24;
   --skill-pill-ink: #f8f5ee;
@@ -356,6 +358,18 @@ a {
   height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+
+.client-accent-dot[data-dot='prima-cafe'] {
+  background: var(--accent-prima);
+}
+
+.client-accent-dot[data-dot='goddard-school'] {
+  background: var(--accent-goddard);
+}
+
+.client-accent-dot[data-dot='all-breed-care'] {
+  background: var(--accent-allbreed);
 }
 
 main {

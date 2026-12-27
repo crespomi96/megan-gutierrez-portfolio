@@ -42,7 +42,7 @@ describe('App shell and routing', () => {
     expect(dockLinks[1].getAttribute('href')).toBe('/work/prima-cafe');
     expect(dockLinks[2].getAttribute('href')).toBe('/skills');
     expect(dockLinks[3].getAttribute('href')).toBe(
-      'mailto:mvannessag2025@gmail.com?subject=Portfolio%20Inquiry',
+      'mailto:hellomeganvannessa@gmail.com?subject=Portfolio%20Inquiry',
     );
   });
 
@@ -116,7 +116,7 @@ describe('App shell and routing', () => {
     const harness = await RouterTestingHarness.create();
 
     await harness.navigateByUrl('/');
-    expect(harness.routeNativeElement?.textContent).toContain('Interactive Story Deck');
+    expect(harness.routeNativeElement?.textContent).toContain('Client Spotlights');
 
     await harness.navigateByUrl('/work');
     expect(router.url).toBe('/work/prima-cafe');

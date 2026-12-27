@@ -1,6 +1,6 @@
 # Phase 4 Plan: Contact Form Powered by Google Forms
 
-This document is the planning guide for a **future Phase 4 upgrade** to Megan Gutierrez's portfolio website. It is intentionally **not built yet** on the live `/contact` screen so Phase 2 can stay focused on design, real imagery, and mobile polish, and Phase 3 can focus on launching cleanly on Firebase Hosting.
+This document is the planning guide for a **future Phase 4 upgrade** to Megan Gutierrez's portfolio website. It is intentionally **not built yet** on the live `/contact` screen (tracked in [`docs/backlog-and-bugs.md`](backlog-and-bugs.md)) so the current release stays focused, fast, and easy to maintain until the owner greenlights the form.
 
 ## Table of Contents
 
@@ -68,9 +68,9 @@ Each question is chosen carefully to feel quick and welcoming for a busy brand o
 
 ## What Stays Unchanged on Contact
 
-- Megan's **Send an Email** (`mailto:`) button and **Copy Email** button (with the pop-up toast confirmation) stay visible right beside the form.
+- Megan's **Send an Email** (`mailto:hellomeganvannessa@gmail.com`) button and **Copy Email** button (with the pop-up toast confirmation) stay visible right beside the form.
 - Her **How We Can Work Together** overview stays beside the inquiry options with services, service area, and quick links to client work and skills.
-- Personal **phone numbers remain intentionally excluded** from the form, data files, and confirmation messages for privacy.
+- Personal **phone numbers and the retired personal Gmail address remain intentionally excluded** from the form, data files, and confirmation messages for privacy.
 
 ---
 
@@ -78,15 +78,15 @@ Each question is chosen carefully to feel quick and welcoming for a busy brand o
 
 Before turning Phase 4 on in code, work through these steps:
 
-- [ ] **Create the Google Form** with the 8 questions above, link it to a private Google Sheet, and turn on email notifications for new responses.
+- [ ] **Create the Google Form** with the 8 questions above, link it to a private Google Sheet, and turn on email notifications for new responses delivered to `hellomeganvannessa@gmail.com`.
 - [ ] **Collect only public-safe form identifiers**: Copy the public `googleFormUrl` (`formResponse` endpoint) and each field's `entry.*` ID into a configuration object in `portfolio.data.ts`. None of these are passwords or secret API keys.
 - [ ] **Do not ask for phone numbers** on the form unless Megan explicitly opts to manage private contact requests later through a private workflow.
 - [ ] **Include a lightweight spam trap** (an invisible field real visitors never fill out) so automated bots are filtered quietly without forcing humans through frustrating puzzles.
 - [ ] **Provide a clear fallback message**: If a visitor's network blocks the Google Form request, display a friendly notice inviting them to click **Send an Email** or **Copy Email** instead.
-- [ ] **Keep Phase 4 separate**: Do not merge form UI code during Phase 2 or Phase 3 launches so each milestone stays small, testable, and easy to verify.
+- [ ] **Keep Phase 4 separate**: Track it in [`docs/backlog-and-bugs.md`](backlog-and-bugs.md) and ship it in its own focused PR so each release stays small, testable, and easy to verify.
 
 ---
 
 ## Quick Technical Note (For Developers)
 
-When Phase 4 begins, store the non-secret form target (`formActionUrl` plus an `entries` map of `entry.<id>` keys) inside `frontend/src/app/core/data/portfolio.data.ts` and validate the destination URL with `sanitizeHref()` from `core/utils/safe-url.ts` (allowing only `https://docs.google.com/forms/...`). Submit via `fetch` with `mode: 'no-cors'` and `FormData` (paired with honest fallback copy to `mailto:` if offline or rejected), and cover validation, honeypot handling, and privacy rules with Vitest specs in `contact-page.spec.ts`.
+When Phase 4 begins, store the non-secret form target (`formActionUrl` plus an `entries` map of `entry.<id>` keys) inside `frontend/src/app/core/data/portfolio.data.ts` and validate the destination URL with `sanitizeHref()` from `core/utils/safe-url.ts` (allowing only `https://docs.google.com/forms/...`). Submit via `fetch` with `mode: 'no-cors'` and `FormData` (paired with honest fallback copy to `mailto:hellomeganvannessa@gmail.com` if offline or rejected), and cover validation, honeypot handling, and privacy rules with Vitest specs in `contact-page.spec.ts` and `frontend/src/app/guardrails/copy-and-privacy.guardrail.spec.ts`, plus `npm run check:guardrails`.

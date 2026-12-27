@@ -1,14 +1,17 @@
 <article class="reel-card" [style.--client-accent]="accentColor()">
   <div class="phone-frame">
-    @if (hasVideo()) {
+    @if (hasVideo() && isPlaying()) {
       <video
+        #reelVideo
         class="reel-video"
         controls
+        autoplay
         playsinline
         preload="metadata"
         [src]="reel().mediaPath"
         [attr.poster]="hasPoster() ? reel().posterPath : null"
         [attr.aria-label]="reel().title + ' for ' + clientName()"
+        (ended)="onEnded()"
       ></video>
     } @else if (hasPoster()) {
       <img
@@ -18,34 +21,20 @@
         loading="lazy"
         decoding="async"
       />
-      <div class="reel-poster-overlay">
-        <div class="reel-top-bar">
-          <span class="client-pill">
-            <span class="client-accent-dot" [style.background]="accentColor()" aria-hidden="true">
-            </span>
-            {{ clientName() }}
+      @if (hasVideo()) {
+        <button
+          type="button"
+          class="reel-poster-btn"
+          (click)="startPlayback()"
+          [attr.aria-label]="'Play reel: ' + reel().title"
+        >
+          <span class="reel-play-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+            </svg>
           </span>
-          <span class="reel-badge">{{ reel().badge }}</span>
-        </div>
-
-        <div class="reel-poster-footer">
-          <h3 class="reel-title">{{ reel().title }}</h3>
-          <p class="reel-caption">{{ reel().caption }}</p>
-
-          @if (safeSocialUrl()) {
-            <a
-              class="reel-watch-link"
-              [href]="safeSocialUrl()"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Watch on {{ reel().platformLabel || 'Social' }}
-            </a>
-          } @else {
-            <span class="reel-cover-chip">Reel Cover</span>
-          }
-        </div>
-      </div>
+        </button>
+      }
     } @else {
       <div class="reel-placeholder" role="group" [attr.aria-label]="reel().title + ' preview'">
         <div class="reel-ambient-glow" aria-hidden="true"></div>
@@ -66,17 +55,19 @@
 
         <div class="reel-footer-note">
           <p class="reel-description">{{ reel().description }}</p>
-          <span class="reel-file-hint">Drop in: {{ fileName() }}</span>
         </div>
       </div>
     }
   </div>
 
-  @if (hasVideo()) {
-    <div class="reel-meta">
-      <span class="reel-badge-inline">{{ reel().badge }}</span>
-      <h3 class="reel-meta-title">{{ reel().title }}</h3>
-      <p class="reel-meta-caption">{{ reel().caption }}</p>
-    </div>
-  }
+  <div class="reel-meta">
+    <span class="reel-badge-inline">{{ reel().badge }}</span>
+    <h3 class="reel-meta-title">{{ reel().title }}</h3>
+    <p class="reel-meta-caption">{{ reel().caption }}</p>
+    @if (safeSocialUrl()) {
+      <a class="reel-watch-link" [href]="safeSocialUrl()" target="_blank" rel="noopener noreferrer">
+        Watch on {{ reel().platformLabel || 'Social' }}
+      </a>
+    }
+  </div>
 </article>
