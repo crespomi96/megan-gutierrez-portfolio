@@ -23,7 +23,8 @@ REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 OWNER="crespomi96"
 REPO="$(basename "$REPO_ROOT")"
 DESCRIPTION="Portfolio web application"
-BRANCH="main"
+BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)"
+ALLOW_MAIN="false"
 MODE="all"
 
 while [[ $# -gt 0 ]]; do
@@ -56,6 +57,10 @@ while [[ $# -gt 0 ]]; do
       BRANCH="${2:?Missing value for --branch}"
       shift 2
       ;;
+    --allow-main)
+      ALLOW_MAIN="true"
+      shift
+      ;;
     -h|--help)
       sed -n '1,21p' "$0"
       exit 0
@@ -73,10 +78,6 @@ SSH_REMOTE="git@github.com:${OWNER}/${REPO}.git"
 resolve_gh_bin() {
   if [[ -n "${GH_BIN:-}" && -x "${GH_BIN}" ]]; then
     echo "${GH_BIN}"
-    return 0
-  fi
-  if [[ -x "/home/mvann/.gemini/config/plugins/github/skills/github/scripts/gh" ]]; then
-    echo "/home/mvann/.gemini/config/plugins/github/skills/github/scripts/gh"
     return 0
   fi
   if command -v gh >/dev/null 2>&1; then
@@ -249,17 +250,35 @@ create_public_repo() {
 }
 
 push_ssh() {
-  echo "==> [3/3] Pushing branch '${BRANCH}' to ${SSH_REMOTE}"
+  if [[ ( "$BRANCH" == "main" || "$BRANCH" == "master" ) && "$ALLOW_MAIN" != "true" ]]; then
+    echo "Error: Refusing to push directly to '${BRANCH}'. Push a feature branch for a PR, or pass --allow-main explicitly." >&2
+    exit 1
+  fi
+
+  echo "==> [3/3] Pushing branch '${BRANCH}'"
+  local ssh_ok="false"
+  local ssh_out=""
+  ssh_out="$(ssh -o BatchMode=yes -T git@github.com 2>&1 || true)"
+  if [[ "$ssh_out" == *"successfully authenticated"* ]]; then
+    ssh_ok="true"
+  fi
+
   if git -C "$REPO_ROOT" remote get-url origin >/dev/null 2>&1; then
     local current_url
     current_url="$(git -C "$REPO_ROOT" remote get-url origin)"
-    if [[ "$current_url" != "$SSH_REMOTE" ]]; then
-      echo "Updating origin remote to SSH: ${SSH_REMOTE}"
+    if [[ "$ssh_ok" == "true" && "$current_url" != "$SSH_REMOTE" ]]; then
+      echo "SSH auth verified; updating origin remote to SSH: ${SSH_REMOTE}"
       git -C "$REPO_ROOT" remote set-url origin "$SSH_REMOTE"
+    elif [[ "$ssh_ok" != "true" ]]; then
+      echo "SSH auth unavailable; keeping existing origin remote: ${current_url}"
     fi
-  else
+  elif [[ "$ssh_ok" == "true" ]]; then
     echo "Adding SSH origin remote: ${SSH_REMOTE}"
     git -C "$REPO_ROOT" remote add origin "$SSH_REMOTE"
+  else
+    local https_remote="https://github.com/${OWNER}/${REPO}.git"
+    echo "Adding HTTPS origin remote: ${https_remote}"
+    git -C "$REPO_ROOT" remote add origin "$https_remote"
   fi
 
   GIT_TERMINAL_PROMPT=0 git -C "$REPO_ROOT" push -u origin "$BRANCH"
