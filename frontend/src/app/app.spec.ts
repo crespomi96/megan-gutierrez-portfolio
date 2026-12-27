@@ -12,7 +12,7 @@ describe('App shell and routing', () => {
     document.documentElement.style.colorScheme = '';
   });
 
-  it('renders the skip link, navbar wordmark, main landmark, footer, and mobile dock', async () => {
+  it('renders the skip link, navbar wordmark, main landmark, footer, and primary navigation', async () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes)],
@@ -27,23 +27,9 @@ describe('App shell and routing', () => {
     expect(element.querySelector('main#main-content')).not.toBeNull();
     expect(element.querySelector('footer.site-footer')).not.toBeNull();
 
-    const mobileNav = element.querySelector('nav[aria-label="Mobile navigation"]');
-    expect(mobileNav).not.toBeNull();
-
-    const dockLinks = Array.from(mobileNav?.querySelectorAll('a') ?? []);
-    expect(dockLinks.length).toBe(4);
-    expect(dockLinks.map((link) => link.textContent?.trim())).toEqual([
-      'Home',
-      'Work',
-      'Skills',
-      'Email',
-    ]);
-    expect(dockLinks[0].getAttribute('href')).toBe('/');
-    expect(dockLinks[1].getAttribute('href')).toBe('/work/prima-cafe');
-    expect(dockLinks[2].getAttribute('href')).toBe('/skills');
-    expect(dockLinks[3].getAttribute('href')).toBe(
-      'mailto:hellomeganvannessa@gmail.com?subject=Portfolio%20Inquiry',
-    );
+    const primaryNav = element.querySelector('nav[aria-label="Primary navigation"]');
+    expect(primaryNav).not.toBeNull();
+    expect(primaryNav?.querySelector('a[href="/contact"]')).not.toBeNull();
   });
 
   it('toggles light and dark theme via the navbar theme button', async () => {
@@ -70,7 +56,7 @@ describe('App shell and routing', () => {
     expect(document.documentElement.dataset['theme']).toBe('dark');
   });
 
-  it('keeps the Work mobile dock item active across all /work/* routes', async () => {
+  it('keeps the Work navigation link active across all /work/* routes', async () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes)],
@@ -85,13 +71,11 @@ describe('App shell and routing', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const workLink = element.querySelector(
-      'nav[aria-label="Mobile navigation"] a[href="/work/prima-cafe"]',
-    );
+    const workLink = element.querySelector('nav[aria-label="Primary navigation"] a[href="/work"]');
     expect(workLink?.classList.contains('is-active')).toBe(true);
     expect(workLink?.getAttribute('aria-current')).toBe('page');
 
-    const homeLink = element.querySelector('nav[aria-label="Mobile navigation"] a[href="/"]');
+    const homeLink = element.querySelector('nav[aria-label="Primary navigation"] a[href="/"]');
     expect(homeLink?.classList.contains('is-active')).toBe(false);
     expect(homeLink?.getAttribute('aria-current')).toBeNull();
 
@@ -100,7 +84,7 @@ describe('App shell and routing', () => {
     fixture.detectChanges();
 
     const skillsLink = element.querySelector(
-      'nav[aria-label="Mobile navigation"] a[href="/skills"]',
+      'nav[aria-label="Primary navigation"] a[href="/skills"]',
     );
     expect(skillsLink?.classList.contains('is-active')).toBe(true);
     expect(skillsLink?.getAttribute('aria-current')).toBe('page');

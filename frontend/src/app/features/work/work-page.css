@@ -1,17 +1,6 @@
 .work-theater {
   --deck-accent: var(--active-accent);
-  --deck-hero-bg: #fff;
-  --deck-hero-border: var(--deck-accent);
-  --deck-hero-shadow: 8px 8px 0 var(--deck-accent);
-  --deck-chip-bg: var(--color-burgundy-soft);
-  --deck-chip-ink: var(--color-burgundy);
-  --deck-role-ink: var(--deck-accent);
-  --deck-metric-bg: rgba(13, 0, 115, 0.06);
-  --deck-metric-border: color-mix(in srgb, var(--deck-accent) 28%, transparent);
-  --deck-metric-value: var(--deck-accent);
-  --deck-metric-label: var(--color-ink);
-  --deck-summary-bg: rgba(248, 245, 238, 0.72);
-  --deck-div: color-mix(in srgb, var(--color-ink) 16%, transparent);
+  --deck-div: var(--color-border);
   min-height: calc(100dvh - var(--nav-height));
   padding: clamp(1.5rem, 4vw, 3rem) 0 var(--space-section-tight);
   overflow-x: clip;
@@ -21,62 +10,14 @@
 
 .work-theater[data-client='prima-cafe'] {
   --deck-accent: var(--accent-prima);
-  --deck-chip-bg: var(--accent-prima-soft);
-  --deck-chip-ink: #8f084f;
 }
 
 .work-theater[data-client='goddard-school'] {
   --deck-accent: var(--accent-goddard);
-  --deck-hero-bg: #fffdf8;
-  --deck-chip-bg: #e8ecfa;
-  --deck-chip-ink: #0d0073;
-  --deck-role-ink: #0d0073;
-  --deck-metric-bg: #eef1fb;
-  --deck-metric-border: rgba(13, 0, 115, 0.32);
-  --deck-metric-value: #0d0073;
-  --deck-metric-label: #1c244b;
-  --deck-summary-bg: #f4f6fc;
 }
 
 .work-theater[data-client='all-breed-care'] {
   --deck-accent: var(--accent-allbreed);
-  --deck-chip-bg: var(--accent-allbreed-soft);
-  --deck-chip-ink: #9e152c;
-  --deck-role-ink: #b81934;
-}
-
-:host-context([data-theme='dark']) .work-theater {
-  --deck-hero-bg: var(--color-theater-surface);
-  --deck-hero-border: color-mix(in srgb, var(--deck-accent) 46%, var(--color-border));
-  --deck-hero-shadow: var(--shadow-theater);
-  --deck-chip-bg: color-mix(in srgb, var(--deck-accent) 22%, #1e1b24);
-  --deck-chip-ink: #f8f5ee;
-  --deck-role-ink: var(--color-warm-gold);
-  --deck-metric-bg: rgba(255, 255, 255, 0.1);
-  --deck-metric-border: color-mix(in srgb, var(--deck-accent) 44%, rgba(255, 255, 255, 0.24));
-  --deck-metric-value: #fff;
-  --deck-metric-label: rgba(248, 245, 238, 0.86);
-  --deck-summary-bg: rgba(248, 245, 238, 0.08);
-  background:
-    radial-gradient(
-      circle at 82% 8%,
-      color-mix(in srgb, var(--deck-accent) 26%, transparent),
-      transparent 44%
-    ),
-    radial-gradient(circle at 12% 24%, rgba(100, 31, 50, 0.22), transparent 38%), var(--color-cream);
-}
-
-:host-context([data-theme='dark']) .work-theater[data-client='goddard-school'] {
-  --deck-accent: #5b7bff;
-  --deck-hero-border: color-mix(in srgb, #5b7bff 60%, var(--color-border));
-}
-
-:host-context([data-theme='dark']) .work-theater[data-client='all-breed-care'] {
-  --deck-hero-border: #f33848;
-  --deck-hero-shadow: 0 20px 48px rgba(243, 56, 72, 0.22);
-  --deck-role-ink: #ff6b78;
-  --deck-chip-bg: rgba(243, 56, 72, 0.2);
-  --deck-chip-ink: #ffd6da;
 }
 
 .theater-topbar {
@@ -115,7 +56,7 @@
 }
 
 .segment-control.is-visited .segment-track {
-  background: var(--color-warm-gold);
+  background: var(--color-primary-border);
 }
 
 .segment-control.is-active .segment-track {
@@ -162,7 +103,7 @@
 }
 
 .deck-btn:hover {
-  border-color: var(--deck-accent);
+  border-color: var(--color-ink);
 }
 
 .deck-counter {
@@ -183,10 +124,10 @@
   padding: var(--space-card);
   margin-bottom: var(--space-section-tight);
   border-radius: var(--radius-lg);
-  background: var(--deck-hero-bg);
+  background: var(--color-surface);
   color: var(--color-ink);
-  border: 2px solid var(--deck-hero-border);
-  box-shadow: var(--deck-hero-shadow);
+  border: 2px solid var(--deck-accent);
+  box-shadow: var(--shadow-theater);
 }
 
 .narrative-column {
@@ -209,12 +150,12 @@
   gap: 0.45rem;
   padding: 0.35rem 0.9rem;
   border-radius: var(--radius-pill);
-  background: var(--deck-chip-bg);
+  background: var(--color-subtle);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--deck-chip-ink);
+  color: var(--color-ink);
 }
 
 .client-title {
@@ -230,7 +171,7 @@
   margin: -0.35rem 0 0;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--deck-role-ink);
+  color: var(--color-ink);
 }
 
 .client-narrative {
@@ -252,8 +193,8 @@
   min-width: 190px;
   padding: 1.05rem 1.4rem;
   border-radius: var(--radius-md);
-  background: var(--deck-metric-bg);
-  border: 1px solid var(--deck-metric-border);
+  background: var(--color-subtle);
+  border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -264,7 +205,7 @@
   font-size: clamp(2.1rem, 3.6vw, 2.75rem);
   font-weight: 600;
   line-height: 1;
-  color: var(--deck-metric-value);
+  color: var(--color-ink);
 }
 
 .spotlight-metric-label {
@@ -272,7 +213,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--deck-metric-label);
+  color: var(--color-muted);
 }
 
 .deliverables-heading {
@@ -296,16 +237,16 @@
 .deliverables-list li {
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-pill);
-  background: var(--deck-chip-bg);
+  background: var(--color-subtle);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--deck-chip-ink);
+  color: var(--color-ink);
 }
 
 .theater-summary-box {
   padding: 1.4rem;
   border-radius: var(--radius-md);
-  background: var(--deck-summary-bg);
+  background: var(--color-subtle);
   border: 1px solid var(--deck-div);
   display: flex;
   flex-direction: column;
@@ -318,7 +259,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--deck-role-ink);
+  color: var(--color-ink);
 }
 
 .summary-stats {
@@ -420,7 +361,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 3vw, 2.4rem);
   font-weight: 600;
-  color: var(--color-burgundy);
+  color: var(--color-ink);
 }
 
 .subsection-note {
@@ -466,7 +407,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--deck-accent);
+  color: var(--color-ink);
 }
 
 .graphic-meta h3 {
@@ -488,7 +429,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   padding-top: 1.75rem;
-  border-top: 2px solid var(--color-warm-gold);
+  border-top: 2px solid var(--color-primary-border);
 }
 
 .pager-card {
@@ -508,7 +449,7 @@
 
 .pager-card:hover {
   transform: translateY(-1px);
-  border-color: var(--deck-accent);
+  border-color: var(--color-ink);
 }
 
 .pager-card.is-right {
@@ -623,7 +564,7 @@
   }
 
   :host-context([data-theme='dark']) .work-theater[data-client] .theater-hero {
-    box-shadow: var(--deck-hero-shadow);
+    box-shadow: var(--shadow-theater);
   }
 
   .theater-hero,
@@ -646,7 +587,7 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--deck-accent);
+    color: var(--color-ink);
   }
 
   .reels-rail,

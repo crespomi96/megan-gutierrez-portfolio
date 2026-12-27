@@ -11,8 +11,8 @@
   gap: clamp(1.75rem, 4vw, 3.5rem);
   padding: var(--space-card);
   border-radius: var(--radius-lg);
-  background: var(--color-cream-elevated);
-  border: 1px solid var(--color-warm-tan);
+  background: var(--color-subtle);
+  border: 1px solid var(--color-warm-surface);
   box-shadow: var(--shadow-editorial);
 }
 
@@ -38,8 +38,8 @@
 .direct-email-box {
   padding: 1.15rem 1.35rem;
   border-radius: var(--radius-md);
-  background: var(--color-dusty-blue);
-  border: 1px solid var(--color-dusty-blue-border);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -50,7 +50,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-burgundy);
+  color: var(--color-primary);
   cursor: default;
   user-select: none;
 }
@@ -59,7 +59,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.8vw, 2.05rem);
   font-weight: 600;
-  color: var(--color-burgundy);
+  color: var(--color-primary);
   word-break: break-word;
 }
 
@@ -73,12 +73,6 @@
   font-size: 0.94rem;
   font-weight: 500;
   color: var(--color-ink);
-}
-
-.contact-note.muted {
-  margin-top: -0.65rem;
-  color: var(--color-muted);
-  font-weight: 400;
 }
 
 .collab-column {
@@ -98,7 +92,7 @@
   font-size: 1.85rem;
   font-weight: 600;
   line-height: 1.12;
-  color: var(--color-burgundy);
+  color: var(--color-primary);
 }
 
 .collab-copy {
@@ -123,9 +117,9 @@
   gap: 0.2rem;
   padding: 0.9rem 1.05rem;
   border-radius: var(--radius-md);
-  background: var(--color-cream-elevated);
+  background: var(--color-subtle);
   border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-warm-gold);
+  border-left: 3px solid var(--color-primary-border);
   cursor: default;
   user-select: none;
 }
@@ -133,7 +127,7 @@
 .collab-item-title {
   font-size: 0.94rem;
   font-weight: 700;
-  color: var(--color-burgundy);
+  color: var(--color-primary);
 }
 
 .collab-item-detail {
@@ -159,7 +153,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-burgundy);
+  color: var(--color-primary);
 }
 
 .service-area-value {
@@ -183,14 +177,14 @@
   min-height: 44px;
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--color-burgundy);
+  color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: var(--color-warm-gold);
+  text-decoration-color: var(--color-primary-border);
 }
 
 .collab-link:hover {
-  text-decoration-color: var(--color-burgundy);
+  text-decoration-color: var(--color-primary);
 }
 
 @container contact-card (max-width: 560px) {

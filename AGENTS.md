@@ -48,3 +48,11 @@ Before asking the user to generate new keys/tokens or running commands that can 
    - Before opening a PR, verify BOTH Light Mode and Dark Mode in the browser at Desktop (`1280px`) and Mobile (`390px`) including horizontal footer navigation, video playback, and logo visibility.
 5. **Persistent Bug & Backlog Recall**:
    - Read `docs/backlog-and-bugs.md` at the start of every session and proactively resurface any open bug even if the user pivots to another topic.
+6. **One Mobile Web Navigation**:
+   - At widths up to `767px`, use one sticky top row for Home, About, Work, Skills, and Contact. Every link needs a tap target at least `44px` in both dimensions. Check zero horizontal overflow at `375px` and `390px`. Do not add a second primary menu, navigation drawer, or `mobile-dock`.
+7. **Typography and Client Panels**:
+   - Use Bricolage Grotesque (600–800) for display text and Plus Jakarta Sans for body text. Disable ligatures with `font-variant-ligatures: none` and `font-feature-settings: 'liga' 0, 'clig' 0`. Never set `text-rendering: optimizeLegibility`.
+   - Use Sage & Soft Blush for portfolio chrome. Leave the hero eyebrow unboxed. Keep Home Client Spotlights and work page panels neutral across themes. Limit client colors to brand accents and logo treatments.
+8. **Copy and Certifications**:
+   - Welcome all industries alongside Megan's actual fitness, hospitality, education, and pet care experience. Keep email and Copy Email available while the Google Form is pending.
+   - Read approved certification records through `CertificationsDataService`. Keep data free of unverified credentials, and preserve the service interface when introducing a remote data source.

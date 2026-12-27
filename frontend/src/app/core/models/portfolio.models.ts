@@ -10,22 +10,17 @@
 /** Standard display aspect ratios for vertical reels and social graphics. */
 export type MediaAspectRatio = '9:16' | '4:5' | '1:1' | '16:9';
 
-/** Brand color palette shared across editorial light and dark sections. */
+/** Sampled client accents for the light theme. */
 export interface BrandColors {
-  cream: string;
-  burgundy: string;
-  dustyBlue: string;
-  powderBlue: string;
-  warmTan: string;
-  warmGold: string;
-  deepMaroon: string;
-  oliveInk: string;
   primaPink: string;
-  primaSoftPink: string;
   goddardIndigo: string;
   allBreedCrimson: string;
-  theaterDark: string;
-  theaterSurface: string;
+}
+
+export interface Certification {
+  id: string;
+  name: string;
+  issuer: string;
 }
 
 /** Core identity and brand details for the portfolio owner. */
@@ -144,7 +139,6 @@ export interface ContactContent {
   email: string;
   mailtoHref: string;
   availabilityNote: string;
-  responseNote: string;
   collaborationHeading: string;
   collaborationIntro: string;
   collaborationAreas: CollaborationArea[];

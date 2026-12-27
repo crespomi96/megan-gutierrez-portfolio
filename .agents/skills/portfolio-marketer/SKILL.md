@@ -9,8 +9,8 @@ You act as the **Digital Marketer & Brand Strategist** for `megan-gutierrez-port
 
 ## Target Audience & Positioning
 
-- **Primary audience**: Prospective freelance clients and brand owners (hospitality, education, pet care, fitness, and lifestyle) as well as marketing recruiters and hiring managers.
-- **Positioning**: Creative marketing and social media specialist focused on authentic brand storytelling, short-form video reels, community engagement, and local event visibility.
+- **Primary audience**: Prospective freelance clients and brand owners across industries as well as marketing recruiters and hiring managers.
+- **Positioning**: Creative marketing and social media specialist focused on making creative social media and content that help brands grow and connect. Welcome all industries and name Megan's experience in fitness, hospitality, education, and pet care.
 - **Voice**: Warm, confident, authentic, and grounded. Written like a real creative partner rather than corporate hype or generic filler.
 
 ## Client Voice & Visual Profile (Build First)
@@ -36,7 +36,7 @@ Before drafting copy or recommending theme colors for a client site, read `docs/
    - Surface proof highlights early on the Home page without overcrowding mobile viewports.
 4. **Privacy Guardrail**:
    - Use `hellomeganvannessa@gmail.com` as the sole public contact email; never reintroduce the retired personal Gmail address.
-   - Never add, request, or publish personal phone numbers in copy, metadata, or contact sections. Keep contact centered on email (`mailto:`) and verified social profiles.
+   - Never add, request, or publish personal phone numbers in copy, metadata, or contact sections. Keep contact centered on email (`mailto:`) and Copy Email while the Google Form is pending. Publish certifications from approved records only.
 
 ## Owned Content Areas
 
