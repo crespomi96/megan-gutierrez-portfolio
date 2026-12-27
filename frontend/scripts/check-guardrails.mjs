@@ -115,6 +115,21 @@ for (const filePath of cssFiles) {
   if (/(?<![-\w])color\s*:\s*var\(\s*--color-cream\s*\)/i.test(content)) {
     failures.push(`[CSS] Forbidden "color: var(--color-cream)" in ${rel(filePath)}`);
   }
+  if (/text-rendering\s*:\s*optimizeLegibility/i.test(content)) {
+    failures.push(
+      `[CSS] Forbidden "text-rendering: optimizeLegibility" (forces fi/fl ligatures) in ${rel(filePath)}`,
+    );
+  }
+}
+
+const globalStylesPath = join(srcRoot, 'styles.css');
+if (existsSync(globalStylesPath)) {
+  const globalStyles = readFileSync(globalStylesPath, 'utf8');
+  if (!/font-variant-ligatures\s*:\s*none\b/i.test(globalStyles)) {
+    failures.push(
+      '[CSS] frontend/src/styles.css must set "font-variant-ligatures: none" to prevent odd fi/fl ligature rendering',
+    );
+  }
 }
 
 const homeCssPath = join(srcRoot, 'app', 'features', 'home', 'home-page.css');
