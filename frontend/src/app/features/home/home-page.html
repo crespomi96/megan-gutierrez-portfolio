@@ -48,141 +48,27 @@
   </div>
 </section>
 
-<section class="deck-section" aria-labelledby="deck-heading">
-  <div class="page-shell">
-    <div class="deck-header">
-      <div>
-        <p class="eyebrow">Selected Client Work</p>
-        <h2 id="deck-heading" class="section-heading">Client Spotlights</h2>
-      </div>
-      <a class="deck-all-link" routerLink="/work/prima-cafe">View All Work</a>
-    </div>
-
-    <div
-      class="theater-preview"
-      [attr.data-client]="activeClient().slug"
-      [style.--active-accent]="activeClient().accentColor"
-    >
-      <div class="preview-segments" role="tablist" aria-label="Client spotlights">
-        @for (client of clients; track client.slug; let i = $index) {
-          <button
-            type="button"
-            role="tab"
-            class="segment-btn"
-            [class.is-active]="i === activeIndex()"
-            [class.is-past]="i < activeIndex()"
-            [attr.aria-selected]="i === activeIndex()"
-            [attr.aria-controls]="'preview-panel-' + client.slug"
-            (click)="selectClient(i)"
-          >
-            <span class="segment-bar" aria-hidden="true"></span>
-            <span class="segment-label">{{ client.shortName }}</span>
-          </button>
-        }
-      </div>
-
-      <div
-        class="preview-body"
-        role="tabpanel"
-        [id]="'preview-panel-' + activeClient().slug"
-        aria-live="polite"
-      >
-        <div class="preview-info">
-          <span class="preview-category">
-            <span class="client-accent-dot" aria-hidden="true"></span>
-            {{ activeClient().category }}
-          </span>
-
-          <h3 class="preview-title">{{ activeClient().name }}</h3>
-          <p class="preview-summary">{{ activeClient().summary }}</p>
-
-          @if (activeClient().metrics.length > 0) {
-            <div class="preview-metrics">
-              @for (metric of activeClient().metrics; track metric.label) {
-                <div class="preview-metric-pill">
-                  <strong>{{ metric.value }}</strong>
-                  <span>{{ metric.label }}</span>
-                </div>
-              }
-            </div>
-          }
-
-          <div class="preview-actions">
-            <a class="btn btn-primary" [routerLink]="['/work', activeClient().slug]">
-              View Spotlight
-            </a>
-            <div class="preview-nav-btns">
-              <button
-                type="button"
-                class="btn btn-secondary icon-nav-btn"
-                (click)="showPrev()"
-                aria-label="Previous client spotlight"
-              >
-                Prev
-              </button>
-              <button
-                type="button"
-                class="btn btn-secondary icon-nav-btn"
-                (click)="showNext()"
-                aria-label="Next client spotlight"
-              >
-                Next
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="preview-stats-card">
-          <p class="preview-card-kicker">Campaign Highlights</p>
-          <div class="preview-counts">
-            <div>
-              <span class="count-num">{{ activeClient().reels.length }}</span>
-              <span class="count-label">Reels</span>
-            </div>
-            @if (activeClient().graphics.length > 0) {
-              <div>
-                <span class="count-num">{{ activeClient().graphics.length }}</span>
-                <span class="count-label">Social Graphics</span>
-              </div>
-            } @else {
-              <div>
-                <span class="count-num">{{ activeClient().deliverables.length }}</span>
-                <span class="count-label">Focus Areas</span>
-              </div>
-            }
-          </div>
-          <ul class="preview-deliverables">
-            @for (item of activeClient().deliverables.slice(0, 4); track $index) {
-              <li>{{ item }}</li>
-            }
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="explore-section" aria-label="Explore more sections">
   <div class="page-shell">
     <p class="explore-swipe-hint" aria-hidden="true">Swipe to explore &rarr;</p>
     <div class="explore-grid">
       <a class="explore-card" routerLink="/about">
         <span class="eyebrow">Background</span>
-        <h3>About Megan</h3>
+        <h2>About Megan</h2>
         <p>Experience in fitness, hospitality, education, and pet care.</p>
         <span class="explore-cta">Read My Story</span>
       </a>
 
       <a class="explore-card" routerLink="/skills">
         <span class="eyebrow">Skills</span>
-        <h3>Skills &amp; Platforms</h3>
+        <h2>Skills &amp; Platforms</h2>
         <p>Content creation, social media scheduling, analytics, and outreach.</p>
         <span class="explore-cta">View Toolkit</span>
       </a>
 
       <a class="explore-card is-accent" routerLink="/contact">
         <span class="eyebrow">Collaborate</span>
-        <h3>Work With Me</h3>
+        <h2>Work With Me</h2>
         <p>Looking for a creative freelance partner for your brand's channels?</p>
         <span class="explore-cta">Start a Conversation</span>
       </a>
