@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { hasMediaAsset } from '../../core/data/media-manifest.generated';
 import { CLIENT_SPOTLIGHTS } from '../../core/data/portfolio.data';
 import { ReelPlaybackService } from '../../core/services/reel-playback.service';
@@ -10,7 +10,7 @@ import { ReelCard } from '../../shared/components/reel-card/reel-card';
 
 @Component({
   selector: 'app-work-page',
-  imports: [RouterLink, ReelCard, MediaFrame],
+  imports: [ReelCard, MediaFrame],
   templateUrl: './work-page.html',
   styleUrl: './work-page.css',
   host: {
