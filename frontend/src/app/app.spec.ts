@@ -100,7 +100,11 @@ describe('App shell and routing', () => {
     const harness = await RouterTestingHarness.create();
 
     await harness.navigateByUrl('/');
-    expect(harness.routeNativeElement?.textContent).toContain('Client Spotlights');
+    const workLink = harness.routeNativeElement?.querySelector(
+      '.hero-actions a[href="/work/prima-cafe"]',
+    );
+    expect(workLink?.textContent?.trim()).toBe('Explore Client Work');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Client Spotlights');
 
     await harness.navigateByUrl('/work');
     expect(router.url).toBe('/work/prima-cafe');

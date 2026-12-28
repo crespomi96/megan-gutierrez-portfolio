@@ -14,7 +14,7 @@ describe('Theme and layout guardrails', () => {
     document.documentElement.style.colorScheme = '';
   });
 
-  it('keeps Home Client Spotlights free of dark-only theater locks and tracks active data-client', async () => {
+  it('keeps Home results directly above Explore without a spotlight carousel', async () => {
     await TestBed.configureTestingModule({
       imports: [HomePage],
       providers: [provideRouter([])],
@@ -30,19 +30,11 @@ describe('Theme and layout guardrails', () => {
     expect(element.querySelector('.btn-theater')).toBeNull();
     expect(element.querySelector('.btn-theater-ghost')).toBeNull();
 
-    const preview = element.querySelector('.theater-preview');
-    expect(preview?.getAttribute('data-client')).toBe('prima-cafe');
-
-    const tabs = Array.from(element.querySelectorAll('button[role="tab"]')) as HTMLButtonElement[];
-    expect(tabs.length).toBe(3);
-
-    tabs[1].click();
-    fixture.detectChanges();
-    expect(preview?.getAttribute('data-client')).toBe('goddard-school');
-
-    tabs[2].click();
-    fixture.detectChanges();
-    expect(preview?.getAttribute('data-client')).toBe('all-breed-care');
+    expect(element.querySelector('.deck-section, .theater-preview, [role="tablist"]')).toBeNull();
+    expect(element.querySelectorAll('.proof-item')).toHaveLength(3);
+    expect(element.querySelectorAll('.proof-strip + .explore-section .explore-card')).toHaveLength(
+      3,
+    );
 
     theme.setTheme('dark');
     TestBed.flushEffects();
