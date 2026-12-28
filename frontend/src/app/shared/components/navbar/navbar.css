@@ -152,6 +152,10 @@
     text-overflow: ellipsis;
   }
 
+  .header-inner:has(.nav-link[href='/work'].is-active) .brand-name {
+    color: light-dark(#000, var(--color-ink));
+  }
+
   .theme-toggle {
     grid-area: 1 / 2;
   }
