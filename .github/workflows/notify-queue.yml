@@ -1,0 +1,30 @@
+name: Notify review queue
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Request review queue scan
+        env:
+          GH_TOKEN: ${{ secrets.QUEUE_DISPATCH_TOKEN }}
+          TARGET: ${{ secrets.QUEUE_TARGET }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" || ! "$TARGET" =~ ^[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+$ || "$TARGET" == *..* ]]; then
+            echo 'Missing or invalid queue configuration.' >&2
+            exit 1
+          fi
+          if ! gh api --method POST --silent \
+            "repos/$TARGET/actions/workflows/design-queue.yml/dispatches" \
+            --input - <<< '{"ref":"main","inputs":{"source_updated":true}}' 2>/dev/null; then
+            echo 'Dispatch failed. Check the target, workflow and token permissions.' >&2
+            exit 1
+          fi
+          echo 'Notification accepted. Verify delivery in the receiving queue.'
