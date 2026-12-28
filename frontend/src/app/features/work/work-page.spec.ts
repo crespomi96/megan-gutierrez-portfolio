@@ -79,6 +79,20 @@ describe('WorkPage Client Spotlights', () => {
     expect(allBreedPosters.length).toBe(4);
   });
 
+  it('keeps client navigation above the work and ends each page with its media', async () => {
+    const harness = await RouterTestingHarness.create();
+
+    for (const slug of ['prima-cafe', 'goddard-school', 'all-breed-care']) {
+      await harness.navigateByUrl('/work/' + slug);
+      const page = harness.routeNativeElement!;
+      expect(page.querySelectorAll('.theater-topbar [role="tab"]')).toHaveLength(3);
+      expect(page.querySelectorAll('.theater-topbar .deck-btn')).toHaveLength(2);
+      expect(page.querySelector('.case-study-pager')).toBeNull();
+      const lastSection = slug === 'goddard-school' ? '.reels-section' : '.graphics-section';
+      expect(page.querySelector(lastSection + ':last-child')).not.toBeNull();
+    }
+  });
+
   it('mounts reel video on click, enforces mutual exclusion, and stops playback on client switch', async () => {
     const harness = await RouterTestingHarness.create();
     const router = TestBed.inject(Router);

@@ -201,22 +201,5 @@
         </div>
       </div>
     }
-
-    <nav class="case-study-pager" aria-label="Adjacent client spotlights">
-      <button type="button" class="pager-card" (click)="showPrev()">
-        <span class="pager-dir">Previous Spotlight</span>
-        <span class="pager-name">{{ prevClient().name }}</span>
-      </button>
-
-      <a class="pager-card pager-cta" routerLink="/contact">
-        <span class="pager-dir">Like This Approach?</span>
-        <span class="pager-name">Work With Me</span>
-      </a>
-
-      <button type="button" class="pager-card is-right" (click)="showNext()">
-        <span class="pager-dir">Next Spotlight</span>
-        <span class="pager-name">{{ nextClient().name }}</span>
-      </button>
-    </nav>
   </div>
 </section>

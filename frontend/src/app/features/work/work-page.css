@@ -342,9 +342,8 @@
   flex-shrink: 0;
 }
 
-.reels-section,
 .graphics-section {
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .subsection-head {
@@ -424,70 +423,6 @@
   color: var(--color-muted);
 }
 
-.case-study-pager {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  padding-top: 1.75rem;
-  border-top: 2px solid var(--color-primary-border);
-}
-
-.pager-card {
-  padding: 1.2rem 1.35rem;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  color: var(--color-ink);
-  transition:
-    transform 160ms ease,
-    border-color 160ms ease;
-}
-
-.pager-card:hover {
-  transform: translateY(-1px);
-  border-color: var(--color-ink);
-}
-
-.pager-card.is-right {
-  text-align: right;
-  align-items: flex-end;
-}
-
-.pager-card.pager-cta {
-  text-align: center;
-  align-items: center;
-  background: var(--btn-primary-bg);
-  border-color: var(--btn-primary-bg);
-  color: var(--btn-primary-ink);
-}
-
-.pager-card.pager-cta:hover {
-  background: var(--btn-primary-hover);
-}
-
-.pager-dir {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.pager-card.pager-cta .pager-dir {
-  color: rgba(248, 245, 238, 0.86);
-}
-
-.pager-name {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
 @container work-hero (max-width: 560px) {
   .narrative-column,
   .theater-summary-box {
@@ -501,15 +436,8 @@
 }
 
 @media (max-width: 900px) {
-  .theater-hero,
-  .case-study-pager {
+  .theater-hero {
     grid-template-columns: 1fr;
-  }
-
-  .pager-card.is-right,
-  .pager-card.pager-cta {
-    text-align: left;
-    align-items: flex-start;
   }
 }
 
@@ -572,8 +500,7 @@
   .theater-summary-box,
   .reels-section,
   .graphics-section,
-  .graphic-card,
-  .pager-card {
+  .graphic-card {
     min-width: 0;
   }
 
